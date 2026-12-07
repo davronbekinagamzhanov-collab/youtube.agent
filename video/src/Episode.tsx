@@ -26,6 +26,7 @@ const camera = (l: Line, local: number, fps: number) => {
     case "punch": scale = interpolate(pop, [0, 1], [1.15, 1.75]); break;
     case "close": scale = 1.55 + p * 0.05; break;
     case "push": scale = interpolate(p, [0, 1], [1.25, 1.6], { easing: Easing.inOut(Easing.quad) }); break;
+    case "final": scale = interpolate(pop, [0, 1], [1.3, 2.4]); shake = Math.sin(local * 2.6) * 26 * Math.max(0, 1 - local / 18); break;
     case "shake": scale = 1.6; shake = Math.sin(local * 2.3) * 22 * Math.max(0, 1 - local / 14); break;
     default: scale = 1.02 + p * 0.04; // two-shot с лёгким дыханием
   }
@@ -108,7 +109,6 @@ export const Episode: React.FC = () => {
           {ln.sfx && <Audio src={staticFile(`sfx/${ln.sfx}.wav`)} volume={0.55} />}
         </Sequence>
       ))}
-      <Audio src={staticFile("sfx/music.wav")} volume={0.12} loop />
     </AbsoluteFill>
   );
 };

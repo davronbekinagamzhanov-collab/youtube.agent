@@ -1,0 +1,16 @@
+{
+  "id": "ep002",
+  "format": "duo_reversal",
+  "title": "He Found $1 Billion… Then This Happened 🤯",
+  "description": "Mustafa has a plan. Omar has physics. 😂 A US $100 bill weighs about 1 gram, so $1 billion in hundreds ≈ 10 tons. Would you figure it out? 👇",
+  "tags": ["funny", "animation", "billion dollars", "shorts", "omar why"],
+  "lines": [
+    {"who": "mustafa", "text": "Omar! If I find a billion dollars, I'm buying a private jet!", "mood": "excited", "shot": "punch_m", "bg": "street", "big": "$1,000,000,000 ✈️", "sfx": "pop"},
+    {"who": "omar", "text": "Habibi, a billion dollars weighs ten tons.", "mood": "smirk", "shot": "close_o", "bg": "street", "big": "10 TONS 🐘🐘", "sfx": "boom"},
+    {"who": "mustafa", "text": "Easy! Then I buy a truck first!", "mood": "happy", "shot": "close_m", "bg": "street", "big": "🚚", "sfx": "ding"},
+    {"who": "omar", "text": "With what money?", "mood": "explain", "shot": "push_o", "bg": "street", "sfx": "whoosh"},
+    {"who": "mustafa", "text": "With the billion dollars.", "mood": "happy", "shot": "two", "bg": "street", "sfx": "pop"},
+    {"who": "omar", "text": "Which is IN the truck.", "mood": "smirk", "shot": "close_o", "bg": "street", "sfx": "scratch"},
+    {"who": "mustafa", "text": "...", "mood": "blank", "shot": "final_m", "bg": "street", "big": "🤯", "sfx": "boom"}
+  ]
+}

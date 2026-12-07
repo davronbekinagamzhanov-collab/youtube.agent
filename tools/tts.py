@@ -8,9 +8,14 @@ cfg = json.load(open("bible/voices.json"))
 out = f"video/public/audio/{ep}"; os.makedirs(out, exist_ok=True)
 pipe = KPipeline(lang_code="a")
 timings = []
+PRON = {"Habibi": "[Habibi](/həbˈibi/)", "habibi": "[habibi](/həbˈibi/)"}
 for i, line in enumerate(episode["lines"]):
     v = cfg[line["who"]]
-    parts = [a for _, _, a in pipe(line["text"], voice=v["voice"], speed=v["speed"])]
+    if line["text"].strip(".") == "":
+        timings.append(0); continue
+    text = line["text"]
+    for k, ph in PRON.items(): text = text.replace(k, ph)
+    parts = [a for _, _, a in pipe(text, voice=v["voice"], speed=v["speed"])]
     audio = np.concatenate([np.asarray(p) for p in parts])
     sf.write(f"{out}/{i}.wav", audio, 24000)
     timings.append(round(len(audio) / 24000, 3))

@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - name: Системные пакеты
-        run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg fonts-noto-color-emoji
       - name: Голос (Kokoro)
         run: |
           pip install -q "kokoro>=0.9" soundfile numpy
@@ -31,7 +31,8 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           node prep.mjs ${{ inputs.episode }}
-          npx remotion render src/index.ts Episode out/${{ inputs.episode }}.mp4 --log=error
+          npx remotion render src/index.ts Episode out/raw.mp4 --log=error
+          ffmpeg -y -loglevel error -i out/raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5 -c:a aac -b:a 192k out/${{ inputs.episode }}.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.episode }}

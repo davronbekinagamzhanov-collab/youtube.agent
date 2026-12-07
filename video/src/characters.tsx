@@ -100,7 +100,7 @@ export const Mustafa: React.FC<Props> = ({ mood, talk, blink, frame }) => {
       <Eyes cx={300} cy={350} mood={mood} blink={blink} />
       {[-1, 1].map((s) => <ellipse key={s} cx={300 + s * 125} cy={430} rx={26} ry={14} fill="#e8737f" opacity={0.55} />)}
       <Mouth cx={300} cy={455} mood={mood} talk={talk} />
-      {mood === "confused" && <text x="470" y="150" fontSize="120" fontFamily="Poppins" fontWeight="700" fill={OUT}>?</text>}
+      
     </svg>
   );
 };

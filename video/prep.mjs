@@ -9,9 +9,9 @@ if (fs.existsSync(tPath)) timings = JSON.parse(fs.readFileSync(tPath, "utf8"));
 let cursor = 6;
 const lines = episode.lines.map((l, i) => {
   const words = l.text.split(/\s+/).length;
-  const sec = timings ? timings[i] : Math.max(1.2, words / 2.7);
-  const dur = Math.round(sec * FPS) + 6; // небольшая пауза между репликами
-  const out = { ...l, i, start: cursor, dur, audio: timings ? `audio/${ep}/${i}.wav` : null };
+  const sec = l.text === "..." ? 0 : timings ? timings[i] : Math.max(1.0, words / 2.9);
+  const dur = Math.round(sec * FPS) + (l.text === "..." ? 40 : 3); // небольшая пауза между репликами
+  const out = { ...l, i, start: cursor, dur, audio: timings && l.text !== "..." ? `audio/${ep}/${i}.wav` : null };
   cursor += dur;
   return out;
 });
