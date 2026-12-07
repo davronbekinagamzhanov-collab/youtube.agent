@@ -1,0 +1,51 @@
+name: Voice casting v2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Системные пакеты
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+      - name: Kokoro (эталоны)
+        run: |
+          python -m venv /tmp/vk && . /tmp/vk/bin/activate
+          pip install -q kokoro soundfile
+          cd tools && python voice_casting2.py refs
+      - name: Chatterbox (эмоции)
+        run: |
+          python -m venv /tmp/vc && . /tmp/vc/bin/activate
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts soundfile
+          pip list 2>/dev/null | grep -iE "chatterbox|torch " || true
+          cd tools && python voice_casting2.py chat
+      - name: Сборка
+        run: |
+          . /tmp/vk/bin/activate && pip install -q scipy
+          cd tools && python voice_casting2.py mix
+          ffmpeg -y -loglevel error -i cast/casting2.wav -af loudnorm=I=-14:TP=-1.5 -b:a 192k /tmp/casting2.mp3
+          cp cast/legend.txt /tmp/legend.txt
+      - name: Сохранить в ветку renders
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          for n in 1 2 3 4; do
+            rm -rf /tmp/rb
+            git clone --depth 1 --branch renders "$URL" /tmp/rb
+            cd /tmp/rb
+            git config user.name "omarwhy-factory"
+            git config user.email "factory@users.noreply.github.com"
+            mkdir -p renders && cp /tmp/casting2.mp3 /tmp/legend.txt renders/
+            git add renders
+            git commit -m "voice casting v2" || exit 0
+            git push origin renders && exit 0
+            cd /; sleep 5
+          done
+          exit 1
