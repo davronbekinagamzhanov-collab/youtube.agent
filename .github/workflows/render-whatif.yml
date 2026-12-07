@@ -1,0 +1,65 @@
+name: Render What-if episode
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "ID эпизода (например ep003)"
+        required: true
+        default: "ep003"
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Освободить диск
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Системные пакеты
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg fonts-noto-color-emoji
+      - name: Эталоны голосов (Kokoro)
+        run: |
+          python -m venv /tmp/vk && . /tmp/vk/bin/activate
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch kokoro soundfile numpy && pip cache purge
+          python tools/tts_cb.py refs ${{ inputs.episode }}
+      - name: Голос (Chatterbox)
+        run: |
+          python -m venv /tmp/vc && . /tmp/vc/bin/activate
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts soundfile && pip cache purge
+          python tools/tts_cb.py voice ${{ inputs.episode }}
+      - name: Чистка голоса и звуки
+        run: |
+          python tools/tts_cb.py post ${{ inputs.episode }}
+          . /tmp/vk/bin/activate && python tools/gen_sfx.py video/public/sfx
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Рендер видео
+        working-directory: video
+        run: |
+          npm ci --no-audit --no-fund
+          node prep.mjs ${{ inputs.episode }}
+          npx remotion render src/index.ts Episode out/raw.mp4 --log=error --crf=18
+          ffmpeg -y -loglevel error -i out/raw.mp4 -c:v copy -af "loudnorm=I=-14:TP=-1.0:LRA=9" -ar 48000 -c:a aac -b:a 192k out/${{ inputs.episode }}.mp4
+          cp out/${{ inputs.episode }}.mp4 /tmp/v.mp4
+      - name: Сохранить видео в ветку renders
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          EP=${{ inputs.episode }}
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          for n in 1 2 3 4; do
+            rm -rf /tmp/rb
+            git clone --depth 1 --branch renders "$URL" /tmp/rb
+            cd /tmp/rb
+            git config user.name "omarwhy-factory"
+            git config user.email "factory@users.noreply.github.com"
+            mkdir -p renders && cp /tmp/v.mp4 renders/$EP.mp4
+            git add renders/$EP.mp4
+            git commit -m "render $EP" || exit 0
+            git push origin renders && exit 0
+            cd /; sleep 5
+          done
+          exit 1

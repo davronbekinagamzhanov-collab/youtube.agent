@@ -1,0 +1,5 @@
+{
+  "narrator": { "engine": "cb", "exaggeration": 0.75, "cfg": 0.3, "tempo": 1.07 },
+  "omar": { "engine": "cb", "exaggeration": 0.75, "cfg": 0.3, "tempo": 1.07 },
+  "mustafa": { "engine": "turbo", "ref": "am_puck", "tempo": 1.0 }
+}
