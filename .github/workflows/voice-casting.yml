@@ -19,4 +19,4 @@ jobs:
           git config user.name "omarwhy-factory"; git config user.email "factory@users.noreply.github.com"
           git fetch origin renders --depth=1 && git checkout -B renders origin/renders
           mkdir -p renders && cp /tmp/casting.mp3 renders/voice-casting.mp3
-          git add renders/voice-casting.mp3 && git commit -m "voice casting" && git push origin renders
+          git add renders/voice-casting.mp3 && git commit -m "voice casting" && for n in 1 2 3; do git push origin renders && break; git pull --rebase origin renders; done

@@ -48,4 +48,4 @@ jobs:
           git rm -rq --cached . 2>/dev/null || true
           mkdir -p renders && cp /tmp/v.mp4 renders/${{ inputs.episode }}.mp4
           git add renders/${{ inputs.episode }}.mp4
-          git commit -m "render ${{ inputs.episode }}" && git push origin renders
+          git commit -m "render ${{ inputs.episode }}" && for n in 1 2 3; do git push origin renders && break; git pull --rebase origin renders; done
