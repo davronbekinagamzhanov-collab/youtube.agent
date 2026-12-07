@@ -6,6 +6,8 @@ on:
         description: "ID эпизода (например ep001)"
         required: true
         default: "ep001"
+permissions:
+  contents: write
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -35,3 +37,14 @@ jobs:
           name: ${{ inputs.episode }}
           path: video/out/${{ inputs.episode }}.mp4
           retention-days: 14
+      - name: Сохранить видео в ветку renders
+        run: |
+          git config user.name "omarwhy-factory"
+          git config user.email "factory@users.noreply.github.com"
+          cp video/out/${{ inputs.episode }}.mp4 /tmp/v.mp4
+          git fetch origin renders --depth=1 || true
+          git checkout -B renders origin/renders 2>/dev/null || git checkout --orphan renders
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p renders && cp /tmp/v.mp4 renders/${{ inputs.episode }}.mp4
+          git add renders/${{ inputs.episode }}.mp4
+          git commit -m "render ${{ inputs.episode }}" && git push origin renders
