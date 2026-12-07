@@ -1,0 +1,6 @@
+node_modules/
+video/out/
+video/public/audio/
+video/public/sfx/
+.DS_Store
+.env

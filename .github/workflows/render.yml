@@ -1,0 +1,37 @@
+name: Render episode
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "ID эпизода (например ep001)"
+        required: true
+        default: "ep001"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Системные пакеты
+        run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - name: Голос (Kokoro)
+        run: |
+          pip install -q "kokoro>=0.9" soundfile numpy
+          python tools/tts.py ${{ inputs.episode }}
+      - name: Звуки
+        run: python tools/gen_sfx.py video/public/sfx
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Рендер видео
+        working-directory: video
+        run: |
+          npm ci --no-audit --no-fund
+          node prep.mjs ${{ inputs.episode }}
+          npx remotion render src/index.ts Episode out/${{ inputs.episode }}.mp4 --log=error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.episode }}
+          path: video/out/${{ inputs.episode }}.mp4
+          retention-days: 14
