@@ -12,17 +12,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Освободить диск
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/go" || true
+          df -h / | tail -1
       - name: Системные пакеты
         run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
       - name: Kokoro (эталоны)
         run: |
           python -m venv /tmp/vk && . /tmp/vk/bin/activate
-          pip install -q kokoro soundfile
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch kokoro soundfile && pip cache purge
           cd tools && python voice_casting2.py refs
       - name: Chatterbox (эмоции)
         run: |
           python -m venv /tmp/vc && . /tmp/vc/bin/activate
-          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts soundfile
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts soundfile && pip cache purge
           pip list 2>/dev/null | grep -iE "chatterbox|torch " || true
           cd tools && python voice_casting2.py chat
       - name: Сборка
