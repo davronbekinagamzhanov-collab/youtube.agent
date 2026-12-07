@@ -1,0 +1,22 @@
+name: Voice casting
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  cast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - run: |
+          pip install -q "kokoro>=0.9" soundfile numpy
+          python tools/voice_casting.py
+          ffmpeg -y -loglevel error -i casting.wav -af loudnorm=I=-14:TP=-1.5 -b:a 192k /tmp/casting.mp3
+      - run: |
+          git config user.name "omarwhy-factory"; git config user.email "factory@users.noreply.github.com"
+          git fetch origin renders --depth=1 && git checkout -B renders origin/renders
+          mkdir -p renders && cp /tmp/casting.mp3 renders/voice-casting.mp3
+          git add renders/voice-casting.mp3 && git commit -m "voice casting" && git push origin renders
