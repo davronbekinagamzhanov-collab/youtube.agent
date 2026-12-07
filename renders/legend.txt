@@ -1,0 +1,10 @@
+1: k_narr_onyx
+2: c_narr_default_calm
+3: c_narr_default_drama
+4: c_narr_onyx_drama
+5: c_narr_michael_drama
+6: c_turbo_narr_onyx
+7: k_must_puck
+8: c_must_puck_hype
+9: c_must_fenrir_hype
+10: c_turbo_must_puck
