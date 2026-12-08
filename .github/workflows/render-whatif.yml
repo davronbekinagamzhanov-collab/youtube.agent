@@ -2,14 +2,27 @@ name: Render What-if episode
 on:
   workflow_dispatch:
     inputs:
-      episode:
-        description: "ID эпизода (например ep003)"
+      episodes:
+        description: "Эпизоды через запятую (например ep004,ep005,ep006)"
         required: true
-        default: "ep003"
+        default: "ep004"
 permissions:
   contents: write
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.m.outputs.list }}
+    steps:
+      - id: m
+        run: echo "list=$(echo '${{ inputs.episodes }}' | tr -d ' ' | jq -R -c 'split(",")')" >> $GITHUB_OUTPUT
   render:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        ep: ${{ fromJSON(needs.plan.outputs.list) }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -24,15 +37,15 @@ jobs:
         run: |
           python -m venv /tmp/vk && . /tmp/vk/bin/activate
           pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch kokoro soundfile numpy && pip cache purge
-          python tools/tts_cb.py refs ${{ inputs.episode }}
+          python tools/tts_cb.py refs ${{ matrix.ep }}
       - name: Голос (Chatterbox)
         run: |
           python -m venv /tmp/vc && . /tmp/vc/bin/activate
           pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts soundfile && pip cache purge
-          python tools/tts_cb.py voice ${{ inputs.episode }}
+          python tools/tts_cb.py voice ${{ matrix.ep }}
       - name: Чистка голоса и звуки
         run: |
-          python tools/tts_cb.py post ${{ inputs.episode }}
+          python tools/tts_cb.py post ${{ matrix.ep }}
           . /tmp/vk/bin/activate && python tools/gen_sfx.py video/public/sfx
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
@@ -40,15 +53,15 @@ jobs:
         working-directory: video
         run: |
           npm ci --no-audit --no-fund
-          node prep.mjs ${{ inputs.episode }}
+          node prep.mjs ${{ matrix.ep }}
           npx remotion render src/index.ts Episode out/raw.mp4 --log=error --crf=18
-          ffmpeg -y -loglevel error -i out/raw.mp4 -c:v copy -af "loudnorm=I=-14:TP=-1.0:LRA=9" -ar 48000 -c:a aac -b:a 192k out/${{ inputs.episode }}.mp4
-          cp out/${{ inputs.episode }}.mp4 /tmp/v.mp4
+          ffmpeg -y -loglevel error -i out/raw.mp4 -c:v copy -af "loudnorm=I=-14:TP=-1.0:LRA=9" -ar 48000 -c:a aac -b:a 192k out/${{ matrix.ep }}.mp4
+          cp out/${{ matrix.ep }}.mp4 /tmp/v.mp4
       - name: Сохранить видео в ветку renders
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          EP=${{ inputs.episode }}
+          EP=${{ matrix.ep }}
           URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           for n in 1 2 3 4; do
             rm -rf /tmp/rb

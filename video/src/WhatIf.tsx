@@ -81,7 +81,7 @@ const Night: React.FC<{ l: L; local: number; frame: number }> = ({ l, local, fra
 };
 
 const Beach: React.FC<{ l: L; local: number; frame: number }> = ({ l, local, frame }) => {
-  const tide = l.tideAnim ? interpolate(local, [10, l.dur - 10], l.tideAnim, { ...clamp, easing: Easing.inOut(Easing.cubic) }) : l.tide;
+  const tide = val(l, "tide", local) || 100;
   const sea = 1260 - tide * 2.4; // уровень воды на берегу
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
@@ -125,8 +125,8 @@ const Reef: React.FC<{ frame: number }> = ({ frame }) => (
 );
 
 const Space: React.FC<{ l: L; local: number; frame: number }> = ({ l, local, frame }) => {
-  let tilt = l.tiltAnim ? interpolate(local, [12, l.dur - 20], l.tiltAnim, { ...clamp, easing: Easing.inOut(Easing.cubic) }) : l.tilt;
-  if (l.tilt > 60) tilt += Math.sin(frame / 3) * 3;
+  let tilt = val(l, "tilt", local) || 23.4;
+  if (tilt > 60) tilt += Math.sin(frame / 3) * 3;
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
       <rect width={W} height={H} fill="#02030a" />
@@ -168,23 +168,64 @@ const Split: React.FC<{ local: number; frame: number }> = ({ local, frame }) => 
   );
 };
 
-// ---------- HUD ----------
+// ---------- HUD (универсальный: episode.hud) ----------
+const HUD = ((data as any).hud || []) as { key: string; label: string; unit: string; max: number; good?: string; bad?: string; badAbove?: number; badBelow?: number }[];
+const val = (l: L, key: string, local: number) => {
+  const an = (l as any).anim?.[key];
+  return an ? interpolate(local, [10, l.dur - 12], an, { ...clamp, easing: Easing.inOut(Easing.cubic) }) : ((l as any).vals?.[key] ?? 0);
+};
 const Hud: React.FC<{ l: L; local: number; frame: number }> = ({ l, local }) => {
-  const tide = l.tideAnim ? interpolate(local, [10, l.dur - 10], l.tideAnim, clamp) : l.tide;
-  const tilt = l.tiltAnim ? interpolate(local, [12, l.dur - 20], l.tiltAnim, clamp) : l.tilt;
-  const danger = tilt > 40;
-  const box = (label: string, val: string, frac: number, col: string) => (
-    <div style={{ width: 440, padding: "18px 26px", borderRadius: 26, background: "rgba(8,10,24,.78)", border: `4px solid ${col}` }}>
-      <div style={{ fontFamily: "Poppins", fontWeight: 700, fontSize: 30, color: "#aab3d6", letterSpacing: 2 }}>{label}</div>
-      <div style={{ fontFamily: "Poppins", fontWeight: 700, fontSize: 64, color: col, lineHeight: 1.1 }}>{val}</div>
-      <div style={{ height: 14, borderRadius: 7, background: "#222842", marginTop: 8 }}><div style={{ height: 14, borderRadius: 7, width: `${Math.max(3, frac * 100)}%`, background: col }} /></div>
+  if (!HUD.length) return null;
+  return (
+    <div style={{ position: "absolute", top: 150, left: 60, right: 60, display: "flex", justifyContent: "space-between", gap: 20 }}>
+      {HUD.map((h) => {
+        const v = val(l, h.key, local);
+        const bad = (h.badAbove !== undefined && v > h.badAbove) || (h.badBelow !== undefined && v < h.badBelow);
+        const col = bad ? (h.bad || "#ff4d4d") : (h.good || "#7dff9b");
+        return (
+          <div key={h.key} style={{ flex: 1, padding: "18px 26px", borderRadius: 26, background: "rgba(8,10,24,.78)", border: `4px solid ${col}` }}>
+            <div style={{ fontFamily: "Poppins", fontWeight: 700, fontSize: 30, color: "#aab3d6", letterSpacing: 2 }}>{h.label}</div>
+            <div style={{ fontFamily: "Poppins", fontWeight: 700, fontSize: 64, color: col, lineHeight: 1.1 }}>{Math.abs(v) >= 100 || h.unit === "%" ? Math.round(v).toLocaleString("en-US") : v.toFixed(1)}{h.unit}</div>
+            <div style={{ height: 14, borderRadius: 7, background: "#222842", marginTop: 8 }}><div style={{ height: 14, borderRadius: 7, width: `${Math.min(100, Math.max(3, (v / h.max) * 100))}%`, background: col }} /></div>
+          </div>
+        );
+      })}
     </div>
   );
+};
+
+// ---------- пропсы-эмодзи (любая тема без нового кода) ----------
+type P = { e: string; x: number; y: number; s?: number; fx?: string; d?: number };
+const Props: React.FC<{ l: L; local: number; frame: number }> = ({ l, local, frame }) => (
+  <>{(((l as any).props || []) as P[]).map((p, k) => {
+    const d = p.d ?? k * 5;
+    const sp = spring({ frame: local - d, fps: 30, config: { damping: 11, stiffness: 160 } });
+    let tx = 0, ty = 0, rot = 0, sc = sp, op = 1;
+    if (p.fx === "fall") { ty = interpolate(sp, [0, 1], [-900, 0]); sc = 1; }
+    if (p.fx === "fly") { tx = interpolate(local - d, [0, l.dur], [-700, 900], clamp); sc = 1; rot = 8; }
+    if (p.fx === "slide") { tx = interpolate(local - d, [0, l.dur], [0, 1200], { ...clamp, easing: Easing.in(Easing.quad) }); rot = (local - d) * 6; }
+    if (p.fx === "float") { ty = Math.sin((frame + k * 20) / 12) * 40; rot = Math.sin(frame / 20 + k) * 15; }
+    if (p.fx === "shake") { tx = Math.sin(frame * 2.3 + k) * 14; ty = Math.cos(frame * 1.9) * 10; }
+    if (p.fx === "spin") rot = (local - d) * 12;
+    if (p.fx === "grow") sc = interpolate(local - d, [0, l.dur], [0.3, 2.2], clamp);
+    if (p.fx === "vanish") { op = interpolate(local, [d + 10, d + 18], [1, 0], clamp); sc = interpolate(local, [d + 10, d + 18], [1, 1.8], clamp); }
+    return <div key={k} style={{ position: "absolute", left: p.x - 200, top: p.y - 200, width: 400, height: 400, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 220 * (p.s ?? 1), opacity: op, transform: `translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`, filter: "drop-shadow(0 18px 0 rgba(0,0,0,.35))" }}>{p.e}</div>;
+  })}</>
+);
+
+// ---------- универсальный фон-градиент ----------
+const PAL: Record<string, [string, string]> = { day: ["#5ec8ff", "#c9f0ff"], street: ["#7fd3ff", "#ffe9b0"], lab: ["#0e1630", "#1f2b55"], fire: ["#2a0505", "#ff6a1f"], ice: ["#0b2a4a", "#bfeaff"], body: ["#120818", "#4a1230"], desert: ["#ffb347", "#ffe08a"], toxic: ["#06140a", "#2f8f3a"], dark: ["#02030a", "#141a33"] };
+const Grad: React.FC<{ name: string; frame: number }> = ({ name, frame }) => {
+  const [a, b] = PAL[name] || PAL.dark;
   return (
-    <div style={{ position: "absolute", top: 150, left: 60, right: 60, display: "flex", justifyContent: "space-between" }}>
-      {box("🌊 TIDES", `${Math.round(tide)}%`, tide / 100, tide < 50 ? "#ffb02e" : "#4fd2ff")}
-      {box("🌍 EARTH TILT", `${tilt.toFixed(1)}°`, tilt / 90, danger ? "#ff4d4d" : "#7dff9b")}
-    </div>
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+      <defs><linearGradient id={`g${name}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
+      <rect width={W} height={H} fill={`url(#g${name})`} />
+      {Array.from({ length: 13 }).map((_, k) => <line key={k} x1={0} y1={k * 160 + (frame * 2) % 160} x2={W} y2={k * 160 + (frame * 2) % 160} stroke="#fff" opacity={0.06} strokeWidth={3} />)}
+      {Array.from({ length: 8 }).map((_, k) => <line key={"v" + k} x1={k * 154} y1={0} x2={k * 154} y2={H} stroke="#fff" opacity={0.05} strokeWidth={3} />)}
+      {name === "day" || name === "street" ? [0, 1, 2].map((k) => <ellipse key={k} cx={((k * 420 + frame * 1.5) % 1500) - 200} cy={300 + k * 180} rx={170} ry={60} fill="#fff" opacity={0.85} />) : null}
+      <rect x={0} y={1500} width={W} height={420} fill="#000" opacity={0.28} />
+    </svg>
   );
 };
 
@@ -249,7 +290,7 @@ export const WhatIf: React.FC = () => {
   const cut = prev && prev.bg !== l.bg;
   const flash = cut ? interpolate(local, [0, 8], [0.85, 0], clamp) : 0;
   const zb = cut ? interpolate(local, [0, 8], [1.25, 1], clamp) : 1;
-  const ground = l.bg === "night" || l.bg === "beach";
+  const ground = (l as any).hero ?? (l.bg === "night" || l.bg === "beach" || l.who === "mustafa");
   const talking = l.who === "mustafa" && local < l.dur - 8;
   const talk = talking ? Math.abs(Math.sin(frame * 0.85)) * (0.5 + 0.5 * Math.abs(Math.sin(frame * 0.31))) : 0;
   const mMood: Mood = l.mood || (l.moon === "on" || l.moon === "return" ? "happy" : "confused");
@@ -257,13 +298,14 @@ export const WhatIf: React.FC = () => {
   const omarIn = showOmar ? spring({ frame: frame - lines[lines.length - 2].start, fps: 30, config: { damping: 14 } }) : 0;
   const omarTalk = showOmar && l.who === "narrator" && local < l.dur - 8 ? Math.abs(Math.sin(frame * 0.8)) * 0.8 : 0;
   const bgEl = l.bg === "night" ? <Night l={l} local={local} frame={frame} /> : l.bg === "beach" ? <Beach l={l} local={local} frame={frame} />
-    : l.bg === "reef" ? <Reef frame={frame} /> : l.bg === "space" ? <Space l={l} local={local} frame={frame} /> : <Split local={local} frame={frame} />;
+    : l.bg === "reef" ? <Reef frame={frame} /> : l.bg === "space" ? <Space l={l} local={local} frame={frame} /> : l.bg === "split" ? <Split local={local} frame={frame} /> : <Grad name={l.bg} frame={frame} />;
 
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <style>{FONT}</style>
       <AbsoluteFill style={{ transform: `translate(${c.tx}px, ${c.ty}px) scale(${c.scale * zb})`, transformOrigin: "50% 55%" }}>
         {bgEl}
+        <Props l={l} local={local} frame={frame} />
         {ground && (
           <div style={{ position: "absolute", left: showOmar ? 40 : 230, top: 1150 + Math.sin(frame / 9) * 6, width: 560, height: 940, transition: "none" }}>
             <Mustafa mood={mMood} talk={talk} blink={(frame + 13) % 97 < 4} frame={frame} />
@@ -281,6 +323,11 @@ export const WhatIf: React.FC = () => {
       <Badge frame={frame} />
       {l.big && <Big text={l.big} local={local} />}
       <Captions l={l} local={local} />
+      {(l as any).cta && (
+        <div style={{ position: "absolute", top: 1060, width: "100%", textAlign: "center", transform: `scale(${1 + 0.06 * Math.sin(frame / 4)})` }}>
+          <span style={{ fontFamily: "Poppins", fontWeight: 700, fontSize: 62, color: "#fff", background: "#e0313b", padding: "18px 40px", borderRadius: 60, border: "6px solid #fff" }}>{(l as any).cta}</span>
+        </div>
+      )}
       <div style={{ position: "absolute", top: 70, width: "100%", textAlign: "center", fontFamily: "Poppins", fontWeight: 700, fontSize: 34, color: "#fff", opacity: 0.85, letterSpacing: 3 }}>OMAR WHY?</div>
       {/* прогресс-бар: удерживает до конца */}
       <div style={{ position: "absolute", bottom: 0, left: 0, height: 12, width: `${(frame / durationInFrames) * 100}%`, background: "#ffd84d" }} />

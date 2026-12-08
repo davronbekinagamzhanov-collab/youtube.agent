@@ -1,0 +1,27 @@
+{
+  "title": "What if friction disappeared for 5 seconds?",
+  "format": "whatif",
+  "gap": 6,
+  "hud": [
+    { "key": "fr", "label": "🧲 FRICTION", "unit": "%", "max": 100, "badBelow": 50 },
+    { "key": "ch", "label": "💥 CHAOS", "unit": "%", "max": 100, "badAbove": 50, "good": "#7dff9b" }
+  ],
+  "sources": [
+    "Walking needs static friction between shoe and ground (standard physics)",
+    "Car tires need friction to accelerate, brake and steer",
+    "Knots, nails and screws hold by friction; yarn/thread in fabric held by fiber friction"
+  ],
+  "lines": [
+    { "who": "narrator", "text": "In one second, friction on Earth turns off. For just five seconds.", "bg": "street", "t": "SECOND 0", "shot": "push", "sfx": "boom", "vals": { "fr": 100, "ch": 0 }, "anim": { "fr": [100, 0] }, "props": [{ "e": "🧲", "x": 540, "y": 1180, "s": 1.2, "fx": "vanish", "d": 20 }] },
+    { "who": "mustafa", "text": "[gasp] Wait, why is everything sliding?!", "bg": "street", "shot": "punch_m", "mood": "shock", "sfx": "whoosh", "vals": { "fr": 0, "ch": 20 }, "props": [{ "e": "🛹", "x": 200, "y": 1500, "s": 0.8, "fx": "slide" }] },
+    { "who": "narrator", "text": "First, you can't walk. Every step just slips, like ice, but way worse.", "bg": "ice", "t": "+1 SECOND", "shot": "shake", "big": "CAN'T WALK 🧊", "sfx": "tick", "vals": { "fr": 0, "ch": 35 }, "hero": true, "props": [{ "e": "👟", "x": 820, "y": 1300, "s": 0.9, "fx": "slide" }] },
+    { "who": "narrator", "text": "Cars can't brake. Can't steer. They just keep gliding in a straight line.", "bg": "street", "t": "+2 SECONDS", "shot": "push", "big": "NO BRAKES 🚗💨", "sfx": "tick", "vals": { "fr": 0, "ch": 55 }, "anim": { "ch": [40, 55] }, "props": [{ "e": "🚗", "x": 300, "y": 1300, "s": 1.3, "fx": "fly" }, { "e": "🚕", "x": 300, "y": 1600, "s": 1.1, "fx": "fly", "d": 12 }] },
+    { "who": "narrator", "text": "Your shoelaces untie themselves. Knots only work because of friction.", "bg": "lab", "t": "+3 SECONDS", "shot": "push", "big": "KNOTS = FRICTION 🪢", "sfx": "tick", "vals": { "fr": 0, "ch": 70 }, "props": [{ "e": "🪢", "x": 540, "y": 1250, "s": 1.5, "fx": "spin" }] },
+    { "who": "mustafa", "text": "[chuckle] Okay that's kinda funny though.", "bg": "street", "shot": "punch_m", "mood": "smirk", "sfx": "pop", "vals": { "fr": 0, "ch": 70 } },
+    { "who": "narrator", "text": "Not funny. Nails and screws are held by friction too. Buildings start to loosen.", "bg": "fire", "t": "+4 SECONDS", "shot": "shake", "big": "SCREWS SLIP 🔩", "sfx": "boom", "vals": { "fr": 0, "ch": 90 }, "anim": { "ch": [75, 90] }, "props": [{ "e": "🔩", "x": 300, "y": 1200, "s": 1, "fx": "fall" }, { "e": "🏢", "x": 740, "y": 1350, "s": 1.6, "fx": "shake" }] },
+    { "who": "narrator", "text": "And your clothes? Threads are held together by friction. They start falling apart.", "bg": "body", "t": "+5 SECONDS", "shot": "push", "big": "CLOTHES 🧵❌", "sfx": "riser", "vals": { "fr": 0, "ch": 100 }, "anim": { "ch": [90, 100] }, "props": [{ "e": "🧵", "x": 300, "y": 1250, "s": 1.2, "fx": "float" }, { "e": "👕", "x": 760, "y": 1250, "s": 1.3, "fx": "float" }] },
+    { "who": "mustafa", "text": "[gasp] Omar! Turn it back ON!", "bg": "street", "shot": "punch_m", "mood": "shock", "sfx": "boom", "vals": { "fr": 0, "ch": 100 } },
+    { "who": "narrator", "text": "Friction is back. Five seconds. That's all it took.", "bg": "street", "t": "BACK TO NOW", "hero": true, "shot": "push", "sfx": "ding", "vals": { "fr": 100, "ch": 0 }, "anim": { "fr": [0, 100] }, "props": [{ "e": "🧲", "x": 540, "y": 1180, "s": 1.2 }] },
+    { "who": "narrator", "text": "Part two, friction gone for one whole minute. Ten thousand likes and I make it.", "bg": "dark", "shot": "two", "big": "PART 2? 👀", "cta": "👍 10K LIKES = PART 2", "sfx": "pop", "vals": { "fr": 100, "ch": 0 }, "hero": true }
+  ]
+}
