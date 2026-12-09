@@ -4,9 +4,9 @@
 Квота: ~100 ед. за поиск. 12 запросов ≈ 1 300 ед. из 10 000 бесплатных в день.
 Запуск: YT_API_KEY=... python tools/scout.py
 """
-import json, os, sys, urllib.parse, urllib.request, datetime as dt
+import json, os, urllib.error, sys, urllib.parse, urllib.request, datetime as dt
 
-KEY = os.environ.get("YT_API_KEY")
+KEY = (os.environ.get("YT_API_KEY") or "").strip()
 if not KEY:
     sys.exit("Нет YT_API_KEY (добавь в GitHub Secrets)")
 DAYS = int(os.environ.get("SCOUT_DAYS", "30"))
@@ -31,8 +31,8 @@ for q in QUERIES:
         r = get("search", part="snippet", q=q, type="video", videoDuration="short",
                 order="viewCount", publishedAfter=since, relevanceLanguage="en",
                 regionCode="US", maxResults=50)
-    except Exception as e:
-        print("search fail", q, e); continue
+    except urllib.error.HTTPError as e:
+        print("search fail", q, e.code, e.read().decode()[:300]); continue
     for it in r.get("items", []):
         ids[it["id"]["videoId"]] = q
 
