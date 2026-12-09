@@ -1,0 +1,24 @@
+name: Scout (free YouTube API)
+on:
+  schedule:
+    - cron: "17 3 * * 6"   # суббота 08:17 Алматы — за день до воскресного мозга
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Разведка
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: python tools/scout.py
+      - name: Сохранить отчёт
+        run: |
+          git config user.name "omarwhy-factory"
+          git config user.email "factory@users.noreply.github.com"
+          git add scout && git commit -m "scout $(date +%F)" || exit 0
+          for n in 1 2 3; do git push && exit 0; git pull --rebase; done
