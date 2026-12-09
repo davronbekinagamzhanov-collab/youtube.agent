@@ -22,6 +22,6 @@
     { "who": "narrator", "text": "And your clothes? Threads are held together by friction. They start falling apart.", "bg": "body", "t": "+5 SECONDS", "shot": "push", "big": "CLOTHES 🧵❌", "sfx": "riser", "vals": { "fr": 0, "ch": 100 }, "anim": { "ch": [90, 100] }, "props": [{ "e": "🧵", "x": 300, "y": 1250, "s": 1.2, "fx": "float" }, { "e": "👕", "x": 760, "y": 1250, "s": 1.3, "fx": "float" }] },
     { "who": "mustafa", "text": "[gasp] Omar! Turn it back ON!", "bg": "street", "shot": "punch_m", "mood": "shock", "sfx": "boom", "vals": { "fr": 0, "ch": 100 } },
     { "who": "narrator", "text": "Friction is back. Five seconds. That's all it took.", "bg": "street", "t": "BACK TO NOW", "hero": true, "shot": "push", "sfx": "ding", "vals": { "fr": 100, "ch": 0 }, "anim": { "fr": [0, 100] }, "props": [{ "e": "🧲", "x": 540, "y": 1180, "s": 1.2 }] },
-    { "who": "narrator", "text": "Part two, friction gone for one whole minute. Ten thousand likes and I make it.", "bg": "dark", "shot": "two", "big": "PART 2? 👀", "cta": "👍 10K LIKES = PART 2", "sfx": "pop", "vals": { "fr": 100, "ch": 0 }, "hero": true }
+    { "who": "narrator", "text": "Part two, friction gone for one whole minute. Ten thousand likes and I make it.", "bg": "dark", "shot": "two", "big": "PART 2? 👀", "cta": "PART 2 TOMORROW 👀", "sfx": "pop", "vals": { "fr": 100, "ch": 0 }, "hero": true }
   ]
 }
