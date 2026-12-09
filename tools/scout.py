@@ -4,7 +4,7 @@
 Квота: ~100 ед. за поиск. 12 запросов ≈ 1 300 ед. из 10 000 бесплатных в день.
 Запуск: YT_API_KEY=... python tools/scout.py
 """
-import json, os, urllib.error, sys, urllib.parse, urllib.request, datetime as dt
+import json, os, re, urllib.error, sys, urllib.parse, urllib.request, datetime as dt
 
 KEY = (os.environ.get("YT_API_KEY") or "").strip()
 if not KEY:
@@ -53,7 +53,16 @@ rows = []
 for v in vids:
     s = v["statistics"]; views = int(s.get("viewCount", 0)); subs = chs.get(v["snippet"]["channelId"], 0)
     likes = int(s.get("likeCount", 0) or 0); com = int(s.get("commentCount", 0) or 0)
+    t = v["snippet"]["title"]; tl = t.lower()
     if views < 100_000:
+        continue
+    # только наш формат: вопрос/наука, английский, без рекламы и клипов
+    if not re.search(r"what if|what happens|what would|happen if|could you|would you|survive|why |how (do|does|would|long|much|many)|science|explained|if you", tl):
+        continue
+    if re.search(r"comment|official|music video|lyrics|#fyp|giveaway|link in bio", tl):
+        continue
+    ascii_share = sum(c.isascii() for c in t) / max(len(t), 1)
+    if ascii_share < 0.9 or re.search(r"hindi|india|kyun|hai\b", tl):
         continue
     rows.append({
         "title": v["snippet"]["title"], "id": v["id"], "channel": v["snippet"]["channelTitle"],
