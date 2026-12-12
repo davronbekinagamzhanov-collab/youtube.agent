@@ -4,6 +4,15 @@
 Рассказчик = Омар (голос Chatterbox, bible/voices_cb.json). Мустафа = «ты», с ним всё происходит, кричит 2–3 короткие реплики.
 Религию и национальности не трогаем. Чужих персонажей (Marvel, аниме и т.п.) не используем. Только наука + свои существа.
 
+## ГЛАВНЫЙ ФОРМАТ с 13.12.2026: «Imagine YOU…» (по анализу 23 вирусных видео, claude/analiz-video-2026-12-11.md)
+- История от ВТОРОГО лица: первая фраза «Imagine you…» / «You're…» + ставка в первом кадре ($, °F, таймер, % выжить).
+- Мустафа = «ты» в кадре (hero:true), Омар = рассказчик, считает РЕАЛЬНЫЕ последствия (налоги, физика, законы).
+- Эскалация: HUD-цифра растёт каждые 3–5 сек (anim), на каждом шаге sfx boom/tick + звукоподражание текстом в props ({"txt":"THUMP!","c":"#ffd84d"}).
+- Финал чередовать: (а) "choice": {"a":"…","b":"…"} + фраза «A or B? Comment 👇»; (б) СЕРИАЛ: клиффхэнгер + choice + "cta":"WINNER = PART 2 TOMORROW 👀" → следующая серия = Part 2 по самому популярному ответу (по умолчанию — более интересный вариант); (в) петля.
+- 2 из 7 серий в неделю — «What if X disappeared/for 5 seconds» (проверенный формат), 1 — «как выжить при…» (факты по шагам), остальные — «Imagine you…» со ставкой.
+- Выбор A/B — только безопасные дилеммы (деньги, время, риск). Никакого насилия, оружия, вреда людям.
+- HUD для денег: {"key":"m","label":"💰 OFFER","pre":"$","unit":"","max":…}.
+
 ## Что доказанно залетает (разбор vidIQ, дек 2026; каналы 268–55K подписчиков, 0.5–19M просмотров)
 1. «What if X disappeared for 5 seconds» (friction, oxygen, skeleton) — 1.5–3M.
 2. «What if YOUR body…» (сердце колибри, ноги растут ×2 каждую секунду) — 1–3M.
@@ -45,7 +54,21 @@
 Название = вопрос + 1 эмодзи. Описание: 1 строка + #whatif #science #facts #shorts + 1 тематический.
 Not made for kids. Время: 22:00 и 05:00 Алматы (12:00 / 19:00 ET). 1 серия в день (лучше 1 сильная, чем 2 слабых).
 
-## Очередь тем
+## Очередь тем (новые сверху — из анализа)
+- [ ] Imagine a stranger offers you $10M to never touch your phone again
+- [ ] You're lost in a forest at −20°F with only a lighter
+- [ ] You find a gold bar the size of a car in your backyard
+- [ ] You win $100M at 18 — how much do taxes take?
+- [ ] You're stuck in an elevator for 3 days
+- [ ] A meteorite lands in your yard — can you sell it?
+- [ ] You find a diamond on a public beach — who owns it?
+- [ ] You inherit a skyscraper — what does it cost per month?
+- [ ] You must survive one night in a mall after closing
+- [ ] Every light in your city goes out at 3 AM
+- [ ] You get $1 for every step you take
+- [ ] You become the richest person on Earth for one day
+
+## Старая очередь
 - [x] ep003 Moon disappeared (готово)
 - [x] ep004 Friction gone 5 seconds (готово)
 - [ ] Gravity off for 5 seconds

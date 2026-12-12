@@ -169,7 +169,7 @@ const Split: React.FC<{ local: number; frame: number }> = ({ local, frame }) => 
 };
 
 // ---------- HUD (универсальный: episode.hud) ----------
-const HUD = ((data as any).hud || []) as { key: string; label: string; unit: string; max: number; good?: string; bad?: string; badAbove?: number; badBelow?: number }[];
+const HUD = ((data as any).hud || []) as { pre?: string; key: string; label: string; unit: string; max: number; good?: string; bad?: string; badAbove?: number; badBelow?: number }[];
 const val = (l: L, key: string, local: number) => {
   const an = (l as any).anim?.[key];
   return an ? interpolate(local, [10, l.dur - 12], an, { ...clamp, easing: Easing.inOut(Easing.cubic) }) : ((l as any).vals?.[key] ?? 0);
@@ -185,7 +185,7 @@ const Hud: React.FC<{ l: L; local: number; frame: number }> = ({ l, local }) => 
         return (
           <div key={h.key} style={{ flex: 1, padding: "18px 26px", borderRadius: 26, background: "rgba(8,10,24,.78)", border: `4px solid ${col}` }}>
             <div style={{ fontFamily: "Poppins", fontWeight: 700, fontSize: 30, color: "#aab3d6", letterSpacing: 2 }}>{h.label}</div>
-            <div style={{ fontFamily: "Poppins", fontWeight: 700, fontSize: 64, color: col, lineHeight: 1.1 }}>{Math.abs(v) >= 100 || h.unit === "%" ? Math.round(v).toLocaleString("en-US") : v.toFixed(1)}{h.unit}</div>
+            <div style={{ fontFamily: "Poppins", fontWeight: 700, fontSize: 64, color: col, lineHeight: 1.1 }}>{h.pre || ""}{Math.abs(v) >= 100 || h.unit === "%" ? Math.round(v).toLocaleString("en-US") : v.toFixed(1)}{h.unit}</div>
             <div style={{ height: 14, borderRadius: 7, background: "#222842", marginTop: 8 }}><div style={{ height: 14, borderRadius: 7, width: `${Math.min(100, Math.max(3, (v / h.max) * 100))}%`, background: col }} /></div>
           </div>
         );
@@ -195,7 +195,7 @@ const Hud: React.FC<{ l: L; local: number; frame: number }> = ({ l, local }) => 
 };
 
 // ---------- пропсы-эмодзи (любая тема без нового кода) ----------
-type P = { e: string; x: number; y: number; s?: number; fx?: string; d?: number };
+type P = { e?: string; txt?: string; x: number; y: number; s?: number; fx?: string; d?: number; c?: string };
 const Props: React.FC<{ l: L; local: number; frame: number }> = ({ l, local, frame }) => (
   <>{(((l as any).props || []) as P[]).map((p, k) => {
     const d = p.d ?? k * 5;
@@ -209,7 +209,7 @@ const Props: React.FC<{ l: L; local: number; frame: number }> = ({ l, local, fra
     if (p.fx === "spin") rot = (local - d) * 12;
     if (p.fx === "grow") sc = interpolate(local - d, [0, l.dur], [0.3, 2.2], clamp);
     if (p.fx === "vanish") { op = interpolate(local, [d + 10, d + 18], [1, 0], clamp); sc = interpolate(local, [d + 10, d + 18], [1, 1.8], clamp); }
-    return <div key={k} style={{ position: "absolute", left: p.x - 200, top: p.y - 200, width: 400, height: 400, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 220 * (p.s ?? 1), opacity: op, transform: `translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`, filter: "drop-shadow(0 18px 0 rgba(0,0,0,.35))" }}>{p.e}</div>;
+    return <div key={k} style={{ position: "absolute", left: p.x - 200, top: p.y - 200, width: 400, height: 400, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 220 * (p.s ?? 1), opacity: op, transform: `translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`, filter: "drop-shadow(0 18px 0 rgba(0,0,0,.35))" }}>{p.txt ? <span style={{ fontFamily: "Poppins", fontWeight: 700, fontSize: 110 * (p.s ?? 1), color: p.c || "#fff", WebkitTextStroke: "14px #10121f", paintOrder: "stroke fill", whiteSpace: "nowrap", transform: "rotate(-8deg)", display: "inline-block" }}>{p.txt}</span> : p.e}</div>;
   })}</>
 );
 
@@ -323,6 +323,22 @@ export const WhatIf: React.FC = () => {
       <Badge frame={frame} />
       {l.big && <Big text={l.big} local={local} />}
       <Captions l={l} local={local} />
+      {(l as any).choice && (() => {
+        const ch = (l as any).choice as { a: string; b: string };
+        const sa = spring({ frame: local - 4, fps: 30, config: { damping: 12 } });
+        const sb = spring({ frame: local - 12, fps: 30, config: { damping: 12 } });
+        const card = (k: string, t: string, col: string, sp: number) => (
+          <div style={{ transform: `scale(${sp})`, background: col, borderRadius: 34, padding: "26px 34px", border: "6px solid #fff", boxShadow: "0 14px 0 rgba(0,0,0,.4)", width: 440 }}>
+            <div style={{ fontFamily: "Poppins", fontWeight: 700, fontSize: 84, color: "#fff", lineHeight: 1 }}>{k}</div>
+            <div style={{ fontFamily: "Poppins", fontWeight: 700, fontSize: 40, color: "#fff", lineHeight: 1.15, marginTop: 8 }}>{t}</div>
+          </div>
+        );
+        return (
+          <div style={{ position: "absolute", top: 1040, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 36 }}>
+            {card("A", ch.a, "#2f7cf6", sa)}{card("B", ch.b, "#e0313b", sb)}
+          </div>
+        );
+      })()}
       {(l as any).cta && (
         <div style={{ position: "absolute", top: 1060, width: "100%", textAlign: "center", transform: `scale(${1 + 0.06 * Math.sin(frame / 4)})` }}>
           <span style={{ fontFamily: "Poppins", fontWeight: 700, fontSize: 62, color: "#fff", background: "#e0313b", padding: "18px 40px", borderRadius: 60, border: "6px solid #fff" }}>{(l as any).cta}</span>
