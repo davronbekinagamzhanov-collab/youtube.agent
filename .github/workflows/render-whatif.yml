@@ -47,6 +47,7 @@ jobs:
         run: |
           python tools/tts_cb.py post ${{ matrix.ep }}
           . /tmp/vk/bin/activate && python tools/gen_sfx.py video/public/sfx
+          pip install -q faster-whisper && python tools/tts_cb.py words ${{ matrix.ep }} || echo "whisper skipped"
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - name: Рендер видео

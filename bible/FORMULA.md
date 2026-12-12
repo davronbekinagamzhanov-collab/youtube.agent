@@ -45,7 +45,7 @@
     "big"?, "cta"?, "sfx":"boom|whoosh|tick|riser|pop|ding|scratch", "mood"?(shock|confused|smirk|happy),
     "hero"?:true (показать Мустафу), "vals":{key:число}, "anim"?:{key:[от,до]},
     "props"?:[{ "e":"эмодзи", "x":0-1080, "y":900-1700, "s":масштаб, "fx":"fall|fly|slide|float|shake|spin|grow|vanish", "d":задержка }] }] }
-Фоны bg: night, beach, reef, space (vals.tilt), split, и градиенты: day, street, lab, fire, ice, body, desert, toxic, dark.
+Фоны bg: night, beach, reef, space (vals.tilt), split, forest ("fire":true — костёр), house (окна загораются), elevator, mall, desert, money, и градиенты: day, street, lab, fire, ice, body, desert, toxic, dark.
 
 ## Воскресный разбор
 - Если в weeks/ есть stats-*.md (цифры «chose to view» и досмотр от Давронбека) — выбери 3 лучших и 3 худших, повтори темы/хуки лучших, не повторяй худшие.

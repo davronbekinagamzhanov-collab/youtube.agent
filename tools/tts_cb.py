@@ -75,4 +75,25 @@ def post():
     print(ep, "голос готов:", round(sum(timings), 1), "сек")
 
 
-{"refs": refs, "voice": voice, "post": post}[mode]()
+def words():
+    """Тайминги каждого слова (faster-whisper, CPU) -> words.json"""
+    from faster_whisper import WhisperModel
+    m = WhisperModel("base.en", device="cpu", compute_type="int8")
+    out_words = []
+    for i, l in enumerate(episode["lines"]):
+        f = f"{out}/{i}.wav"
+        if not os.path.exists(f):
+            out_words.append([]); continue
+        segs, _ = m.transcribe(f, word_timestamps=True, language="en", beam_size=1)
+        ws = []
+        for sg in segs:
+            for w in (sg.words or []):
+                t = w.word.strip()
+                if t:
+                    ws.append([t, round(w.start, 3), round(w.end, 3)])
+        out_words.append(ws)
+    json.dump(out_words, open(f"{out}/words.json", "w"))
+    print("слова с таймингами:", sum(len(x) for x in out_words))
+
+
+{"refs": refs, "voice": voice, "post": post, "words": words}[mode]()

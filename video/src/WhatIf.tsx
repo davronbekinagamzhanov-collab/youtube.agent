@@ -3,6 +3,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import data from "./data.json";
 import { Mustafa, Omar, Mood } from "./characters";
+import { Forest, House, Elevator, Mall, Desert, Money } from "./scenes2";
 
 const FONT = `@font-face{font-family:'Poppins';src:url('${staticFile("fonts/Poppins-Bold.ttf")}') format('truetype');font-weight:700;}`;
 type L = {
@@ -252,17 +253,31 @@ const Big: React.FC<{ text: string; local: number }> = ({ text, local }) => {
 };
 
 const Captions: React.FC<{ l: L; local: number }> = ({ l, local }) => {
-  const words = l.caption.toUpperCase().split(/\s+/).filter(Boolean);
-  if (!words.length) return null;
-  const p = Math.min(0.999, local / Math.max(1, l.dur - 8));
-  const idx = Math.floor(p * words.length);
+  const tw = (l as any).words as [string, number, number][] | null;
+  let words: string[]; let idx: number; let chunkStartFrame: number;
+  if (tw && tw.length) {
+    // точная синхронизация по Whisper
+    const t = local / 30;
+    words = tw.map((w) => w[0].replace(/[",]/g, "").toUpperCase());
+    idx = 0;
+    for (let k = 0; k < tw.length; k++) if (t >= tw[k][1] - 0.05) idx = k;
+    const c0 = Math.floor(idx / 3) * 3;
+    chunkStartFrame = Math.round(tw[c0][1] * 30);
+  } else {
+    words = l.caption.toUpperCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return null;
+    const p = Math.min(0.999, local / Math.max(1, l.dur - 8));
+    idx = Math.floor(p * words.length);
+    chunkStartFrame = Math.floor((Math.floor(idx / 3) * 3 / words.length) * (l.dur - 8));
+  }
   const c0 = Math.floor(idx / 3) * 3;
-  const pop = spring({ frame: local - Math.floor((c0 / words.length) * (l.dur - 8)), fps: 30, config: { damping: 12, stiffness: 260 } });
+  const pop = spring({ frame: local - chunkStartFrame, fps: 30, config: { damping: 12, stiffness: 260 } });
   return (
     <div style={{ position: "absolute", top: 880, width: "100%", textAlign: "center", padding: "0 40px", transform: `scale(${0.85 + 0.15 * pop})` }}>
       {words.slice(c0, c0 + 3).map((w, k) => {
         const a = c0 + k === idx;
-        return <span key={k} style={{ display: "inline-block", margin: "0 12px", fontFamily: "Poppins", fontWeight: 700, fontSize: a ? 112 : 98, color: a ? "#ffd84d" : "#fff", WebkitTextStroke: "16px #10121f", paintOrder: "stroke fill", textShadow: "0 10px 0 rgba(0,0,0,.45)", transform: `rotate(${a ? -3 : 0}deg)` }}>{w}</span>;
+        const num = /[0-9$%°]/.test(w);
+        return <span key={k} style={{ display: "inline-block", margin: "0 12px", fontFamily: "Poppins", fontWeight: 700, fontSize: a ? 112 : 98, color: num ? "#ff4d4d" : a ? "#ffd84d" : "#fff", WebkitTextStroke: "16px #10121f", paintOrder: "stroke fill", textShadow: "0 10px 0 rgba(0,0,0,.45)", transform: `rotate(${a ? -3 : 0}deg)` }}>{w}</span>;
       })}
     </div>
   );
@@ -298,7 +313,10 @@ export const WhatIf: React.FC = () => {
   const omarIn = showOmar ? spring({ frame: frame - lines[lines.length - 2].start, fps: 30, config: { damping: 14 } }) : 0;
   const omarTalk = showOmar && l.who === "narrator" && local < l.dur - 8 ? Math.abs(Math.sin(frame * 0.8)) * 0.8 : 0;
   const bgEl = l.bg === "night" ? <Night l={l} local={local} frame={frame} /> : l.bg === "beach" ? <Beach l={l} local={local} frame={frame} />
-    : l.bg === "reef" ? <Reef frame={frame} /> : l.bg === "space" ? <Space l={l} local={local} frame={frame} /> : l.bg === "split" ? <Split local={local} frame={frame} /> : <Grad name={l.bg} frame={frame} />;
+    : l.bg === "reef" ? <Reef frame={frame} /> : l.bg === "space" ? <Space l={l} local={local} frame={frame} /> : l.bg === "split" ? <Split local={local} frame={frame} />
+    : l.bg === "forest" ? <Forest frame={frame} fire={(l as any).fire} /> : l.bg === "house" ? <House frame={frame} local={local} />
+    : l.bg === "elevator" ? <Elevator frame={frame} /> : l.bg === "mall" ? <Mall frame={frame} /> : l.bg === "desert" ? <Desert frame={frame} />
+    : l.bg === "money" ? <Money frame={frame} /> : <Grad name={l.bg} frame={frame} />;
 
   return (
     <AbsoluteFill style={{ background: "#000" }}>
