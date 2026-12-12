@@ -11,6 +11,8 @@ type L = {
   mood?: Mood; dark?: number; tide: number; tilt: number; tideAnim?: number[]; tiltAnim?: number[]; i: number; start: number; dur: number; audio: string | null;
 };
 const lines = (data as any).lines as L[];
+// фоновая музыка: Фонотека YouTube (без указания авторства), выбор по номеру эпизода или поле "music" в эпизоде
+const MUSIC = (data as any).music ? `music/${(data as any).music}.mp3` : `music/m${(parseInt(String((data as any).id).replace(/\D/g, "")) || 0) % 3 + 1}.mp3`;
 const W = 1080, H = 1920;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const rnd = (s: number) => { const x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); };
@@ -366,9 +368,9 @@ export const WhatIf: React.FC = () => {
       {/* прогресс-бар: удерживает до конца */}
       <div style={{ position: "absolute", bottom: 0, left: 0, height: 12, width: `${(frame / durationInFrames) * 100}%`, background: "#ffd84d" }} />
       {/* звук: подложка тише под голосом */}
-      <Audio src={staticFile("sfx/pad.wav")} volume={(f) => {
+      <Audio src={staticFile(MUSIC)} volume={(f) => {
         const ln = lineAt(f); const lo = f - ln.start;
-        return ln.audio && lo < ln.dur - 7 ? 0.11 : 0.24;
+        return ln.audio && lo < ln.dur - 7 ? 0.09 : 0.2;
       }} />
       {lines.map((ln) => (
         <Sequence key={ln.i} from={ln.start} durationInFrames={ln.dur + 30}>

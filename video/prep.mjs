@@ -20,5 +20,5 @@ const lines = episode.lines.map((l, i) => {
   return out;
 });
 const total = cursor + 24;
-fs.writeFileSync("src/data.json", JSON.stringify({ id: ep, title: episode.title, format: episode.format || "skit", hud: episode.hud || [], total, lines }, null, 1));
+fs.writeFileSync("src/data.json", JSON.stringify({ id: ep, title: episode.title, format: episode.format || "skit", hud: episode.hud || [], music: episode.music || null, total, lines }, null, 1));
 console.log(`${ep}: ${lines.length} строк, ${(total / FPS).toFixed(1)} сек, голос: ${timings ? "да" : "нет (оценка)"}`);
