@@ -89,3 +89,6 @@ Not made for kids. Время: 22:00 и 05:00 Алматы (12:00 / 19:00 ET). 1
 - [ ] Your bones became glass for 1 day
 - [x] The Sun disappeared (8 minutes 20 seconds)
 - [ ] Sharks could fly
+
+## ОБЯЗАТЕЛЬНО (с 13.12.2026)
+Перед каждым сценарием прочитай bible/LONG.md: чек-лист «как кино» (12 пунктов) применяется и к Shorts, где влезает. Каждую неделю: 7 Shorts + 1 длинная серия сериала (long/S1E0N.md, суббота 23:00).
