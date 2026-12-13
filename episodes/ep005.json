@@ -1,0 +1,220 @@
+{
+ "title": "You're lost in a forest at -20°F. What do you do? 🥶",
+ "format": "whatif",
+ "gap": 6,
+ "hud": [
+  {
+   "key": "h",
+   "label": "🔥 BODY HEAT",
+   "unit": "%",
+   "max": 100,
+   "badBelow": 60
+  },
+  {
+   "key": "f",
+   "label": "⏱️ TO FROSTBITE",
+   "unit": " MIN",
+   "max": 30,
+   "badBelow": 15
+  }
+ ],
+ "sources": [
+  "NWS Duluth: wind chill of -20°F causes frostbite in ~30 min",
+  "weather.com/NWS chart: -20°F air + 15 mph wind -> frostbite in 10 min or less"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine you're lost in a forest. It's minus twenty degrees. And the sun just went down.",
+   "shot": "push",
+   "bg": "forest",
+   "t": "6:00 PM",
+   "big": "-20°F 🥶",
+   "sfx": "boom",
+   "hero": true,
+   "vals": {
+    "h": 100,
+    "f": 30
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Wait, my phone is dead?!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "forest",
+   "mood": "shock",
+   "sfx": "whoosh",
+   "vals": {
+    "h": 100,
+    "f": 30
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "At minus twenty, exposed skin can start to freeze in about thirty minutes.",
+   "shot": "push",
+   "bg": "forest",
+   "t": "+10 MIN",
+   "big": "30 MIN ⏱️",
+   "sfx": "tick",
+   "vals": {
+    "h": 95,
+    "f": 30
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Then the wind picks up. Fifteen miles an hour. Now you have ten minutes.",
+   "shot": "shake",
+   "bg": "forest",
+   "sfx": "whoosh",
+   "vals": {
+    "h": 90,
+    "f": 10
+   },
+   "anim": {
+    "f": [
+     30,
+     10
+    ]
+   },
+   "props": [
+    {
+     "txt": "WHOOSH!",
+     "x": 300,
+     "y": 1150,
+     "c": "#bfe6ff"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Your body starts shivering. That's it burning energy just to stay warm.",
+   "shot": "push",
+   "bg": "forest",
+   "t": "+1 HOUR",
+   "sfx": "tick",
+   "hero": true,
+   "vals": {
+    "h": 70,
+    "f": 10
+   },
+   "anim": {
+    "h": [
+     90,
+     70
+    ]
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Okay okay, I have a lighter!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "forest",
+   "fire": true,
+   "mood": "smirk",
+   "sfx": "pop",
+   "vals": {
+    "h": 70,
+    "f": 10
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "A fire changes everything. It blocks the wind and dries your gloves.",
+   "shot": "push",
+   "bg": "forest",
+   "fire": true,
+   "sfx": "ding",
+   "hero": true,
+   "vals": {
+    "h": 85,
+    "f": 30
+   },
+   "anim": {
+    "h": [
+     70,
+     85
+    ],
+    "f": [
+     10,
+     30
+    ]
+   },
+   "props": [
+    {
+     "txt": "CRACKLE!",
+     "x": 760,
+     "y": 1150,
+     "c": "#ffb02e"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "But here's the trap. Most people panic and try to walk out in the dark.",
+   "shot": "shake",
+   "bg": "forest",
+   "t": "+3 HOURS",
+   "sfx": "riser",
+   "vals": {
+    "h": 85,
+    "f": 30
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "In the dark, you can't see ice, holes, or which way you came from.",
+   "shot": "push",
+   "bg": "dark",
+   "sfx": "boom",
+   "vals": {
+    "h": 85,
+    "f": 30
+   },
+   "props": [
+    {
+     "e": "🕳️",
+     "x": 540,
+     "y": 1300,
+     "s": 1.2,
+     "fx": "grow"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Eight hours until sunrise. One choice decides if you make it.",
+   "shot": "push",
+   "bg": "forest",
+   "fire": true,
+   "t": "MIDNIGHT",
+   "sfx": "tick",
+   "hero": true,
+   "vals": {
+    "h": 80,
+    "f": 30
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "A, stay by the fire all night. B, walk and look for help. Comment now!",
+   "shot": "two",
+   "bg": "forest",
+   "fire": true,
+   "hero": true,
+   "sfx": "pop",
+   "vals": {
+    "h": 80,
+    "f": 30
+   },
+   "choice": {
+    "a": "Stay by the fire",
+    "b": "Walk in the dark"
+   }
+  }
+ ],
+ "music": "m1"
+}

@@ -1,0 +1,214 @@
+{
+ "title": "What if gravity turned off for 5 seconds? 🌍",
+ "format": "whatif",
+ "gap": 6,
+ "hud": [
+  {
+   "key": "g",
+   "label": "🌍 GRAVITY",
+   "unit": "%",
+   "max": 100,
+   "badBelow": 50
+  },
+  {
+   "key": "u",
+   "label": "⬆️ YOU ROSE",
+   "unit": " CM",
+   "max": 45,
+   "badAbove": 20,
+   "good": "#7dff9b"
+  }
+ ],
+ "sources": [
+  "Equator surface speed ≈465 m/s ≈1,040 mph (Earth rotation)",
+  "Rise after 5 s without gravity ≈ v²t²/(2R) = 465²·25/(2·6.37e6) ≈ 0.42 m (own calculation)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "In one second, Earth's gravity switches off. For just five seconds.",
+   "shot": "push",
+   "bg": "street",
+   "t": "SECOND 0",
+   "sfx": "boom",
+   "hero": true,
+   "vals": {
+    "g": 100,
+    "u": 0
+   },
+   "anim": {
+    "g": [
+     100,
+     0
+    ]
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Wait, why am I floating?!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "street",
+   "mood": "shock",
+   "sfx": "whoosh",
+   "vals": {
+    "g": 0,
+    "u": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Here's the weird part. You don't fly up. Earth is spinning, and you just keep going straight.",
+   "shot": "push",
+   "bg": "space",
+   "t": "+1 SECOND",
+   "sfx": "tick",
+   "vals": {
+    "g": 0,
+    "u": 2,
+    "tilt": 23.4
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "At the equator, the ground moves about one thousand miles per hour.",
+   "shot": "push",
+   "bg": "space",
+   "big": "1,000 MPH 🌍",
+   "sfx": "whoosh",
+   "vals": {
+    "g": 0,
+    "u": 5,
+    "tilt": 23.4
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Without gravity, the ground curves away beneath you. So you slowly rise.",
+   "shot": "push",
+   "bg": "street",
+   "sfx": "tick",
+   "hero": true,
+   "vals": {
+    "g": 0,
+    "u": 15
+   },
+   "anim": {
+    "u": [
+     5,
+     15
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "After five seconds, you're about forty centimeters up. Like a small jump.",
+   "shot": "push",
+   "bg": "street",
+   "t": "+5 SECONDS",
+   "big": "40 CM ⬆️",
+   "sfx": "riser",
+   "hero": true,
+   "vals": {
+    "g": 0,
+    "u": 42
+   },
+   "anim": {
+    "u": [
+     15,
+     42
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Everything loose rises with you. Cups. Phones. Your cat.",
+   "shot": "push",
+   "bg": "house",
+   "sfx": "pop",
+   "vals": {
+    "g": 0,
+    "u": 42
+   },
+   "props": [
+    {
+     "e": "☕",
+     "x": 250,
+     "y": 1200,
+     "fx": "float"
+    },
+    {
+     "e": "📱",
+     "x": 540,
+     "y": 1100,
+     "fx": "float",
+     "d": 4
+    },
+    {
+     "e": "🐈",
+     "x": 820,
+     "y": 1250,
+     "fx": "float",
+     "d": 8
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Then gravity comes back. And everything drops at once.",
+   "shot": "shake",
+   "bg": "street",
+   "t": "BACK TO NOW",
+   "sfx": "boom",
+   "hero": true,
+   "vals": {
+    "g": 100,
+    "u": 0
+   },
+   "anim": {
+    "g": [
+     0,
+     100
+    ],
+    "u": [
+     42,
+     0
+    ]
+   },
+   "props": [
+    {
+     "txt": "THUD!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] My cat is not happy.",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "house",
+   "mood": "smirk",
+   "sfx": "pop",
+   "vals": {
+    "g": 100,
+    "u": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Would you survive those five seconds? YES or NO. Comment below!",
+   "shot": "two",
+   "bg": "street",
+   "hero": true,
+   "sfx": "pop",
+   "vals": {
+    "g": 100,
+    "u": 0
+   }
+  }
+ ],
+ "music": "m1"
+}

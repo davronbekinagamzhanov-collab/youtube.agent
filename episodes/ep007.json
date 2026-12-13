@@ -1,0 +1,209 @@
+{
+ "title": "You're stuck in an elevator all weekend. What do you do? 😰 (Part 1)",
+ "format": "whatif",
+ "gap": 6,
+ "hud": [
+  {
+   "key": "t",
+   "label": "⏱️ TRAPPED",
+   "unit": " H",
+   "max": 48,
+   "badAbove": 12
+  },
+  {
+   "key": "w",
+   "label": "💧 WATER",
+   "unit": "%",
+   "max": 100,
+   "badBelow": 50
+  }
+ ],
+ "sources": [
+  "Nicholas White, McGraw-Hill Building NYC, Oct 1999: trapped 41 hours, no water, recorded by security camera — ABC News, The New Yorker, NPR",
+  "Elevator cars are ventilated, not airtight (elevator safety guidance)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine it's Friday night. You step into an elevator on the thirty ninth floor. And it stops.",
+   "shot": "push",
+   "bg": "elevator",
+   "t": "11 PM FRIDAY",
+   "sfx": "boom",
+   "hero": true,
+   "vals": {
+    "t": 0,
+    "w": 100
+   },
+   "props": [
+    {
+     "txt": "CLUNK!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Hello?! Is anyone there?!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "elevator",
+   "mood": "shock",
+   "sfx": "whoosh",
+   "vals": {
+    "t": 0,
+    "w": 100
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "You press the alarm. Nothing. The whole building is empty for the weekend.",
+   "shot": "push",
+   "bg": "house",
+   "t": "+1 HOUR",
+   "sfx": "tick",
+   "vals": {
+    "t": 1,
+    "w": 95
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Good news first. Elevators are not airtight. You won't run out of air.",
+   "shot": "push",
+   "bg": "elevator",
+   "big": "AIR: OK ✅",
+   "sfx": "ding",
+   "hero": true,
+   "vals": {
+    "t": 2,
+    "w": 95
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Bad news. You have no water. And no phone signal.",
+   "shot": "shake",
+   "bg": "elevator",
+   "t": "+12 HOURS",
+   "sfx": "boom",
+   "vals": {
+    "t": 12,
+    "w": 75
+   },
+   "anim": {
+    "t": [
+     2,
+     12
+    ],
+    "w": [
+     95,
+     75
+    ]
+   },
+   "props": [
+    {
+     "e": "📵",
+     "x": 800,
+     "y": 1250,
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Thirst becomes the real enemy. Your head starts to pound.",
+   "shot": "push",
+   "bg": "fire",
+   "sfx": "tick",
+   "vals": {
+    "t": 18,
+    "w": 55
+   },
+   "anim": {
+    "t": [
+     12,
+     18
+    ],
+    "w": [
+     75,
+     55
+    ]
+   },
+   "props": [
+    {
+     "txt": "THUMP!",
+     "x": 540,
+     "y": 1200,
+     "c": "#ff4d4d"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[sigh] I could pry the doors open... right?",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "elevator",
+   "mood": "confused",
+   "sfx": "pop",
+   "vals": {
+    "t": 20,
+    "w": 50
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "You could. But behind those doors, there might be a concrete wall. Or a long drop.",
+   "shot": "shake",
+   "bg": "dark",
+   "sfx": "riser",
+   "vals": {
+    "t": 22,
+    "w": 48
+   },
+   "props": [
+    {
+     "e": "⚠️",
+     "x": 540,
+     "y": 1300,
+     "s": 1.3,
+     "fx": "shake"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Twenty four hours in. What you do next decides everything.",
+   "shot": "push",
+   "bg": "elevator",
+   "t": "+24 HOURS",
+   "sfx": "tick",
+   "hero": true,
+   "vals": {
+    "t": 24,
+    "w": 45
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "A, pry the doors and climb. B, sit tight and wait. Comment your choice!",
+   "shot": "two",
+   "bg": "elevator",
+   "hero": true,
+   "sfx": "pop",
+   "vals": {
+    "t": 24,
+    "w": 45
+   },
+   "choice": {
+    "a": "Pry & climb",
+    "b": "Wait for rescue"
+   },
+   "cta": "PART 2 TOMORROW 👀"
+  }
+ ],
+ "music": "m3"
+}

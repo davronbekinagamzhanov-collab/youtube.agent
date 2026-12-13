@@ -1,0 +1,206 @@
+{
+ "title": "A man was stuck in an elevator for 41 hours. This really happened 😱 (Part 2)",
+ "format": "whatif",
+ "gap": 6,
+ "hud": [
+  {
+   "key": "t",
+   "label": "⏱️ TRAPPED",
+   "unit": " H",
+   "max": 48,
+   "badAbove": 12
+  },
+  {
+   "key": "w",
+   "label": "💧 WATER",
+   "unit": "%",
+   "max": 100,
+   "badBelow": 50
+  }
+ ],
+ "sources": [
+  "Nicholas White, McGraw-Hill Building NYC, Oct 1999: trapped 41 hours, no water, recorded by security camera — ABC News, The New Yorker, NPR",
+  "Elevator cars are ventilated, not airtight (elevator safety guidance)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Part two. What if you wait? A real man did exactly that.",
+   "shot": "push",
+   "bg": "elevator",
+   "t": "+24 HOURS",
+   "sfx": "boom",
+   "hero": true,
+   "vals": {
+    "t": 24,
+    "w": 45
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "In nineteen ninety nine, Nicholas White got stuck in a New York elevator on a Friday night.",
+   "shot": "push",
+   "bg": "house",
+   "big": "1999 🗽",
+   "sfx": "tick",
+   "vals": {
+    "t": 24,
+    "w": 45
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Wait, this actually happened?!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "elevator",
+   "mood": "shock",
+   "sfx": "whoosh",
+   "vals": {
+    "t": 24,
+    "w": 45
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "No food. No water. Just a few antacid tablets in his pocket.",
+   "shot": "push",
+   "bg": "elevator",
+   "sfx": "tick",
+   "vals": {
+    "t": 28,
+    "w": 35
+   },
+   "anim": {
+    "t": [
+     24,
+     28
+    ],
+    "w": [
+     45,
+     35
+    ]
+   },
+   "props": [
+    {
+     "e": "💊",
+     "x": 780,
+     "y": 1250,
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Saturday passed. Nobody came. The building stayed empty.",
+   "shot": "push",
+   "bg": "house",
+   "t": "+30 HOURS",
+   "sfx": "riser",
+   "vals": {
+    "t": 30,
+    "w": 30
+   },
+   "anim": {
+    "t": [
+     28,
+     30
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "And every minute was recorded by the security camera.",
+   "shot": "push",
+   "bg": "dark",
+   "sfx": "tick",
+   "vals": {
+    "t": 35,
+    "w": 22
+   },
+   "anim": {
+    "t": [
+     30,
+     35
+    ],
+    "w": [
+     30,
+     22
+    ]
+   },
+   "props": [
+    {
+     "e": "📹",
+     "x": 540,
+     "y": 1250,
+     "s": 1.3
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Then, on Sunday afternoon, a voice came over the intercom.",
+   "shot": "shake",
+   "bg": "elevator",
+   "t": "+41 HOURS",
+   "sfx": "ding",
+   "hero": true,
+   "vals": {
+    "t": 41,
+    "w": 15
+   },
+   "anim": {
+    "t": [
+     35,
+     41
+    ]
+   },
+   "props": [
+    {
+     "txt": "BZZT!",
+     "x": 300,
+     "y": 1150,
+     "c": "#7dff9b"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Forty one hours. He made it out alive.",
+   "shot": "push",
+   "bg": "street",
+   "big": "41 HOURS ⏱️",
+   "sfx": "boom",
+   "vals": {
+    "t": 41,
+    "w": 15
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Okay, I'm taking the stairs forever.",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "street",
+   "mood": "smirk",
+   "sfx": "pop",
+   "vals": {
+    "t": 41,
+    "w": 15
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Could you survive forty one hours? YES or NO. Comment below!",
+   "shot": "two",
+   "bg": "elevator",
+   "hero": true,
+   "sfx": "pop",
+   "vals": {
+    "t": 41,
+    "w": 15
+   }
+  }
+ ],
+ "music": "m3"
+}

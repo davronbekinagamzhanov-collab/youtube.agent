@@ -59,11 +59,11 @@ Not made for kids. Время: 22:00 и 05:00 Алматы (12:00 / 19:00 ET). 1
 
 ## Очередь тем (новые сверху — из анализа)
 - [ ] Imagine a stranger offers you $10M to never touch your phone again
-- [ ] You're lost in a forest at −20°F with only a lighter
-- [ ] You find a gold bar the size of a car in your backyard
-- [ ] You win $100M at 18 — how much do taxes take?
-- [ ] You're stuck in an elevator for 3 days
-- [ ] A meteorite lands in your yard — can you sell it?
+- [x] You're lost in a forest at −20°F with only a lighter
+- [x] You find a gold bar the size of a car in your backyard
+- [x] You win $100M at 18 — how much do taxes take?
+- [x] You're stuck in an elevator for 3 days
+- [x] A meteorite lands in your yard — can you sell it?
 - [ ] You find a diamond on a public beach — who owns it?
 - [ ] You inherit a skyscraper — what does it cost per month?
 - [ ] You must survive one night in a mall after closing
@@ -74,7 +74,7 @@ Not made for kids. Время: 22:00 и 05:00 Алматы (12:00 / 19:00 ET). 1
 ## Старая очередь
 - [x] ep003 Moon disappeared (готово)
 - [x] ep004 Friction gone 5 seconds (готово)
-- [ ] Gravity off for 5 seconds
+- [x] Gravity off for 5 seconds
 - [ ] How would a dragon survive its own fire
 - [ ] Earth stopped spinning for 1 second
 - [ ] You fell into a black hole

@@ -1,0 +1,208 @@
+{
+ "title": "You find a gold bar the size of a car in your backyard 🤑",
+ "format": "whatif",
+ "gap": 6,
+ "hud": [
+  {
+   "key": "w",
+   "label": "⚖️ WEIGHT",
+   "unit": " TONS",
+   "max": 240
+  },
+  {
+   "key": "v",
+   "label": "💰 VALUE",
+   "pre": "$",
+   "unit": "B",
+   "max": 25
+  }
+ ],
+ "sources": [
+  "Gold density 19.3 g/cm³; car-sized block ≈4.5×1.8×1.5 m ≈12 m³ -> ≈230 t (own calculation)",
+  "Value: 230 t ≈7.4M troy oz; at ≥$2,700/oz -> >$20B (gold above this level since 2025)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine you're digging in your backyard, and you hit a gold bar the size of a car.",
+   "shot": "push",
+   "bg": "desert",
+   "t": "DAY 1",
+   "sfx": "boom",
+   "hero": true,
+   "vals": {
+    "w": 0,
+    "v": 0
+   },
+   "props": [
+    {
+     "txt": "CLANK!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Is that... real gold?!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "desert",
+   "mood": "shock",
+   "sfx": "whoosh",
+   "vals": {
+    "w": 0,
+    "v": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Gold is insanely heavy. A block that big weighs over two hundred tons.",
+   "shot": "shake",
+   "bg": "lab",
+   "big": "230 TONS ⚖️",
+   "sfx": "boom",
+   "vals": {
+    "w": 230,
+    "v": 0
+   },
+   "anim": {
+    "w": [
+     0,
+     230
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "That's heavier than a blue whale.",
+   "shot": "push",
+   "bg": "beach",
+   "sfx": "tick",
+   "vals": {
+    "w": 230,
+    "v": 0
+   },
+   "props": [
+    {
+     "e": "🐋",
+     "x": 540,
+     "y": 1250,
+     "s": 1.5
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "At today's prices, it's worth more than twenty billion dollars.",
+   "shot": "push",
+   "bg": "money",
+   "sfx": "ding",
+   "vals": {
+    "w": 230,
+    "v": 20
+   },
+   "anim": {
+    "v": [
+     0,
+     20
+    ]
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] I'm a billionaire!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "money",
+   "mood": "happy",
+   "sfx": "pop",
+   "vals": {
+    "w": 230,
+    "v": 20
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Problem one. You can't move it. No normal truck can carry it.",
+   "shot": "shake",
+   "bg": "street",
+   "t": "PROBLEM 1",
+   "sfx": "boom",
+   "vals": {
+    "w": 230,
+    "v": 20
+   },
+   "props": [
+    {
+     "e": "🚚",
+     "x": 540,
+     "y": 1300,
+     "s": 1.3,
+     "fx": "shake"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Problem two. Selling that much gold at once could push the price down.",
+   "shot": "push",
+   "bg": "lab",
+   "t": "PROBLEM 2",
+   "sfx": "tick",
+   "vals": {
+    "w": 230,
+    "v": 15
+   },
+   "anim": {
+    "v": [
+     20,
+     15
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Problem three. Who owns buried treasure depends on where you live.",
+   "shot": "push",
+   "bg": "house",
+   "t": "PROBLEM 3",
+   "sfx": "riser",
+   "vals": {
+    "w": 230,
+    "v": 15
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "So you're standing next to twenty billion dollars. What's your move?",
+   "shot": "push",
+   "bg": "desert",
+   "t": "DECISION",
+   "hero": true,
+   "sfx": "tick",
+   "vals": {
+    "w": 230,
+    "v": 15
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "A, sell it slowly, piece by piece. B, leave it buried and tell no one. Comment!",
+   "shot": "two",
+   "bg": "desert",
+   "hero": true,
+   "sfx": "pop",
+   "vals": {
+    "w": 230,
+    "v": 15
+   },
+   "choice": {
+    "a": "Sell it slowly",
+    "b": "Keep it buried"
+   }
+  }
+ ],
+ "music": "m3"
+}

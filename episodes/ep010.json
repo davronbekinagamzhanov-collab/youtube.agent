@@ -1,0 +1,184 @@
+{
+ "title": "A meteorite lands in your backyard. Can you sell it? ☄️",
+ "format": "whatif",
+ "gap": 6,
+ "hud": [
+  {
+   "key": "v",
+   "label": "💰 VALUE",
+   "pre": "$",
+   "unit": "",
+   "max": 100000
+  }
+ ],
+ "sources": [
+  "Edmore meteorite, Michigan: 22 lb, 88.5% iron / 11.5% nickel, fell 1930s, doorstop for decades, valued ~$100,000 (CMU, Smithsonian verified) — Space.com, CNN, AP",
+  "US: meteorites generally belong to the landowner (Goddard v. Winchell, 1892)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine a rock falls from the sky and lands in your backyard.",
+   "shot": "shake",
+   "bg": "night",
+   "moon": "on",
+   "t": "3:07 AM",
+   "sfx": "boom",
+   "hero": true,
+   "vals": {
+    "v": 0
+   },
+   "props": [
+    {
+     "txt": "BOOM!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffb02e"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Did a rock just fall from space?!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "night",
+   "moon": "on",
+   "mood": "shock",
+   "sfx": "whoosh",
+   "vals": {
+    "v": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "In the US, a meteorite usually belongs to whoever owns the land.",
+   "shot": "push",
+   "bg": "house",
+   "big": "IT'S YOURS 🏡",
+   "sfx": "ding",
+   "vals": {
+    "v": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "But is it worth anything? A real story says yes.",
+   "shot": "push",
+   "bg": "dark",
+   "sfx": "tick",
+   "vals": {
+    "v": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "In Michigan, in the nineteen thirties, a space rock landed on a farm.",
+   "shot": "push",
+   "bg": "night",
+   "moon": "on",
+   "t": "1930s",
+   "sfx": "boom",
+   "vals": {
+    "v": 0
+   },
+   "props": [
+    {
+     "e": "☄️",
+     "x": 800,
+     "y": 600,
+     "s": 1.2,
+     "fx": "fall"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "The family used it as a doorstop. For decades.",
+   "shot": "push",
+   "bg": "house",
+   "sfx": "tick",
+   "vals": {
+    "v": 0
+   },
+   "props": [
+    {
+     "e": "🚪",
+     "x": 540,
+     "y": 1250,
+     "s": 1.4
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Then a geology professor tested it. Eighty eight percent iron. From space.",
+   "shot": "push",
+   "bg": "lab",
+   "t": "2018",
+   "big": "88% IRON ☄️",
+   "sfx": "riser",
+   "vals": {
+    "v": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Its value? About one hundred thousand dollars.",
+   "shot": "shake",
+   "bg": "money",
+   "sfx": "ding",
+   "vals": {
+    "v": 100000
+   },
+   "anim": {
+    "v": [
+     0,
+     100000
+    ]
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Okay, I'm checking every rock outside.",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "street",
+   "mood": "smirk",
+   "sfx": "pop",
+   "vals": {
+    "v": 100000
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "So, your yard, your meteorite. What do you do?",
+   "shot": "push",
+   "bg": "night",
+   "moon": "on",
+   "t": "DECISION",
+   "hero": true,
+   "sfx": "tick",
+   "vals": {
+    "v": 100000
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "A, sell it to a museum. B, keep it forever. Comment now!",
+   "shot": "two",
+   "bg": "night",
+   "moon": "on",
+   "hero": true,
+   "sfx": "pop",
+   "vals": {
+    "v": 100000
+   },
+   "choice": {
+    "a": "Sell it",
+    "b": "Keep it forever"
+   }
+  }
+ ],
+ "music": "m2"
+}
