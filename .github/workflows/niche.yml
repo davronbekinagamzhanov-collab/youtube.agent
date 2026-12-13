@@ -1,6 +1,9 @@
 name: Niche compare (free YouTube API)
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        default: niche
 permissions:
   contents: write
 jobs:
@@ -13,7 +16,7 @@ jobs:
       - name: Сравнение ниш
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-        run: python tools/niche.py
+        run: pip install -q youtube-transcript-api && python tools/${{ inputs.script || 'niche' }}.py
       - name: Сохранить
         run: |
           git config user.name "omarwhy-factory"
