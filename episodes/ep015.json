@@ -1,0 +1,217 @@
+{
+ "title": "What if Earth stopped spinning for 1 second? 🌍",
+ "format": "whatif",
+ "gap": 6,
+ "hud": [
+  {
+   "key": "s",
+   "label": "🌍 SPIN",
+   "unit": " MPH",
+   "max": 1000
+  },
+  {
+   "key": "w",
+   "label": "💨 WIND",
+   "unit": " MPH",
+   "max": 800,
+   "badAbove": 100
+  }
+ ],
+ "sources": [
+  "Earth's surface at the equator moves ~1,000 mph; a sudden stop would be catastrophic — air, water and loose objects keep moving; tsunamis and earthquakes likely — space.com/what-would-happen-if-earth-stopped-spinning",
+  "At ~40° latitude (much of the US) speed ≈ 1,037 × cos 40° ≈ 800 mph (own calculation)",
+  "Fastest measured tornado wind ~302 mph (Bridge Creek–Moore, Oklahoma, 1999)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "What if Earth stopped spinning for just one second?",
+   "shot": "shake",
+   "bg": "space",
+   "sfx": "boom",
+   "t": "SECOND 0",
+   "hero": true,
+   "tilt": 1,
+   "vals": {
+    "s": 1000,
+    "w": 10
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Right now, the ground at the equator moves about one thousand miles per hour.",
+   "shot": "push",
+   "bg": "space",
+   "sfx": "whoosh",
+   "big": "1,000 MPH 🌍",
+   "tilt": 1,
+   "vals": {
+    "s": 1000,
+    "w": 10
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "In most of the US, you're moving about eight hundred. You just don't feel it.",
+   "shot": "push",
+   "bg": "street",
+   "sfx": "tick",
+   "hero": true,
+   "vals": {
+    "s": 1000,
+    "w": 10
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] I'm moving right now?!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "street",
+   "mood": "shock",
+   "sfx": "pop",
+   "vals": {
+    "s": 1000,
+    "w": 10
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Second one. The planet stops. You don't.",
+   "shot": "shake",
+   "bg": "street",
+   "sfx": "boom",
+   "t": "+1 SECOND",
+   "vals": {
+    "s": 0,
+    "w": 10
+   },
+   "anim": {
+    "s": [
+     1000,
+     0
+    ]
+   },
+   "props": [
+    {
+     "txt": "SLAM!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ff5a5a"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "You, cars, trees and the air itself keep flying east at hundreds of miles per hour.",
+   "shot": "push",
+   "bg": "day",
+   "sfx": "whoosh",
+   "vals": {
+    "s": 0,
+    "w": 800
+   },
+   "anim": {
+    "w": [
+     10,
+     800
+    ]
+   },
+   "props": [
+    {
+     "e": "🚗",
+     "x": 200,
+     "y": 1300,
+     "s": 1.3,
+     "fx": "fly"
+    },
+    {
+     "e": "🌳",
+     "x": 700,
+     "y": 1250,
+     "s": 1.3,
+     "fx": "fly",
+     "d": 6
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "The fastest tornado ever measured hit about three hundred. This wind is over twice that.",
+   "shot": "shake",
+   "bg": "toxic",
+   "sfx": "boom",
+   "big": "800 MPH 💨",
+   "vals": {
+    "s": 0,
+    "w": 800
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Oceans rush over coastlines. Huge tsunamis. Earthquakes everywhere.",
+   "shot": "push",
+   "bg": "beach",
+   "sfx": "boom",
+   "t": "+1 MIN",
+   "props": [
+    {
+     "txt": "WHOOSH!",
+     "x": 300,
+     "y": 1150,
+     "c": "#4dd2ff"
+    },
+    {
+     "e": "🌊",
+     "x": 540,
+     "y": 1250,
+     "s": 1.3,
+     "fx": "slide"
+    }
+   ],
+   "vals": {
+    "s": 0,
+    "w": 800
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] It was ONE second!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "beach",
+   "mood": "shock",
+   "sfx": "pop",
+   "vals": {
+    "s": 0,
+    "w": 800
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Even if it spun again, the damage is done. One second is enough.",
+   "shot": "push",
+   "bg": "dark",
+   "sfx": "tick",
+   "t": "AFTER",
+   "vals": {
+    "s": 1000,
+    "w": 60
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Would you survive that second? YES or NO. Comment below!",
+   "shot": "two",
+   "bg": "space",
+   "sfx": "pop",
+   "hero": true,
+   "tilt": 1,
+   "vals": {
+    "s": 1000,
+    "w": 60
+   }
+  }
+ ],
+ "music": "m1"
+}

@@ -1,0 +1,217 @@
+{
+ "title": "You climbed to floor 9,000. This is what happens 😱 (Part 2)",
+ "format": "whatif",
+ "gap": 6,
+ "hud": [
+  {
+   "key": "h",
+   "label": "🏢 HEIGHT",
+   "unit": " KM",
+   "max": 27
+  },
+  {
+   "key": "a",
+   "label": "🫁 AIR",
+   "unit": "%",
+   "max": 100,
+   "badBelow": 40
+  },
+  {
+   "key": "c",
+   "label": "🌡️ TEMP",
+   "unit": "°F",
+   "max": 60
+  }
+ ],
+ "sources": [
+  "Floor ≈3 m → floor 9,000 ≈ 27 km (own calculation)",
+  "Mount Everest 8,849 m; 'death zone' above 8,000 m",
+  "Airliners cruise ~35,000 ft (~10.7 km)",
+  "US Standard Atmosphere 1976: −56.5 °C (−70 °F) at 11 km; ~−50 °C (−58 °F) at 25–27 km; pressure at 27 km ≈2% of sea level",
+  "Armstrong limit 18–19 km (~63,000 ft): exposed saliva and tears boil at body temperature without a pressure suit — en.wikipedia.org/wiki/Armstrong_limit",
+  "Fastest elevators ~20 m/s (Shanghai Tower 20.5 m/s)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "You chose to keep climbing. Floor four thousand five hundred. Thirteen kilometers up.",
+   "shot": "shake",
+   "bg": "elevator",
+   "sfx": "boom",
+   "t": "FLOOR 4,500",
+   "hero": true,
+   "vals": {
+    "h": 13,
+    "a": 20,
+    "c": -70
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "The sky outside is turning dark blue. In the middle of the day.",
+   "shot": "push",
+   "bg": "space",
+   "sfx": "whoosh",
+   "vals": {
+    "h": 15,
+    "a": 20,
+    "c": -70
+   },
+   "anim": {
+    "h": [
+     13,
+     15
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Floor six thousand three hundred. Nineteen kilometers. The Armstrong limit.",
+   "shot": "push",
+   "bg": "dark",
+   "sfx": "riser",
+   "t": "FLOOR 6,300",
+   "big": "ARMSTRONG LIMIT ⚠️",
+   "vals": {
+    "h": 19,
+    "a": 6,
+    "c": -70
+   },
+   "anim": {
+    "a": [
+     20,
+     6
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Up here, the air is so thin your spit would boil at body temperature.",
+   "shot": "shake",
+   "bg": "lab",
+   "sfx": "boom",
+   "props": [
+    {
+     "txt": "HISSS!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ff5a5a"
+    }
+   ],
+   "vals": {
+    "h": 19,
+    "a": 6,
+    "c": -70
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] My SPIT would boil?!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "dark",
+   "mood": "shock",
+   "sfx": "pop",
+   "vals": {
+    "h": 19,
+    "a": 6,
+    "c": -70
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Without a pressure suit, you'd have about a minute.",
+   "shot": "push",
+   "bg": "dark",
+   "sfx": "tick",
+   "big": "~60 SEC ⏱️",
+   "vals": {
+    "h": 19,
+    "a": 6,
+    "c": -70
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Floor nine thousand. Twenty seven kilometers. Air pressure: about two percent.",
+   "shot": "shake",
+   "bg": "space",
+   "sfx": "boom",
+   "t": "FLOOR 9,000",
+   "vals": {
+    "h": 27,
+    "a": 2,
+    "c": -58
+   },
+   "anim": {
+    "h": [
+     19,
+     27
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "You can see the curve of the Earth. The sky is black.",
+   "shot": "push",
+   "bg": "space",
+   "sfx": "whoosh",
+   "tilt": 1,
+   "props": [
+    {
+     "e": "🌍",
+     "x": 540,
+     "y": 1350,
+     "s": 1.6,
+     "fx": "float"
+    }
+   ],
+   "vals": {
+    "h": 27,
+    "a": 2,
+    "c": -58
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Okay. I'm moving to the first floor.",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "space",
+   "mood": "smirk",
+   "sfx": "pop",
+   "vals": {
+    "h": 27,
+    "a": 2,
+    "c": -58
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Floor nine thousand is basically space with a doormat.",
+   "shot": "push",
+   "bg": "house",
+   "sfx": "ding",
+   "hero": true,
+   "vals": {
+    "h": 27,
+    "a": 2,
+    "c": -58
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Would you survive the climb? YES or NO. Comment below!",
+   "shot": "two",
+   "bg": "space",
+   "sfx": "pop",
+   "hero": true,
+   "vals": {
+    "h": 27,
+    "a": 2,
+    "c": -58
+   }
+  }
+ ],
+ "music": "m1"
+}

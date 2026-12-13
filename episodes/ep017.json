@@ -1,0 +1,222 @@
+{
+ "title": "Your smoke alarm goes off at 3 AM. You have 2 minutes 🔥",
+ "format": "whatif",
+ "gap": 6,
+ "hud": [
+  {
+   "key": "t",
+   "label": "⏱️ TIME LEFT",
+   "unit": " SEC",
+   "max": 120,
+   "badBelow": 40
+  },
+  {
+   "key": "c",
+   "label": "🌡️ EYE LEVEL",
+   "unit": "°F",
+   "max": 600,
+   "badAbove": 150
+  }
+ ],
+ "sources": [
+  "A fire can become life-threatening in just two minutes; residents could have less than 2 minutes to escape once the smoke alarm sounds — ready.gov/home-fires; usfa.fema.gov",
+  "Room temperatures: ~100°F at floor level, rising to 600°F at eye level — ready.gov/home-fires; USFA 'Learn about fire'",
+  "Drop down and crawl low under smoke; feel the door, if hot leave it closed and use second way out; get out, stay out, call 911 — ready.gov/home-fires"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "It's three AM. Your smoke alarm goes off. You might have less than two minutes.",
+   "shot": "shake",
+   "bg": "night",
+   "sfx": "boom",
+   "t": "3:00 AM",
+   "hero": true,
+   "vals": {
+    "t": 120,
+    "c": 70
+   },
+   "props": [
+    {
+     "txt": "BEEP! BEEP!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ff5a5a"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Is that smoke?!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "night",
+   "mood": "shock",
+   "sfx": "pop",
+   "vals": {
+    "t": 120,
+    "c": 70
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Don't stop for your phone or your stuff. Every second counts.",
+   "shot": "push",
+   "bg": "house",
+   "sfx": "tick",
+   "t": "+10 SEC",
+   "vals": {
+    "t": 110,
+    "c": 70
+   },
+   "anim": {
+    "t": [
+     120,
+     110
+    ]
+   },
+   "props": [
+    {
+     "e": "📱",
+     "x": 540,
+     "y": 1250,
+     "s": 1.3,
+     "fx": "vanish"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Step one. Drop to the floor. Smoke and heat rise.",
+   "shot": "shake",
+   "bg": "fire",
+   "sfx": "whoosh",
+   "big": "GET LOW ⬇️",
+   "t": "+15 SEC",
+   "vals": {
+    "t": 105,
+    "c": 70
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "At eye level, it can hit six hundred degrees. Near the floor, around one hundred.",
+   "shot": "shake",
+   "bg": "fire",
+   "sfx": "boom",
+   "vals": {
+    "t": 105,
+    "c": 600
+   },
+   "anim": {
+    "c": [
+     70,
+     600
+    ]
+   },
+   "props": [
+    {
+     "txt": "WHOOOSH!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffb02e"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Step two. Before opening a door, feel it with the back of your hand.",
+   "shot": "push",
+   "bg": "house",
+   "sfx": "tick",
+   "t": "+40 SEC",
+   "vals": {
+    "t": 80,
+    "c": 600
+   },
+   "anim": {
+    "t": [
+     105,
+     80
+    ]
+   },
+   "props": [
+    {
+     "e": "🚪",
+     "x": 540,
+     "y": 1250,
+     "s": 1.3
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "If it's hot, leave it closed. Use your second way out.",
+   "shot": "shake",
+   "bg": "fire",
+   "sfx": "boom",
+   "big": "HOT = CLOSED 🚫",
+   "vals": {
+    "t": 80,
+    "c": 600
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Step three. Crawl to the exit. Get out, and stay out.",
+   "shot": "push",
+   "bg": "street",
+   "sfx": "riser",
+   "t": "+90 SEC",
+   "vals": {
+    "t": 30,
+    "c": 60
+   },
+   "anim": {
+    "t": [
+     80,
+     30
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Step four. Call nine one one from outside. Never go back in.",
+   "shot": "push",
+   "bg": "street",
+   "sfx": "ding",
+   "big": "CALL 911 📞",
+   "hero": true,
+   "vals": {
+    "t": 30,
+    "c": 60
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] We don't even have a plan!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "street",
+   "mood": "shock",
+   "sfx": "pop",
+   "vals": {
+    "t": 30,
+    "c": 60
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Does your family have a fire escape plan? YES or NO. Comment below!",
+   "shot": "two",
+   "bg": "house",
+   "sfx": "pop",
+   "hero": true,
+   "vals": {
+    "t": 30,
+    "c": 60
+   }
+  }
+ ],
+ "music": "m3"
+}

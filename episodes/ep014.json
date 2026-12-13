@@ -1,0 +1,237 @@
+{
+ "title": "What if the Sun disappeared right now? ☀️",
+ "format": "whatif",
+ "gap": 6,
+ "hud": [
+  {
+   "key": "c",
+   "label": "🌡️ AVG TEMP",
+   "unit": "°F",
+   "max": 60,
+   "badBelow": 32
+  },
+  {
+   "key": "l",
+   "label": "☀️ LIGHT",
+   "unit": "%",
+   "max": 100
+  }
+ ],
+ "sources": [
+  "Sunlight takes about 8 minutes 20 seconds to reach Earth (NASA)",
+  "Within a week average surface temp below 0°F; in a year about −100°F; ocean tops freeze but deep water stays liquid for hundreds of thousands of years; large trees could survive decades — popsci.com/science/article/2013-07/if-sun-went-out-how-long-could-life-earth-survive/",
+  "Without the Sun's gravity Earth moves in a straight line at ~67,000 mph (orbital speed ~30 km/s, NASA)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "The Sun just disappeared. And you have no idea.",
+   "shot": "shake",
+   "bg": "day",
+   "sfx": "boom",
+   "t": "SECOND 0",
+   "hero": true,
+   "vals": {
+    "c": 59,
+    "l": 100
+   },
+   "props": [
+    {
+     "txt": "POOF!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffb02e"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Its light takes eight minutes and twenty seconds to reach you. So it still looks normal.",
+   "shot": "push",
+   "bg": "day",
+   "sfx": "tick",
+   "t": "+8 MIN",
+   "big": "8:20 ⏱️",
+   "vals": {
+    "c": 59,
+    "l": 100
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Then, darkness. Everywhere. At the same moment.",
+   "shot": "shake",
+   "bg": "night",
+   "sfx": "boom",
+   "t": "+8:20",
+   "vals": {
+    "c": 59,
+    "l": 0
+   },
+   "anim": {
+    "l": [
+     100,
+     0
+    ]
+   },
+   "props": [
+    {
+     "txt": "CLICK.",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffffff"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Who turned off the sky?!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "night",
+   "mood": "shock",
+   "sfx": "pop",
+   "vals": {
+    "c": 59,
+    "l": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Earth flies off into space at sixty seven thousand miles per hour.",
+   "shot": "push",
+   "bg": "space",
+   "sfx": "whoosh",
+   "tilt": 1,
+   "props": [
+    {
+     "e": "🌍",
+     "x": 540,
+     "y": 1250,
+     "s": 1.3,
+     "fx": "fly"
+    }
+   ],
+   "vals": {
+    "c": 59,
+    "l": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "One week later. The average temperature drops below zero Fahrenheit.",
+   "shot": "push",
+   "bg": "ice",
+   "sfx": "riser",
+   "t": "+1 WEEK",
+   "vals": {
+    "c": 0,
+    "l": 0
+   },
+   "anim": {
+    "c": [
+     59,
+     0
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Most plants die within weeks. But big trees could hang on for decades.",
+   "shot": "push",
+   "bg": "forest",
+   "sfx": "tick",
+   "t": "+1 MONTH",
+   "props": [
+    {
+     "e": "🌲",
+     "x": 540,
+     "y": 1250,
+     "s": 1.3,
+     "fx": "shake"
+    }
+   ],
+   "vals": {
+    "c": 0,
+    "l": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "One year. Minus one hundred degrees. The oceans freeze on top.",
+   "shot": "shake",
+   "bg": "ice",
+   "sfx": "boom",
+   "t": "+1 YEAR",
+   "big": "-100°F 🥶",
+   "vals": {
+    "c": -100,
+    "l": 0
+   },
+   "anim": {
+    "c": [
+     0,
+     -100
+    ]
+   },
+   "props": [
+    {
+     "txt": "CRACK!",
+     "x": 300,
+     "y": 1150,
+     "c": "#8fd3ff"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "But under the ice, the deep ocean stays liquid for hundreds of thousands of years.",
+   "shot": "push",
+   "bg": "reef",
+   "sfx": "whoosh",
+   "vals": {
+    "c": -100,
+    "l": 0
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] So... I'm moving to the bottom of the ocean.",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "reef",
+   "mood": "smirk",
+   "sfx": "pop",
+   "vals": {
+    "c": -100,
+    "l": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "The Sun can't really vanish. But you'd find out eight minutes late.",
+   "shot": "push",
+   "bg": "day",
+   "sfx": "ding",
+   "t": "BACK TO NOW",
+   "hero": true,
+   "vals": {
+    "c": 59,
+    "l": 100
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "And it would start like this. The Sun just disappeared.",
+   "shot": "two",
+   "bg": "day",
+   "sfx": "boom",
+   "hero": true,
+   "vals": {
+    "c": 59,
+    "l": 100
+   }
+  }
+ ],
+ "music": "m2"
+}

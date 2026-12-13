@@ -1,0 +1,240 @@
+{
+ "title": "Imagine you live on floor 9,000. How high is that? 🏢 (Part 1)",
+ "format": "whatif",
+ "gap": 6,
+ "hud": [
+  {
+   "key": "h",
+   "label": "🏢 HEIGHT",
+   "unit": " KM",
+   "max": 27
+  },
+  {
+   "key": "a",
+   "label": "🫁 AIR",
+   "unit": "%",
+   "max": 100,
+   "badBelow": 40
+  },
+  {
+   "key": "c",
+   "label": "🌡️ TEMP",
+   "unit": "°F",
+   "max": 60
+  }
+ ],
+ "sources": [
+  "Floor ≈3 m → floor 9,000 ≈ 27 km (own calculation)",
+  "Mount Everest 8,849 m; 'death zone' above 8,000 m",
+  "Airliners cruise ~35,000 ft (~10.7 km)",
+  "US Standard Atmosphere 1976: −56.5 °C (−70 °F) at 11 km; ~−50 °C (−58 °F) at 25–27 km; pressure at 27 km ≈2% of sea level",
+  "Armstrong limit 18–19 km (~63,000 ft): exposed saliva and tears boil at body temperature without a pressure suit — en.wikipedia.org/wiki/Armstrong_limit",
+  "Fastest elevators ~20 m/s (Shanghai Tower 20.5 m/s)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine you live on floor nine thousand. And the elevator just broke.",
+   "shot": "shake",
+   "bg": "street",
+   "sfx": "boom",
+   "t": "FLOOR 0",
+   "hero": true,
+   "vals": {
+    "h": 0,
+    "a": 100,
+    "c": 60
+   },
+   "props": [
+    {
+     "txt": "CLUNK!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Nine THOUSAND floors?!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "street",
+   "mood": "shock",
+   "sfx": "pop",
+   "vals": {
+    "h": 0,
+    "a": 100,
+    "c": 60
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Each floor is about three meters. Your home is twenty seven kilometers up.",
+   "shot": "push",
+   "bg": "lab",
+   "sfx": "riser",
+   "big": "27 KM 🏢",
+   "vals": {
+    "h": 27,
+    "a": 100,
+    "c": 60
+   },
+   "anim": {
+    "h": [
+     0,
+     27
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "That's three times higher than Mount Everest.",
+   "shot": "push",
+   "bg": "ice",
+   "sfx": "whoosh",
+   "t": "FLOOR 3,000",
+   "vals": {
+    "h": 9,
+    "a": 33,
+    "c": -20
+   },
+   "anim": {
+    "a": [
+     100,
+     33
+    ]
+   },
+   "props": [
+    {
+     "e": "🏔️",
+     "x": 540,
+     "y": 1250,
+     "s": 1.3
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Floor three thousand. Air is so thin, climbers call it the death zone.",
+   "shot": "shake",
+   "bg": "ice",
+   "sfx": "boom",
+   "big": "DEATH ZONE ☠️",
+   "vals": {
+    "h": 9,
+    "a": 33,
+    "c": -30
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Floor three thousand six hundred. Jets fly past your window.",
+   "shot": "push",
+   "bg": "day",
+   "sfx": "whoosh",
+   "t": "FLOOR 3,600",
+   "vals": {
+    "h": 11,
+    "a": 25,
+    "c": -70
+   },
+   "anim": {
+    "c": [
+     -30,
+     -70
+    ]
+   },
+   "props": [
+    {
+     "e": "✈️",
+     "x": 200,
+     "y": 1000,
+     "s": 1.3,
+     "fx": "fly"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Outside, it's minus seventy degrees. Your fingers stop working.",
+   "shot": "push",
+   "bg": "ice",
+   "sfx": "tick",
+   "props": [
+    {
+     "txt": "CRACK!",
+     "x": 300,
+     "y": 1150,
+     "c": "#8fd3ff"
+    }
+   ],
+   "vals": {
+    "h": 11,
+    "a": 25,
+    "c": -70
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] And I'm not even halfway?!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "ice",
+   "mood": "shock",
+   "sfx": "pop",
+   "vals": {
+    "h": 11,
+    "a": 25,
+    "c": -70
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Even the fastest elevator on Earth would need over twenty minutes to get you home.",
+   "shot": "push",
+   "bg": "elevator",
+   "sfx": "tick",
+   "t": "FLOOR 4,500",
+   "hero": true,
+   "vals": {
+    "h": 11,
+    "a": 25,
+    "c": -70
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "You're stuck between floors, halfway to the sky. What do you do?",
+   "shot": "shake",
+   "bg": "dark",
+   "sfx": "boom",
+   "t": "DECISION",
+   "hero": true,
+   "vals": {
+    "h": 11,
+    "a": 25,
+    "c": -70
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "A, keep climbing up. B, go back down. Comment!",
+   "shot": "two",
+   "bg": "elevator",
+   "sfx": "pop",
+   "hero": true,
+   "choice": {
+    "a": "Keep climbing",
+    "b": "Go back down"
+   },
+   "cta": "PART 2 TOMORROW 👀",
+   "vals": {
+    "h": 11,
+    "a": 25,
+    "c": -70
+   }
+  }
+ ],
+ "music": "m3"
+}

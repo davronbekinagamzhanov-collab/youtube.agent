@@ -1,0 +1,208 @@
+{
+ "title": "You find a diamond in the dirt. And you get to KEEP it 💎",
+ "format": "whatif",
+ "gap": 6,
+ "hud": [
+  {
+   "key": "k",
+   "label": "💎 CARATS",
+   "unit": " CT",
+   "max": 40
+  },
+  {
+   "key": "d",
+   "label": "⛏️ FOUND TODAY",
+   "unit": "",
+   "max": 2
+  }
+ ],
+ "sources": [
+  "Crater of Diamonds State Park, Arkansas: visitors pay a fee to search and keep what they find; 37-acre search field; averages about two diamonds found daily — encyclopediaofarkansas.net/entries/crater-of-diamonds-state-park-11/",
+  "'Uncle Sam' 40.23-carat diamond found 1924, still the largest diamond ever found in the US — encyclopediaofarkansas.net",
+  "Field is the eroded surface of an ancient volcanic crater (lamproite) — Arkansas State Parks"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine you're digging in a muddy field, and you find a real diamond.",
+   "shot": "shake",
+   "bg": "desert",
+   "sfx": "boom",
+   "t": "10:00 AM",
+   "hero": true,
+   "vals": {
+    "k": 0,
+    "d": 0
+   },
+   "props": [
+    {
+     "txt": "CLINK!",
+     "x": 300,
+     "y": 1150,
+     "c": "#8fd3ff"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Wait, can I keep it?!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "desert",
+   "mood": "shock",
+   "sfx": "pop",
+   "vals": {
+    "k": 0,
+    "d": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Yes. In Arkansas, there's a state park where it's finders keepers.",
+   "shot": "push",
+   "bg": "day",
+   "sfx": "ding",
+   "big": "FINDERS KEEPERS 💎",
+   "vals": {
+    "k": 0,
+    "d": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "It's the top of an ancient volcano. Thirty seven acres of dirt, open to anyone.",
+   "shot": "push",
+   "bg": "desert",
+   "sfx": "whoosh",
+   "props": [
+    {
+     "e": "🌋",
+     "x": 540,
+     "y": 1250,
+     "s": 1.3,
+     "fx": "grow"
+    }
+   ],
+   "vals": {
+    "k": 0,
+    "d": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "On average, visitors find about two diamonds a day.",
+   "shot": "push",
+   "bg": "desert",
+   "sfx": "tick",
+   "t": "1:00 PM",
+   "vals": {
+    "k": 0,
+    "d": 2
+   },
+   "anim": {
+    "d": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Okay, I'm bringing a shovel.",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "desert",
+   "mood": "smirk",
+   "sfx": "pop",
+   "vals": {
+    "k": 0,
+    "d": 2
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Most are tiny. Smaller than a pea.",
+   "shot": "push",
+   "bg": "lab",
+   "sfx": "tick",
+   "vals": {
+    "k": 1,
+    "d": 2
+   },
+   "anim": {
+    "k": [
+     0,
+     1
+    ]
+   },
+   "props": [
+    {
+     "e": "💎",
+     "x": 540,
+     "y": 1250,
+     "s": 0.6
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "But in nineteen twenty four, someone found a diamond of forty carats.",
+   "shot": "shake",
+   "bg": "desert",
+   "sfx": "boom",
+   "t": "1924",
+   "big": "40.23 CT 💎",
+   "vals": {
+    "k": 40,
+    "d": 2
+   },
+   "anim": {
+    "k": [
+     1,
+     40
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Still the biggest diamond ever found in the United States.",
+   "shot": "push",
+   "bg": "money",
+   "sfx": "riser",
+   "vals": {
+    "k": 40,
+    "d": 2
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "So the next giant one could be lying in that mud right now. Waiting for you.",
+   "shot": "push",
+   "bg": "desert",
+   "sfx": "tick",
+   "t": "DECISION",
+   "hero": true,
+   "vals": {
+    "k": 40,
+    "d": 2
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "You find one. A, sell it. B, keep it forever. Comment!",
+   "shot": "two",
+   "bg": "desert",
+   "sfx": "pop",
+   "hero": true,
+   "choice": {
+    "a": "Sell it",
+    "b": "Keep it forever"
+   },
+   "vals": {
+    "k": 40,
+    "d": 2
+   }
+  }
+ ],
+ "music": "m1"
+}
