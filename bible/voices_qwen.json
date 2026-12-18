@@ -1,0 +1,5 @@
+{
+  "mustafa": { "ref": "bible/voices/mustafa_ref.wav", "ref_text": "Wait. Wait, wait, wait. I just won a hundred million dollars? At eighteen?!" },
+  "omar":    { "ref": "bible/voices/omar_ref.wav",    "ref_text": "Congratulations. Now watch the government take almost half of it." },
+  "narrator": "omar"
+}

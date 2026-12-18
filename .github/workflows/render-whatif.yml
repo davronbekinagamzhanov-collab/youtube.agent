@@ -33,20 +33,18 @@ jobs:
         with: { python-version: "3.11" }
       - name: Системные пакеты
         run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg fonts-noto-color-emoji
-      - name: Эталоны голосов (Kokoro)
+      - name: Память (swap)
+        run: sudo fallocate -l 12G /swapx && sudo chmod 600 /swapx && sudo mkswap /swapx && sudo swapon /swapx
+      - name: Голос (Qwen3-TTS)
         run: |
-          python -m venv /tmp/vk && . /tmp/vk/bin/activate
-          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch kokoro soundfile numpy && pip cache purge
-          python tools/tts_cb.py refs ${{ matrix.ep }}
-      - name: Голос (Chatterbox)
-        run: |
-          python -m venv /tmp/vc && . /tmp/vc/bin/activate
-          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts soundfile && pip cache purge
-          python tools/tts_cb.py voice ${{ matrix.ep }}
+          python -m venv /tmp/vq && . /tmp/vq/bin/activate
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile && pip cache purge
+          python tools/tts_qwen.py voice ${{ matrix.ep }}
       - name: Чистка голоса и звуки
         run: |
           python tools/tts_cb.py post ${{ matrix.ep }}
-          . /tmp/vk/bin/activate && python tools/gen_sfx.py video/public/sfx
+          python -m venv /tmp/vs && . /tmp/vs/bin/activate && pip install -q numpy soundfile && python tools/gen_sfx.py video/public/sfx
           pip install -q faster-whisper && python tools/tts_cb.py words ${{ matrix.ep }} || echo "whisper skipped"
       - uses: actions/setup-node@v4
         with: { node-version: "22" }

@@ -1,0 +1,183 @@
+{
+ "title": "You win $100,000,000 at 18. How much do you keep? 💸",
+ "format": "whatif",
+ "gap": 6,
+ "hud": [
+  {
+   "key": "m",
+   "label": "💰 YOUR MONEY",
+   "pre": "$",
+   "unit": "",
+   "max": 100000000,
+   "badBelow": 50000000
+  }
+ ],
+ "sources": [
+  "Powerball: cash option ≈46% of advertised jackpot ($526.5M -> $243.8M; $1.786B -> $826.4M) — Kiplinger",
+  "24% federal withholding on winnings >$5,000; top federal bracket 37% — NBC, TurboTax"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine you turn eighteen, buy one lottery ticket, and win one hundred million dollars.",
+   "shot": "push",
+   "bg": "money",
+   "t": "DAY 1",
+   "big": "$100,000,000",
+   "sfx": "boom",
+   "vals": {
+    "m": 100000000
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] I'm rich! I'm buying a jet!",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "street",
+   "mood": "shock",
+   "sfx": "pop",
+   "vals": {
+    "m": 100000000
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Not so fast. That hundred million is paid out over thirty years.",
+   "shot": "push",
+   "bg": "lab",
+   "sfx": "tick",
+   "vals": {
+    "m": 100000000
+   },
+   "props": [
+    {
+     "e": "📅",
+     "x": 540,
+     "y": 1250,
+     "s": 1.3
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Want it all today? The cash option is usually less than half. About forty six million.",
+   "shot": "shake",
+   "bg": "lab",
+   "sfx": "boom",
+   "vals": {
+    "m": 46000000
+   },
+   "anim": {
+    "m": [
+     100000000,
+     46000000
+    ]
+   },
+   "props": [
+    {
+     "txt": "CUT!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ff4d4d"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Then the government takes twenty four percent before you even touch it.",
+   "shot": "push",
+   "bg": "street",
+   "t": "TAX DAY",
+   "sfx": "tick",
+   "hero": true,
+   "vals": {
+    "m": 35000000
+   },
+   "anim": {
+    "m": [
+     46000000,
+     35000000
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "And at tax time, you owe even more. The top federal rate is thirty seven percent.",
+   "shot": "push",
+   "bg": "lab",
+   "sfx": "boom",
+   "vals": {
+    "m": 29000000
+   },
+   "anim": {
+    "m": [
+     35000000,
+     29000000
+    ]
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[sigh] So I already lost seventy million?",
+   "shot": "punch_m",
+   "hero": true,
+   "bg": "street",
+   "mood": "confused",
+   "sfx": "whoosh",
+   "vals": {
+    "m": 29000000
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "About seventy one million, gone. And many states take their own cut too.",
+   "shot": "shake",
+   "bg": "fire",
+   "big": "-$71M 💸",
+   "sfx": "riser",
+   "vals": {
+    "m": 29000000
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "That's why some winners take the thirty year payments instead.",
+   "shot": "push",
+   "bg": "money",
+   "sfx": "ding",
+   "vals": {
+    "m": 29000000
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "So you're eighteen with a winning ticket. Which do you choose?",
+   "shot": "push",
+   "bg": "street",
+   "t": "DECISION",
+   "hero": true,
+   "sfx": "tick",
+   "vals": {
+    "m": 29000000
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "A, take twenty nine million today. B, a hundred million, paid slowly. Comment!",
+   "shot": "two",
+   "bg": "money",
+   "hero": true,
+   "sfx": "pop",
+   "vals": {
+    "m": 29000000
+   },
+   "choice": {
+    "a": "$29M today",
+    "b": "$100M over 30 yrs"
+   }
+  }
+ ],
+ "music": "m2",
+ "id": "t001"
+}
