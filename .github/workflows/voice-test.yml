@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: free disk
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - name: swap
+        run: sudo fallocate -l 12G /swapx && sudo chmod 600 /swapx && sudo mkswap /swapx && sudo swapon /swapx && free -g
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - name: install
@@ -28,4 +30,5 @@ jobs:
       - name: save
         run: |
           git config user.name omarwhy-factory; git config user.email factory@users.noreply.github.com
-          for n in 1 2 3 4 5; do git pull -q --rebase || true; git add tests/voices; git commit -qm "voice test ${{ matrix.m }}" || exit 0; git push && exit 0; sleep $((n*7)); done
+          git add tests/voices; git commit -qm "voice test ${{ matrix.m }}" || exit 0
+          for n in 1 2 3 4 5; do git pull -q --rebase && git push && exit 0; sleep $((n*7)); done; exit 1
