@@ -2,7 +2,8 @@ name: Voice test (VoxCPM2 vs Qwen3-TTS)
 on:
   workflow_dispatch:
     inputs:
-      models: { default: '["voxcpm","qwen"]' }
+      models:
+        default: '["voxcpm","qwen"]'
 permissions: { contents: write }
 jobs:
   voice:
