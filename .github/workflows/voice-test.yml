@@ -9,7 +9,10 @@ jobs:
   voice:
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy: { fail-fast: false, matrix: { m: ${{ fromJSON(inputs.models) }} } }
+    strategy:
+      fail-fast: false
+      matrix:
+        m: ${{ fromJSON(inputs.models) }}
     steps:
       - uses: actions/checkout@v4
       - name: free disk
