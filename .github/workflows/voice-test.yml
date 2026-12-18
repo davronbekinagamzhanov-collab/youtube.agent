@@ -1,0 +1,24 @@
+name: Voice test (VoxCPM2 vs Qwen3-TTS)
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { m: [voxcpm, qwen] } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: install
+        run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          if [ "${{ matrix.m }}" = voxcpm ]; then pip install -q voxcpm soundfile; else pip install -q qwen-tts soundfile; fi
+      - name: generate
+        run: python tools/voice_test.py ${{ matrix.m }}
+      - name: save
+        run: |
+          git config user.name omarwhy-factory; git config user.email factory@users.noreply.github.com
+          for n in 1 2 3 4 5; do git pull -q --rebase || true; git add tests/voices; git commit -qm "voice test ${{ matrix.m }}" || exit 0; git push && exit 0; sleep $((n*7)); done
