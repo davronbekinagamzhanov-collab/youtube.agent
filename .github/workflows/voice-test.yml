@@ -1,11 +1,14 @@
 name: Voice test (VoxCPM2 vs Qwen3-TTS)
-on: { workflow_dispatch: {} }
+on:
+  workflow_dispatch:
+    inputs:
+      models: { default: '["voxcpm","qwen"]' }
 permissions: { contents: write }
 jobs:
   voice:
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy: { fail-fast: false, matrix: { m: [voxcpm, qwen] } }
+    strategy: { fail-fast: false, matrix: { m: ${{ fromJSON(inputs.models) }} } }
     steps:
       - uses: actions/checkout@v4
       - name: free disk
@@ -14,7 +17,7 @@ jobs:
         with: { python-version: "3.11" }
       - name: install
         run: |
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           if [ "${{ matrix.m }}" = voxcpm ]; then pip install -q voxcpm soundfile; else pip install -q qwen-tts soundfile; fi
       - name: generate
         run: python tools/voice_test.py ${{ matrix.m }}
