@@ -1,244 +1,204 @@
 {
- "id": "t001",
- "title": "You win $100,000,000 at 18. How much do you keep? 💸",
- "format": "whatif",
- "hud": [
-  {
-   "key": "m",
-   "label": "💰 YOUR MONEY",
-   "pre": "$",
-   "unit": "",
-   "max": 100000000,
-   "badBelow": 50000000
-  }
- ],
+ "id": "t3d01",
+ "title": "What if time stopped for 5 seconds? ⏸️",
+ "format": "toon",
+ "hud": [],
  "music": "m2",
- "total": 1450,
+ "total": 1255,
  "lines": [
   {
-   "who": "narrator",
-   "text": "Imagine you turn eighteen, buy one lottery ticket, and win one hundred million dollars.",
-   "shot": "push",
-   "bg": "money",
-   "t": "DAY 1",
-   "big": "$100,000,000",
-   "sfx": "boom",
-   "vals": {
-    "m": 100000000
-   },
+   "who": "omar",
+   "text": "You asked: what if time stopped for five seconds? Let's test it.",
+   "shot": "wide",
+   "mood": "happy",
+   "omood": "smirk",
+   "big": "TIME STOP ⏸️",
+   "sfx": "whoosh",
    "words": null,
-   "caption": "Imagine you turn eighteen, buy one lottery ticket, and win one hundred million dollars.",
+   "caption": "You asked: what if time stopped for five seconds? Let's test it.",
    "i": 0,
    "start": 6,
-   "dur": 151,
+   "dur": 130,
    "audio": null
   },
   {
    "who": "mustafa",
-   "text": "[gasp] I'm rich! I'm buying a jet!",
-   "shot": "punch_m",
-   "hero": true,
-   "bg": "street",
-   "mood": "shock",
+   "text": "One slice of pizza left. Five hungry friends. So I snap my fingers.",
+   "shot": "m",
+   "mood": "smirk",
+   "pose": "snap",
    "sfx": "pop",
-   "vals": {
-    "m": 100000000
-   },
    "words": null,
-   "caption": "I'm rich! I'm buying a jet!",
+   "caption": "One slice of pizza left. Five hungry friends. So I snap my fingers.",
    "i": 1,
-   "start": 157,
-   "dur": 78,
+   "start": 136,
+   "dur": 140,
    "audio": null
   },
   {
-   "who": "narrator",
-   "text": "Not so fast. That hundred million is paid out over thirty years.",
-   "shot": "push",
-   "bg": "lab",
-   "sfx": "tick",
-   "vals": {
-    "m": 100000000
-   },
-   "props": [
-    {
-     "e": "📅",
-     "x": 540,
-     "y": 1250,
-     "s": 1.3
-    }
-   ],
+   "who": "omar",
+   "text": "And the whole world freezes.",
+   "shot": "orbit",
+   "mood": "happy",
+   "fx": "freeze",
+   "sfx": "boom",
    "words": null,
-   "caption": "Not so fast. That hundred million is paid out over thirty years.",
+   "caption": "And the whole world freezes.",
    "i": 2,
-   "start": 235,
-   "dur": 130,
-   "audio": null
-  },
-  {
-   "who": "narrator",
-   "text": "Want it all today? The cash option is usually less than half. About forty six million.",
-   "shot": "shake",
-   "bg": "lab",
-   "sfx": "boom",
-   "vals": {
-    "m": 46000000
-   },
-   "anim": {
-    "m": [
-     100000000,
-     46000000
-    ]
-   },
-   "props": [
-    {
-     "txt": "CUT!",
-     "x": 300,
-     "y": 1150,
-     "c": "#ff4d4d"
-    }
-   ],
-   "words": null,
-   "caption": "Want it all today? The cash option is usually less than half. About forty six million.",
-   "i": 3,
-   "start": 365,
-   "dur": 172,
-   "audio": null
-  },
-  {
-   "who": "narrator",
-   "text": "Then the government takes twenty four percent before you even touch it.",
-   "shot": "push",
-   "bg": "street",
-   "t": "TAX DAY",
-   "sfx": "tick",
-   "hero": true,
-   "vals": {
-    "m": 35000000
-   },
-   "anim": {
-    "m": [
-     46000000,
-     35000000
-    ]
-   },
-   "words": null,
-   "caption": "Then the government takes twenty four percent before you even touch it.",
-   "i": 4,
-   "start": 537,
-   "dur": 130,
-   "audio": null
-  },
-  {
-   "who": "narrator",
-   "text": "And at tax time, you owe even more. The top federal rate is thirty seven percent.",
-   "shot": "push",
-   "bg": "lab",
-   "sfx": "boom",
-   "vals": {
-    "m": 29000000
-   },
-   "anim": {
-    "m": [
-     35000000,
-     29000000
-    ]
-   },
-   "words": null,
-   "caption": "And at tax time, you owe even more. The top federal rate is thirty seven percent.",
-   "i": 5,
-   "start": 667,
-   "dur": 172,
+   "start": 276,
+   "dur": 58,
    "audio": null
   },
   {
    "who": "mustafa",
-   "text": "[sigh] So I already lost seventy million?",
-   "shot": "punch_m",
-   "hero": true,
-   "bg": "street",
+   "text": "Too easy! Wait. Why is everything so dark?",
+   "shot": "m",
    "mood": "confused",
-   "sfx": "whoosh",
-   "vals": {
-    "m": 29000000
-   },
+   "fx": "dark",
+   "sfx": "riser",
    "words": null,
-   "caption": "So I already lost seventy million?",
+   "caption": "Too easy! Wait. Why is everything so dark?",
+   "i": 3,
+   "start": 334,
+   "dur": 89,
+   "audio": null
+  },
+  {
+   "who": "omar",
+   "text": "Light is frozen too. If no light reaches your eyes, you see nothing.",
+   "shot": "o",
+   "mood": "confused",
+   "omood": "explain",
+   "fx": "dark",
+   "big": "NO LIGHT = BLIND",
+   "sfx": "ding",
+   "words": null,
+   "caption": "Light is frozen too. If no light reaches your eyes, you see nothing.",
+   "i": 4,
+   "start": 423,
+   "dur": 140,
+   "audio": null
+  },
+  {
+   "who": "mustafa",
+   "text": "Fine! I'll grab it blind!",
+   "shot": "ots",
+   "mood": "angry",
+   "pose": "reach",
+   "fx": "freeze",
+   "words": null,
+   "caption": "Fine! I'll grab it blind!",
+   "i": 5,
+   "start": 563,
+   "dur": 58,
+   "audio": null
+  },
+  {
+   "who": "omar",
+   "text": "Bad news. Every air molecule is frozen. Walking feels like pushing a wall.",
+   "shot": "o",
+   "mood": "strain",
+   "pose": "strain",
+   "omood": "explain",
+   "fx": "air",
+   "big": "AIR = WALL",
+   "sfx": "ding",
+   "words": null,
+   "caption": "Bad news. Every air molecule is frozen. Walking feels like pushing a wall.",
    "i": 6,
-   "start": 839,
+   "start": 621,
+   "dur": 140,
+   "audio": null
+  },
+  {
+   "who": "mustafa",
+   "text": "I can't... even... breathe!",
+   "shot": "dutch",
+   "mood": "strain",
+   "pose": "strain",
+   "fx": "air",
+   "sfx": "scratch",
+   "words": null,
+   "caption": "I can't... even... breathe!",
+   "i": 7,
+   "start": 761,
+   "dur": 47,
+   "audio": null
+  },
+  {
+   "who": "omar",
+   "text": "Frozen air won't go into your lungs. Five seconds feels like forever.",
+   "shot": "push",
+   "mood": "strain",
+   "pose": "strain",
+   "omood": "sad",
+   "fx": "air",
+   "words": null,
+   "caption": "Frozen air won't go into your lungs. Five seconds feels like forever.",
+   "i": 8,
+   "start": 808,
+   "dur": 130,
+   "audio": null
+  },
+  {
+   "who": "omar",
+   "text": "Three. Two. One.",
+   "shot": "top",
+   "mood": "strain",
+   "pose": "strain",
+   "fx": "count",
+   "sfx": "tick",
+   "words": null,
+   "caption": "Three. Two. One.",
+   "i": 9,
+   "start": 938,
+   "dur": 37,
+   "audio": null
+  },
+  {
+   "who": "mustafa",
+   "text": "Time is back! The pizza is mine!",
+   "shot": "wide",
+   "mood": "excited",
+   "pose": "jump",
+   "fx": "release",
+   "sfx": "boom",
+   "words": null,
+   "caption": "Time is back! The pizza is mine!",
+   "i": 10,
+   "start": 975,
    "dur": 78,
    "audio": null
   },
   {
-   "who": "narrator",
-   "text": "About seventy one million, gone. And many states take their own cut too.",
-   "shot": "shake",
-   "bg": "fire",
-   "big": "-$71M 💸",
-   "sfx": "riser",
-   "vals": {
-    "m": 29000000
-   },
-   "words": null,
-   "caption": "About seventy one million, gone. And many states take their own cut too.",
-   "i": 7,
-   "start": 917,
-   "dur": 140,
-   "audio": null
-  },
-  {
-   "who": "narrator",
-   "text": "That's why some winners take the thirty year payments instead.",
-   "shot": "push",
-   "bg": "money",
-   "sfx": "ding",
-   "vals": {
-    "m": 29000000
-   },
-   "words": null,
-   "caption": "That's why some winners take the thirty year payments instead.",
-   "i": 8,
-   "start": 1057,
-   "dur": 109,
-   "audio": null
-  },
-  {
-   "who": "narrator",
-   "text": "So you're eighteen with a winning ticket. Which do you choose?",
-   "shot": "push",
-   "bg": "street",
-   "t": "DECISION",
-   "hero": true,
-   "sfx": "tick",
-   "vals": {
-    "m": 29000000
-   },
-   "words": null,
-   "caption": "So you're eighteen with a winning ticket. Which do you choose?",
-   "i": 9,
-   "start": 1166,
-   "dur": 120,
-   "audio": null
-  },
-  {
-   "who": "narrator",
-   "text": "A, take twenty nine million today. B, a hundred million, paid slowly. Comment!",
-   "shot": "two",
-   "bg": "money",
-   "hero": true,
+   "who": "omar",
+   "text": "You moved two centimeters. Your friend finished reaching.",
+   "shot": "table",
+   "mood": "shock",
+   "omood": "smirk",
+   "fx": "eat",
+   "big": "+2 CM",
    "sfx": "pop",
-   "vals": {
-    "m": 29000000
-   },
-   "choice": {
-    "a": "$29M today",
-    "b": "$100M over 30 yrs"
-   },
    "words": null,
-   "caption": "A, take twenty nine million today. B, a hundred million, paid slowly. Comment!",
-   "i": 10,
-   "start": 1286,
-   "dur": 140,
+   "caption": "You moved two centimeters. Your friend finished reaching.",
+   "i": 11,
+   "start": 1053,
+   "dur": 89,
+   "audio": null
+  },
+  {
+   "who": "mustafa",
+   "text": "Five seconds of superpowers... and still no pizza.",
+   "shot": "m",
+   "mood": "sad",
+   "pose": "sad",
+   "fx": "eat",
+   "cta": "WHAT WOULD YOU DO? 👇",
+   "words": null,
+   "caption": "Five seconds of superpowers... and still no pizza.",
+   "i": 12,
+   "start": 1142,
+   "dur": 89,
    "audio": null
   }
  ]

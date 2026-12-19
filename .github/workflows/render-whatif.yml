@@ -62,8 +62,9 @@ jobs:
           npm ci --no-audit --no-fund
           node prep.mjs ${{ matrix.ep }}
           COMP=Episode; if grep -q '"engine": *"3d"' ../episodes/${{ matrix.ep }}.json || [ "${{ inputs.engine }}" = "3d" ]; then COMP=Episode3D; fi
+          if grep -q '"engine": *"toon"' ../episodes/${{ matrix.ep }}.json || [ "${{ inputs.engine }}" = "toon" ]; then COMP=Toon3D; fi
           echo "composition: $COMP"
-          npx remotion render src/index.ts $COMP out/raw.mp4 --log=error --crf=18 --gl=swangle --concurrency=2
+          npx remotion render src/index.ts $COMP out/raw.mp4 --log=error --crf=18 --gl=swangle --concurrency=$(nproc)
           ffmpeg -y -loglevel error -i out/raw.mp4 -c:v copy -af "loudnorm=I=-14:TP=-1.0:LRA=9" -ar 48000 -c:a aac -b:a 192k out/${{ matrix.ep }}.mp4
           cp out/${{ matrix.ep }}.mp4 /tmp/v.mp4
       - name: Сохранить видео в ветку renders

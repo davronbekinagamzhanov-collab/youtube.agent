@@ -1,0 +1,27 @@
+{
+ "title": "What if time stopped for 5 seconds? ⏸️",
+ "format": "toon",
+ "engine": "toon",
+ "gap": 6,
+ "music": "m2",
+ "sources": [
+  "Thought experiment: we see only because light reaches our eyes; if light stopped moving, no new light would reach the retina (common physics explanation, e.g. Science ABC 'What would happen if time stopped?')",
+  "Sound is a vibration travelling through air; frozen air carries no sound (NASA: sound needs a medium)",
+  "Air is made of molecules that normally move out of our way; frozen molecules could not be pushed aside or breathed in (thought experiment)"
+ ],
+ "lines": [
+  {"who": "omar", "text": "You asked: what if time stopped for five seconds? Let's test it.", "shot": "wide", "mood": "happy", "omood": "smirk", "big": "TIME STOP ⏸️", "sfx": "whoosh"},
+  {"who": "mustafa", "text": "One slice of pizza left. Five hungry friends. So I snap my fingers.", "shot": "m", "mood": "smirk", "pose": "snap", "sfx": "pop"},
+  {"who": "omar", "text": "And the whole world freezes.", "shot": "orbit", "mood": "happy", "fx": "freeze", "sfx": "boom"},
+  {"who": "mustafa", "text": "Too easy! Wait. Why is everything so dark?", "shot": "m", "mood": "confused", "fx": "dark", "sfx": "riser"},
+  {"who": "omar", "text": "Light is frozen too. If no light reaches your eyes, you see nothing.", "shot": "o", "mood": "confused", "omood": "explain", "fx": "dark", "big": "NO LIGHT = BLIND", "sfx": "ding"},
+  {"who": "mustafa", "text": "Fine! I'll grab it blind!", "shot": "ots", "mood": "angry", "pose": "reach", "fx": "freeze"},
+  {"who": "omar", "text": "Bad news. Every air molecule is frozen. Walking feels like pushing a wall.", "shot": "o", "mood": "strain", "pose": "strain", "omood": "explain", "fx": "air", "big": "AIR = WALL", "sfx": "ding"},
+  {"who": "mustafa", "text": "I can't... even... breathe!", "shot": "dutch", "mood": "strain", "pose": "strain", "fx": "air", "sfx": "scratch"},
+  {"who": "omar", "text": "Frozen air won't go into your lungs. Five seconds feels like forever.", "shot": "push", "mood": "strain", "pose": "strain", "omood": "sad", "fx": "air"},
+  {"who": "omar", "text": "Three. Two. One.", "shot": "top", "mood": "strain", "pose": "strain", "fx": "count", "sfx": "tick"},
+  {"who": "mustafa", "text": "Time is back! The pizza is mine!", "shot": "wide", "mood": "excited", "pose": "jump", "fx": "release", "sfx": "boom"},
+  {"who": "omar", "text": "You moved two centimeters. Your friend finished reaching.", "shot": "table", "mood": "shock", "omood": "smirk", "fx": "eat", "big": "+2 CM", "sfx": "pop"},
+  {"who": "mustafa", "text": "Five seconds of superpowers... and still no pizza.", "shot": "m", "mood": "sad", "pose": "sad", "fx": "eat", "cta": "WHAT WOULD YOU DO? 👇"}
+ ]
+}
