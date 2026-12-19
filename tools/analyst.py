@@ -43,4 +43,17 @@ with open(out, "w") as f:
     for r in rows:
         if any(not c[2] for c in r["comments"]) and not any(c[2] for c in r["comments"]):
             f.write(f"- {r['t'][:60]}\n")
+    # Цели по лайкам: bible/like_goals.json = [{"match": "часть названия", "goal": 500, "part2": "ep020"}]
+    try:
+        goals = json.load(open("bible/like_goals.json"))
+    except Exception:
+        goals = []
+    if goals:
+        f.write("\n## Цели по лайкам (выпускать Part 2 только при ✅)\n")
+        for g in goals:
+            r = next((r for r in rows if g["match"].lower() in r["t"].lower()), None)
+            if not r:
+                f.write(f"- ⌛ «{g['match']}» — видео ещё не вышло\n"); continue
+            ok = r["l"] >= g["goal"]
+            f.write(f"- {'✅ ЦЕЛЬ ВЗЯТА → ставим ' + g.get('part2','Part 2') if ok else '⏳ ждём'} · {r['t'][:50]} · {r['l']}/{g['goal']} лайков\n")
 print(open(out).read())
