@@ -12,7 +12,16 @@ cfg = json.load(open("bible/voices_qwen.json"))
 raw = f"/tmp/raw_{ep}"; os.makedirs(raw, exist_ok=True)
 TAGS = re.compile(r"\[[a-z ]+\]\s*", re.I)
 torch.set_num_threads(os.cpu_count() or 4)
-m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32)
+REPO = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+from huggingface_hub import snapshot_download
+for attempt in range(8):  # HuggingFace иногда отвечает 429 — ждём и повторяем; потом модель берётся из кэша
+    try:
+        path = snapshot_download(REPO); break
+    except Exception as e:
+        print("hf retry", attempt, type(e).__name__, flush=True); time.sleep(30 * (attempt + 1))
+else:
+    raise SystemExit("HuggingFace недоступен")
+m = Qwen3TTSModel.from_pretrained(path, device_map="cpu", dtype=torch.float32)
 prompts = {}
 def who(w):
     v = cfg.get(w, cfg["omar"])

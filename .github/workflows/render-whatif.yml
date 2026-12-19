@@ -38,6 +38,11 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg fonts-noto-color-emoji
       - name: Память (swap)
         run: sudo fallocate -l 12G /swapx && sudo chmod 600 /swapx && sudo mkswap /swapx && sudo swapon /swapx
+      - name: Кэш модели голоса
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-qwen3tts-base-v1
       - name: Голос (Qwen3-TTS)
         run: |
           python -m venv /tmp/vq && . /tmp/vq/bin/activate
