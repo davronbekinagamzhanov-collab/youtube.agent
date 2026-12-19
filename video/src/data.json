@@ -1,94 +1,244 @@
 {
- "id": "ep002",
- "title": "He Found $1 Billion… Then This Happened 🤯",
- "total": 480,
+ "id": "t001",
+ "title": "You win $100,000,000 at 18. How much do you keep? 💸",
+ "format": "whatif",
+ "hud": [
+  {
+   "key": "m",
+   "label": "💰 YOUR MONEY",
+   "pre": "$",
+   "unit": "",
+   "max": 100000000,
+   "badBelow": 50000000
+  }
+ ],
+ "music": "m2",
+ "total": 1450,
  "lines": [
   {
-   "who": "mustafa",
-   "text": "Omar! If I find a billion dollars, I'm buying a private jet!",
-   "mood": "excited",
-   "shot": "punch_m",
-   "bg": "street",
-   "big": "$1,000,000,000 ✈️",
-   "sfx": "pop",
+   "who": "narrator",
+   "text": "Imagine you turn eighteen, buy one lottery ticket, and win one hundred million dollars.",
+   "shot": "push",
+   "bg": "money",
+   "t": "DAY 1",
+   "big": "$100,000,000",
+   "sfx": "boom",
+   "vals": {
+    "m": 100000000
+   },
+   "words": null,
+   "caption": "Imagine you turn eighteen, buy one lottery ticket, and win one hundred million dollars.",
    "i": 0,
    "start": 6,
-   "dur": 127,
-   "audio": null
-  },
-  {
-   "who": "omar",
-   "text": "Habibi, a billion dollars weighs ten tons.",
-   "mood": "smirk",
-   "shot": "close_o",
-   "bg": "street",
-   "big": "10 TONS 🐘🐘",
-   "sfx": "boom",
-   "i": 1,
-   "start": 133,
-   "dur": 75,
+   "dur": 151,
    "audio": null
   },
   {
    "who": "mustafa",
-   "text": "Easy! Then I buy a truck first!",
-   "mood": "happy",
-   "shot": "close_m",
+   "text": "[gasp] I'm rich! I'm buying a jet!",
+   "shot": "punch_m",
+   "hero": true,
    "bg": "street",
-   "big": "🚚",
-   "sfx": "ding",
-   "i": 2,
-   "start": 208,
-   "dur": 75,
-   "audio": null
-  },
-  {
-   "who": "omar",
-   "text": "With what money?",
-   "mood": "explain",
-   "shot": "push_o",
-   "bg": "street",
-   "sfx": "whoosh",
-   "i": 3,
-   "start": 283,
-   "dur": 34,
-   "audio": null
-  },
-  {
-   "who": "mustafa",
-   "text": "With the billion dollars.",
-   "mood": "happy",
-   "shot": "two",
-   "bg": "street",
+   "mood": "shock",
    "sfx": "pop",
-   "i": 4,
-   "start": 317,
-   "dur": 44,
+   "vals": {
+    "m": 100000000
+   },
+   "words": null,
+   "caption": "I'm rich! I'm buying a jet!",
+   "i": 1,
+   "start": 157,
+   "dur": 78,
    "audio": null
   },
   {
-   "who": "omar",
-   "text": "Which is IN the truck.",
-   "mood": "smirk",
-   "shot": "close_o",
+   "who": "narrator",
+   "text": "Not so fast. That hundred million is paid out over thirty years.",
+   "shot": "push",
+   "bg": "lab",
+   "sfx": "tick",
+   "vals": {
+    "m": 100000000
+   },
+   "props": [
+    {
+     "e": "📅",
+     "x": 540,
+     "y": 1250,
+     "s": 1.3
+    }
+   ],
+   "words": null,
+   "caption": "Not so fast. That hundred million is paid out over thirty years.",
+   "i": 2,
+   "start": 235,
+   "dur": 130,
+   "audio": null
+  },
+  {
+   "who": "narrator",
+   "text": "Want it all today? The cash option is usually less than half. About forty six million.",
+   "shot": "shake",
+   "bg": "lab",
+   "sfx": "boom",
+   "vals": {
+    "m": 46000000
+   },
+   "anim": {
+    "m": [
+     100000000,
+     46000000
+    ]
+   },
+   "props": [
+    {
+     "txt": "CUT!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ff4d4d"
+    }
+   ],
+   "words": null,
+   "caption": "Want it all today? The cash option is usually less than half. About forty six million.",
+   "i": 3,
+   "start": 365,
+   "dur": 172,
+   "audio": null
+  },
+  {
+   "who": "narrator",
+   "text": "Then the government takes twenty four percent before you even touch it.",
+   "shot": "push",
    "bg": "street",
-   "sfx": "scratch",
+   "t": "TAX DAY",
+   "sfx": "tick",
+   "hero": true,
+   "vals": {
+    "m": 35000000
+   },
+   "anim": {
+    "m": [
+     46000000,
+     35000000
+    ]
+   },
+   "words": null,
+   "caption": "Then the government takes twenty four percent before you even touch it.",
+   "i": 4,
+   "start": 537,
+   "dur": 130,
+   "audio": null
+  },
+  {
+   "who": "narrator",
+   "text": "And at tax time, you owe even more. The top federal rate is thirty seven percent.",
+   "shot": "push",
+   "bg": "lab",
+   "sfx": "boom",
+   "vals": {
+    "m": 29000000
+   },
+   "anim": {
+    "m": [
+     35000000,
+     29000000
+    ]
+   },
+   "words": null,
+   "caption": "And at tax time, you owe even more. The top federal rate is thirty seven percent.",
    "i": 5,
-   "start": 361,
-   "dur": 55,
+   "start": 667,
+   "dur": 172,
    "audio": null
   },
   {
    "who": "mustafa",
-   "text": "...",
-   "mood": "blank",
-   "shot": "final_m",
+   "text": "[sigh] So I already lost seventy million?",
+   "shot": "punch_m",
+   "hero": true,
    "bg": "street",
-   "big": "🤯",
-   "sfx": "boom",
+   "mood": "confused",
+   "sfx": "whoosh",
+   "vals": {
+    "m": 29000000
+   },
+   "words": null,
+   "caption": "So I already lost seventy million?",
    "i": 6,
-   "start": 416,
-   "dur": 40,
+   "start": 839,
+   "dur": 78,
+   "audio": null
+  },
+  {
+   "who": "narrator",
+   "text": "About seventy one million, gone. And many states take their own cut too.",
+   "shot": "shake",
+   "bg": "fire",
+   "big": "-$71M 💸",
+   "sfx": "riser",
+   "vals": {
+    "m": 29000000
+   },
+   "words": null,
+   "caption": "About seventy one million, gone. And many states take their own cut too.",
+   "i": 7,
+   "start": 917,
+   "dur": 140,
+   "audio": null
+  },
+  {
+   "who": "narrator",
+   "text": "That's why some winners take the thirty year payments instead.",
+   "shot": "push",
+   "bg": "money",
+   "sfx": "ding",
+   "vals": {
+    "m": 29000000
+   },
+   "words": null,
+   "caption": "That's why some winners take the thirty year payments instead.",
+   "i": 8,
+   "start": 1057,
+   "dur": 109,
+   "audio": null
+  },
+  {
+   "who": "narrator",
+   "text": "So you're eighteen with a winning ticket. Which do you choose?",
+   "shot": "push",
+   "bg": "street",
+   "t": "DECISION",
+   "hero": true,
+   "sfx": "tick",
+   "vals": {
+    "m": 29000000
+   },
+   "words": null,
+   "caption": "So you're eighteen with a winning ticket. Which do you choose?",
+   "i": 9,
+   "start": 1166,
+   "dur": 120,
+   "audio": null
+  },
+  {
+   "who": "narrator",
+   "text": "A, take twenty nine million today. B, a hundred million, paid slowly. Comment!",
+   "shot": "two",
+   "bg": "money",
+   "hero": true,
+   "sfx": "pop",
+   "vals": {
+    "m": 29000000
+   },
+   "choice": {
+    "a": "$29M today",
+    "b": "$100M over 30 yrs"
+   },
+   "words": null,
+   "caption": "A, take twenty nine million today. B, a hundred million, paid slowly. Comment!",
+   "i": 10,
+   "start": 1286,
+   "dur": 140,
    "audio": null
   }
  ]

@@ -2,6 +2,9 @@ name: Render What-if episode
 on:
   workflow_dispatch:
     inputs:
+      engine:
+        description: "2d или 3d"
+        default: "2d"
       episodes:
         description: "Эпизоды через запятую (например ep004,ep005,ep006)"
         required: true
@@ -53,7 +56,9 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           node prep.mjs ${{ matrix.ep }}
-          npx remotion render src/index.ts Episode out/raw.mp4 --log=error --crf=18
+          COMP=Episode; if grep -q '"engine": *"3d"' ../episodes/${{ matrix.ep }}.json || [ "${{ inputs.engine }}" = "3d" ]; then COMP=Episode3D; fi
+          echo "composition: $COMP"
+          npx remotion render src/index.ts $COMP out/raw.mp4 --log=error --crf=18 --gl=swangle --concurrency=4
           ffmpeg -y -loglevel error -i out/raw.mp4 -c:v copy -af "loudnorm=I=-14:TP=-1.0:LRA=9" -ar 48000 -c:a aac -b:a 192k out/${{ matrix.ep }}.mp4
           cp out/${{ matrix.ep }}.mp4 /tmp/v.mp4
       - name: Сохранить видео в ветку renders

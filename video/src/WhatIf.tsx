@@ -10,13 +10,13 @@ type L = {
   who: string; text: string; caption: string; bg: string; moon?: string; t?: string; shot: string; big?: string; sfx?: string;
   mood?: Mood; dark?: number; tide: number; tilt: number; tideAnim?: number[]; tiltAnim?: number[]; i: number; start: number; dur: number; audio: string | null;
 };
-const lines = (data as any).lines as L[];
+export const lines = (data as any).lines as L[];
 // фоновая музыка: Фонотека YouTube (без указания авторства), выбор по номеру эпизода или поле "music" в эпизоде
-const MUSIC = (data as any).music ? `music/${(data as any).music}.mp3` : `music/m${(parseInt(String((data as any).id).replace(/\D/g, "")) || 0) % 3 + 1}.mp3`;
+export const MUSIC = (data as any).music ? `music/${(data as any).music}.mp3` : `music/m${(parseInt(String((data as any).id).replace(/\D/g, "")) || 0) % 3 + 1}.mp3`;
 const W = 1080, H = 1920;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const rnd = (s: number) => { const x = Math.sin(s * 127.1) * 43758.5453; return x - Math.floor(x); };
-const lineAt = (f: number) => { let c = lines[0]; for (const l of lines) if (f >= l.start) c = l; return c; };
+export const lineAt = (f: number) => { let c = lines[0]; for (const l of lines) if (f >= l.start) c = l; return c; };
 const lastT = (i: number) => { for (let k = i; k >= 0; k--) if (lines[k].t) return { t: lines[k].t!, k }; return { t: "", k: 0 }; };
 
 // ---------- фоны ----------
@@ -177,7 +177,7 @@ const val = (l: L, key: string, local: number) => {
   const an = (l as any).anim?.[key];
   return an ? interpolate(local, [10, l.dur - 12], an, { ...clamp, easing: Easing.inOut(Easing.cubic) }) : ((l as any).vals?.[key] ?? 0);
 };
-const Hud: React.FC<{ l: L; local: number; frame: number }> = ({ l, local }) => {
+export const Hud: React.FC<{ l: L; local: number; frame: number }> = ({ l, local }) => {
   if (!HUD.length) return null;
   return (
     <div style={{ position: "absolute", top: 150, left: 60, right: 60, display: "flex", justifyContent: "space-between", gap: 20 }}>
@@ -232,7 +232,7 @@ const Grad: React.FC<{ name: string; frame: number }> = ({ name, frame }) => {
   );
 };
 
-const Badge: React.FC<{ frame: number }> = ({ frame }) => {
+export const Badge: React.FC<{ frame: number }> = ({ frame }) => {
   const l = lineAt(frame);
   const { t, k } = lastT(l.i);
   if (!t) return null;
@@ -245,7 +245,7 @@ const Badge: React.FC<{ frame: number }> = ({ frame }) => {
   );
 };
 
-const Big: React.FC<{ text: string; local: number }> = ({ text, local }) => {
+export const Big: React.FC<{ text: string; local: number }> = ({ text, local }) => {
   const s = spring({ frame: local - 6, fps: 30, config: { damping: 9, stiffness: 170 } });
   return (
     <div style={{ position: "absolute", top: 560, width: "100%", textAlign: "center", transform: `scale(${s}) rotate(${(1 - s) * -10}deg)` }}>
@@ -254,7 +254,7 @@ const Big: React.FC<{ text: string; local: number }> = ({ text, local }) => {
   );
 };
 
-const Captions: React.FC<{ l: L; local: number }> = ({ l, local }) => {
+export const Captions: React.FC<{ l: L; local: number }> = ({ l, local }) => {
   const tw = (l as any).words as [string, number, number][] | null;
   let words: string[]; let idx: number; let chunkStartFrame: number;
   if (tw && tw.length) {
