@@ -1,0 +1,283 @@
+{
+ "title": "What if sound moved at walking speed? 🔊",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m2",
+ "hud": [
+  {
+   "key": "s",
+   "label": "🔊 SPEED OF SOUND",
+   "unit": " MPH",
+   "max": 767,
+   "badBelow": 10
+  },
+  {
+   "key": "w",
+   "label": "⏳ SOUND DELAY",
+   "unit": " SEC",
+   "max": 1200,
+   "badAbove": 5
+  }
+ ],
+ "sources": [
+  "Speed of sound about 760 mph at sea level — grc.nasa.gov/www/K-12/airplane/sound2.html",
+  "Thunder takes about 5 seconds per mile; lightning air up to 50,000°F — weather.gov/safety/lightning-science-thunder",
+  "Sonic boom happens when something moves faster than sound — spectrumlocalnews.com (NASA), 2023-08-14",
+  "Delays at 3 mph computed: 10 ft = 2.3 s, 300 ft = 68 s, 1 mile = 20 min"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "In one second, sound slows from seven hundred sixty miles an hour, to three.",
+   "bg": "lab",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "s": 760,
+    "w": 0
+   },
+   "t": "SECOND 0",
+   "anim": {
+    "s": [
+     760,
+     3
+    ]
+   },
+   "big": "760 → 3 MPH"
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Hello? Can you hear me?",
+   "bg": "street",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "s": 3,
+    "w": 0
+   },
+   "mood": "smirk",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Your friend is ten feet away. Your hello arrives two seconds later.",
+   "bg": "street",
+   "shot": "push",
+   "sfx": "tick",
+   "anim": {
+    "w": [
+     0,
+     2.3
+    ]
+   },
+   "vals": {
+    "s": 3,
+    "w": 2.3
+   },
+   "props": [
+    {
+     "txt": "hel... lo...",
+     "x": 540,
+     "y": 1200,
+     "c": "#8fd3ff",
+     "s": 0.9
+    }
+   ],
+   "t": "10 FEET"
+  },
+  {
+   "who": "narrator",
+   "text": "Go to a concert. The singer stops. You hear music for another minute.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "w": [
+     2.3,
+     68
+    ]
+   },
+   "vals": {
+    "s": 3,
+    "w": 68
+   },
+   "props": [
+    {
+     "e": "🎤",
+     "x": 540,
+     "y": 1250,
+     "s": 1.2,
+     "fx": "shake"
+    }
+   ],
+   "t": "BACK ROW",
+   "big": "68 SEC LATE"
+  },
+  {
+   "who": "narrator",
+   "text": "Lightning hits a mile away. Normally, the thunder takes five seconds.",
+   "bg": "night",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "w": [
+     68,
+     5
+    ]
+   },
+   "vals": {
+    "s": 3,
+    "w": 5
+   },
+   "props": [
+    {
+     "e": "⚡",
+     "x": 780,
+     "y": 1050,
+     "s": 1.3
+    }
+   ],
+   "moon": "off",
+   "t": "1 MILE"
+  },
+  {
+   "who": "narrator",
+   "text": "Now it takes twenty minutes. The storm leaves. Then the sky yells at you.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "riser",
+   "anim": {
+    "w": [
+     5,
+     1200
+    ]
+   },
+   "vals": {
+    "s": 3,
+    "w": 1200
+   },
+   "props": [
+    {
+     "txt": "BOOOOM",
+     "x": 540,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ],
+   "big": "20 MIN LATER"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] I'm going home. Running!",
+   "bg": "day",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "s": 3,
+    "w": 1200
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Wait, don't! Anything faster than sound makes a sonic boom.",
+   "bg": "fire",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "s": 3,
+    "w": 1200
+   },
+   "props": [
+    {
+     "e": "🏃",
+     "x": 540,
+     "y": 1300,
+     "s": 1.1,
+     "fx": "shake"
+    }
+   ],
+   "t": "DON'T RUN"
+  },
+  {
+   "who": "narrator",
+   "text": "And you jog at six. That's Mach two. In sneakers.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "w": [
+     1200,
+     0
+    ]
+   },
+   "vals": {
+    "s": 3,
+    "w": 0
+   },
+   "props": [
+    {
+     "txt": "BOOM!",
+     "x": 300,
+     "y": 1100,
+     "c": "#ffd84d",
+     "s": 1
+    },
+    {
+     "txt": "BOOM!",
+     "x": 780,
+     "y": 1300,
+     "c": "#ff4d4d",
+     "s": 1
+    }
+   ],
+   "big": "MACH 2 👟"
+  },
+  {
+   "who": "narrator",
+   "text": "Every school hallway sounds like an air show. Very, very slowly.",
+   "bg": "street",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "s": 3,
+    "w": 0
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Why is everyone booming?!",
+   "bg": "street",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "anim": {
+    "s": [
+     3,
+     760
+    ]
+   },
+   "vals": {
+    "s": 760,
+    "w": 0
+   },
+   "mood": "confused",
+   "hero": true,
+   "t": "BACK TO NOW"
+  },
+  {
+   "who": "narrator",
+   "text": "What would you yell if it arrived twenty minutes later? Comment it.",
+   "bg": "street",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "s": 760,
+    "w": 0
+   },
+   "hero": true,
+   "cta": "YELL IT BELOW 👇"
+  }
+ ]
+}

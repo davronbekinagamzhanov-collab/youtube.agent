@@ -1,0 +1,296 @@
+{
+ "title": "You asked: what if time stopped for 5 seconds? ⏸️",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m2",
+ "hud": [
+  {
+   "key": "t",
+   "label": "⏸️ TIME FROZEN",
+   "unit": " SEC",
+   "max": 5,
+   "badAbove": 3
+  },
+  {
+   "key": "l",
+   "label": "💡 LIGHT YOU SEE",
+   "unit": "%",
+   "max": 100,
+   "badBelow": 50
+  }
+ ],
+ "sources": [
+  "Thought experiment. If light stops, sight goes dark; if air molecules cannot move, they cannot flow into lungs or get out of the way; no vibration = no sound — sciencenewstoday.org/what-would-happen-if-you-could-stop-time-for-1-minute",
+  "'If you stopped time, all light and sound would stop, too' — discovery.com/science/What-Would-Happen-If-You-Stopped-Time",
+  "Viewer request: comment 'what if time stops?' under the friction video"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "You asked: what if time stopped for five seconds? Okay. Snap your fingers.",
+   "bg": "street",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "t": 0,
+    "l": 100
+   },
+   "props": [
+    {
+     "txt": "SNAP!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ],
+   "t": "SECOND 0",
+   "hero": true,
+   "mood": "smirk",
+   "big": "TIME STOP ⏸️"
+  },
+  {
+   "who": "narrator",
+   "text": "Cars freeze. Birds hang in the sky. Only you are still running.",
+   "bg": "street",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "t": [
+     0,
+     1
+    ]
+   },
+   "vals": {
+    "t": 1,
+    "l": 100
+   },
+   "props": [
+    {
+     "e": "🚗",
+     "x": 250,
+     "y": 1450,
+     "s": 1
+    },
+    {
+     "e": "🐦",
+     "x": 800,
+     "y": 1050,
+     "s": 1
+    },
+    {
+     "e": "☕",
+     "x": 560,
+     "y": 1250,
+     "s": 0.7
+    }
+   ],
+   "t": "+1 SECOND"
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Free lunch! I'm taking everything!",
+   "bg": "street",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "t": 1,
+    "l": 100
+   },
+   "mood": "smirk",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "But light is frozen too. Nothing new reaches your eyes. So everything goes black.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "riser",
+   "anim": {
+    "l": [
+     100,
+     0
+    ]
+   },
+   "vals": {
+    "t": 1,
+    "l": 0
+   },
+   "t": "+2 SECONDS",
+   "big": "LIGHTS OUT"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Who turned off the sun?!",
+   "bg": "dark",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "anim": {
+    "t": [
+     1,
+     2
+    ]
+   },
+   "vals": {
+    "t": 2,
+    "l": 0
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Sound is moving air. Frozen air carries nothing. So: total silence.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "t": 2,
+    "l": 0
+   },
+   "props": [
+    {
+     "e": "🔇",
+     "x": 540,
+     "y": 1250,
+     "s": 1.2
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Now take one step. Every air molecule in front of you is locked in place.",
+   "bg": "ice",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "t": [
+     2,
+     3
+    ]
+   },
+   "vals": {
+    "t": 3,
+    "l": 0
+   },
+   "props": [
+    {
+     "txt": "BONK!",
+     "x": 760,
+     "y": 1150,
+     "c": "#8fd3ff",
+     "s": 1
+    }
+   ],
+   "t": "+3 SECONDS",
+   "big": "AIR = WALL 🧱"
+  },
+  {
+   "who": "narrator",
+   "text": "And you can't breathe in. Frozen air won't flow into your lungs.",
+   "bg": "ice",
+   "shot": "push",
+   "sfx": "riser",
+   "anim": {
+    "t": [
+     3,
+     4
+    ]
+   },
+   "vals": {
+    "t": 4,
+    "l": 0
+   },
+   "props": [
+    {
+     "e": "🫁",
+     "x": 540,
+     "y": 1250,
+     "s": 1.2,
+     "fx": "shake"
+    }
+   ],
+   "t": "+4 SECONDS"
+  },
+  {
+   "who": "narrator",
+   "text": "So the superpower is this: blind, deaf, and stuck like a fly in glass.",
+   "bg": "toxic",
+   "shot": "push",
+   "sfx": "tick",
+   "anim": {
+    "t": [
+     4,
+     5
+    ]
+   },
+   "vals": {
+    "t": 5,
+    "l": 0
+   },
+   "props": [
+    {
+     "e": "🪰",
+     "x": 540,
+     "y": 1250,
+     "s": 1,
+     "fx": "shake"
+    }
+   ],
+   "t": "+5 SECONDS"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Undo! Undo! Undo!",
+   "bg": "street",
+   "shot": "punch_m",
+   "sfx": "boom",
+   "anim": {
+    "l": [
+     0,
+     100
+    ]
+   },
+   "vals": {
+    "t": 5,
+    "l": 100
+   },
+   "mood": "shock",
+   "hero": true,
+   "t": "BACK TO NOW"
+  },
+  {
+   "who": "narrator",
+   "text": "Nobody saw a thing. And your lunch is still on the table.",
+   "bg": "street",
+   "shot": "two",
+   "sfx": "ding",
+   "vals": {
+    "t": 5,
+    "l": 100
+   },
+   "props": [
+    {
+     "e": "🍔",
+     "x": 540,
+     "y": 1000,
+     "s": 0.8
+    }
+   ],
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Five seconds of stopped time. Would you still take it? Yes or no?",
+   "bg": "street",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "t": 5,
+    "l": 100
+   },
+   "hero": true,
+   "cta": "YES or NO? 👇"
+  }
+ ]
+}

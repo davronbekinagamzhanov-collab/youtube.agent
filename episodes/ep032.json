@@ -1,0 +1,260 @@
+{
+ "title": "You break a bone. Here's what happens inside 🦴",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m2",
+ "hud": [
+  {
+   "key": "d",
+   "label": "📅 DAY",
+   "unit": "",
+   "max": 180
+  },
+  {
+   "key": "s",
+   "label": "🦴 REPAIR STAGE",
+   "unit": " / 4",
+   "max": 4
+  }
+ ],
+ "sources": [
+  "Stages: hematoma immediately, soft (fibrocartilaginous) callus within two weeks, hard bony callus, then remodeling for months to years — ncbi.nlm.nih.gov/books/NBK551678/",
+  "New bone forms several weeks after injury; remodeled bone looks and works as if brand new; babies are born with about 270 bones — kids.frontiersin.org/articles/10.3389/frym.2021.579201",
+  "General education, not medical advice"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Crack. You just broke your arm. And your body is already fixing it.",
+   "bg": "street",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "d": 0,
+    "s": 0
+   },
+   "props": [
+    {
+     "txt": "CRACK!",
+     "x": 300,
+     "y": 1100,
+     "c": "#ff4d4d",
+     "s": 1
+    }
+   ],
+   "t": "SECOND 0",
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] It doesn't feel like fixing!",
+   "bg": "street",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "d": 0,
+    "s": 0
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Go see a doctor. Because inside, the repair crew just showed up.",
+   "bg": "body",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "d": 0,
+    "s": 0
+   },
+   "props": [
+    {
+     "e": "👷",
+     "x": 540,
+     "y": 1250,
+     "s": 1.2
+    }
+   ],
+   "t": "MINUTE 1"
+  },
+  {
+   "who": "narrator",
+   "text": "Stage one. Blood fills the gap and clots. It's a bandage, from the inside.",
+   "bg": "body",
+   "shot": "push",
+   "sfx": "tick",
+   "anim": {
+    "s": [
+     0,
+     1
+    ]
+   },
+   "vals": {
+    "d": 0,
+    "s": 1
+   },
+   "props": [
+    {
+     "e": "🩹",
+     "x": 540,
+     "y": 1250,
+     "s": 1.2
+    }
+   ],
+   "big": "STAGE 1: CLOT"
+  },
+  {
+   "who": "narrator",
+   "text": "Stage two. Within two weeks, soft cartilage bridges the break. Think rubber, not rock.",
+   "bg": "lab",
+   "shot": "push",
+   "sfx": "riser",
+   "anim": {
+    "d": [
+     0,
+     14
+    ],
+    "s": [
+     1,
+     2
+    ]
+   },
+   "vals": {
+    "d": 14,
+    "s": 2
+   },
+   "t": "WEEK 2",
+   "big": "STAGE 2: SOFT"
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] So I can skateboard now?",
+   "bg": "lab",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "d": 14,
+    "s": 2
+   },
+   "mood": "smirk",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Absolutely not. That bridge is still weaker than normal bone.",
+   "bg": "dark",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "d": 14,
+    "s": 2
+   },
+   "props": [
+    {
+     "e": "🛹",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "vanish"
+    }
+   ],
+   "big": "NOPE."
+  },
+  {
+   "who": "narrator",
+   "text": "Stage three. Over the next weeks, the soft bridge turns into hard bone.",
+   "bg": "lab",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "d": [
+     14,
+     42
+    ],
+    "s": [
+     2,
+     3
+    ]
+   },
+   "vals": {
+    "d": 42,
+    "s": 3
+   },
+   "t": "WEEKS LATER",
+   "big": "STAGE 3: HARD"
+  },
+  {
+   "who": "narrator",
+   "text": "But it's a lumpy mess. So stage four: your body hires sculptors.",
+   "bg": "body",
+   "shot": "push",
+   "sfx": "tick",
+   "anim": {
+    "s": [
+     3,
+     4
+    ]
+   },
+   "vals": {
+    "d": 42,
+    "s": 4
+   },
+   "props": [
+    {
+     "e": "🗿",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    }
+   ],
+   "big": "STAGE 4: SCULPT"
+  },
+  {
+   "who": "narrator",
+   "text": "They smooth out the extra bone. For months, sometimes years.",
+   "bg": "body",
+   "shot": "push",
+   "sfx": "riser",
+   "anim": {
+    "d": [
+     42,
+     180
+    ]
+   },
+   "vals": {
+    "d": 180,
+    "s": 4
+   },
+   "t": "MONTHS LATER"
+  },
+  {
+   "who": "narrator",
+   "text": "In the end, it looks and works like brand new.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "ding",
+   "vals": {
+    "d": 180,
+    "s": 4
+   },
+   "hero": true,
+   "mood": "happy",
+   "big": "GOOD AS NEW 🦴"
+  },
+  {
+   "who": "narrator",
+   "text": "Have you ever broken a bone? Which one? Comment below.",
+   "bg": "day",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "d": 180,
+    "s": 4
+   },
+   "hero": true,
+   "cta": "WHICH BONE? 👇"
+  }
+ ]
+}

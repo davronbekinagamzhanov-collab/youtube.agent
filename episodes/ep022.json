@@ -1,0 +1,262 @@
+{
+ "title": "What if a black hole the size of a coin was on your table? 🕳️",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m2",
+ "hud": [
+  {
+   "key": "w",
+   "label": "🕳️ WIDTH",
+   "unit": " IN",
+   "max": 3
+  },
+  {
+   "key": "m",
+   "label": "⚖️ MASS IN EARTHS",
+   "unit": "",
+   "max": 2,
+   "badAbove": 0.5
+  }
+ ],
+ "sources": [
+  "Earth's Schwarzschild radius is about 9 mm (0.35 in), so about 0.7 in across — en.wikipedia.org/wiki/Schwarzschild_radius",
+  "A coin-sized black hole has about the mass of Earth; outer layers would be heated to plasma and blown into space, Earth destroyed — ibtimes.com (physicist Frank Heile) 2898269",
+  "Same mass = same gravity at the same distance (Newton), so the Moon would keep orbiting an Earth-mass black hole",
+  "Theme: scout 2026-12-19 #12"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "There's a black hole on your kitchen table. It's the size of a coin.",
+   "bg": "house",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "w": 0.7,
+    "m": 1
+   },
+   "props": [
+    {
+     "e": "⚫",
+     "x": 540,
+     "y": 1250,
+     "s": 0.5
+    }
+   ],
+   "t": "SECOND 0"
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Aww. It's tiny.",
+   "bg": "house",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "w": 0.7,
+    "m": 1
+   },
+   "mood": "smirk",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "That tiny dot weighs as much as the entire planet Earth.",
+   "bg": "space",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "w": 0.7,
+    "m": 1
+   },
+   "big": "COIN = EARTH 🌍",
+   "t": "THE WEIGHT"
+  },
+  {
+   "who": "narrator",
+   "text": "To make one, you'd crush every ocean and every mountain down to this.",
+   "bg": "space",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "w": 0.7,
+    "m": 1
+   },
+   "props": [
+    {
+     "e": "🪙",
+     "x": 800,
+     "y": 1050,
+     "s": 0.6,
+     "fx": "spin"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Get it off my table!",
+   "bg": "house",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "w": 0.7,
+    "m": 1
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "What table? Your house, your street, and the ground are falling in.",
+   "bg": "dark",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "m": [
+     1,
+     1.1
+    ]
+   },
+   "vals": {
+    "w": 0.7,
+    "m": 1.1
+   },
+   "props": [
+    {
+     "e": "🏠",
+     "x": 300,
+     "y": 1150,
+     "s": 0.8,
+     "fx": "vanish"
+    },
+    {
+     "e": "🚗",
+     "x": 780,
+     "y": 1200,
+     "s": 0.7,
+     "fx": "vanish"
+    },
+    {
+     "e": "🌳",
+     "x": 540,
+     "y": 1400,
+     "s": 0.8,
+     "fx": "vanish"
+    }
+   ],
+   "t": "+1 SECOND",
+   "big": "CRUNCH!"
+  },
+  {
+   "who": "narrator",
+   "text": "But it's a tiny mouth. Earth can't all fit in at once.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "w": 0.7,
+    "m": 1.1
+   },
+   "props": [
+    {
+     "txt": "QUEUE HERE →",
+     "x": 540,
+     "y": 1200,
+     "c": "#8fd3ff",
+     "s": 0.8
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "So the falling rock squeezes, glows, and blasts out X rays.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "m": [
+     1.1,
+     1.2
+    ]
+   },
+   "vals": {
+    "w": 0.7,
+    "m": 1.2
+   },
+   "props": [
+    {
+     "e": "💥",
+     "x": 540,
+     "y": 1250,
+     "s": 1.3,
+     "fx": "grow"
+    }
+   ],
+   "t": "IT GLOWS"
+  },
+  {
+   "who": "narrator",
+   "text": "Earth's outer layers turn into hot plasma, and get blown into space.",
+   "bg": "fire",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "w": 0.7,
+    "m": 1.2
+   },
+   "big": "GOODBYE, EARTH",
+   "t": "THE END"
+  },
+  {
+   "who": "narrator",
+   "text": "Now the weird part. If that coin simply replaced Earth, the Moon wouldn't even notice.",
+   "bg": "night",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "m": [
+     1.2,
+     1
+    ]
+   },
+   "vals": {
+    "w": 0.7,
+    "m": 1
+   },
+   "moon": "on",
+   "t": "PLOT TWIST"
+  },
+  {
+   "who": "narrator",
+   "text": "Same mass, same pull. It would keep circling an invisible coin.",
+   "bg": "night",
+   "shot": "push",
+   "sfx": "ding",
+   "vals": {
+    "w": 0.7,
+    "m": 1
+   },
+   "moon": "on",
+   "big": "STILL ORBITING 🌑"
+  },
+  {
+   "who": "narrator",
+   "text": "So check your kitchen. Because right now...",
+   "bg": "house",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "w": 0.7,
+    "m": 1
+   },
+   "props": [
+    {
+     "e": "⚫",
+     "x": 540,
+     "y": 950,
+     "s": 0.4
+    }
+   ],
+   "hero": true
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "title": "What if Earth's oxygen doubled for 5 seconds? 🔥",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m1",
+ "hud": [
+  {
+   "key": "o",
+   "label": "💨 OXYGEN",
+   "unit": "%",
+   "max": 42,
+   "badAbove": 25
+  },
+  {
+   "key": "t",
+   "label": "⏱️ SECONDS",
+   "unit": "",
+   "max": 5
+  }
+ ],
+ "sources": [
+  "Today 21% oxygen; about 300 million years ago around 30-35%; above 25% even wet plants could have burned; fires would be frequent and catastrophic — sciencedaily.com/releases/2010/08/100802091125.htm",
+  "Meganeura dragonfly wingspan about 2.5 feet; today's largest about 6 inches; ancient oxygen figures come from a model — discovermagazine.com/insects-of-the-oxygeniferous-11783"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "In one second, the oxygen around you doubles. From twenty one percent, to forty two.",
+   "bg": "day",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "o": 21,
+    "t": 0
+   },
+   "t": "SECOND 0",
+   "anim": {
+    "o": [
+     21,
+     42
+    ]
+   },
+   "big": "OXYGEN ×2"
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Ahh. Fresh air!",
+   "bg": "day",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "o": 42,
+    "t": 0
+   },
+   "mood": "happy",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Enjoy that one breath. Because you are not the only thing that loves oxygen.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "riser",
+   "anim": {
+    "t": [
+     0,
+     1
+    ]
+   },
+   "vals": {
+    "o": 42,
+    "t": 1
+   },
+   "t": "+1 SECOND"
+  },
+  {
+   "who": "narrator",
+   "text": "Every candle. Every stove. Every campfire on Earth. All flare up at once.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "t": [
+     1,
+     2
+    ]
+   },
+   "vals": {
+    "o": 42,
+    "t": 2
+   },
+   "props": [
+    {
+     "e": "🕯️",
+     "x": 280,
+     "y": 1250,
+     "s": 0.9,
+     "fx": "grow"
+    },
+    {
+     "e": "🔥",
+     "x": 780,
+     "y": 1250,
+     "s": 1,
+     "fx": "grow"
+    }
+   ],
+   "t": "+2 SECONDS",
+   "big": "FWOOSH!"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] My marshmallow!",
+   "bg": "fire",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "o": 42,
+    "t": 2
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Pour water on the forest? Above twenty five percent, even wet plants can burn.",
+   "bg": "forest",
+   "shot": "push",
+   "sfx": "riser",
+   "anim": {
+    "t": [
+     2,
+     3
+    ]
+   },
+   "vals": {
+    "o": 42,
+    "t": 3
+   },
+   "fire": true,
+   "t": "+3 SECONDS",
+   "big": "WET WOOD BURNS"
+  },
+  {
+   "who": "narrator",
+   "text": "We're at forty two. One spark is all it takes.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "tick",
+   "anim": {
+    "t": [
+     3,
+     4
+    ]
+   },
+   "vals": {
+    "o": 42,
+    "t": 4
+   },
+   "props": [
+    {
+     "txt": "SPARK!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ],
+   "t": "+4 SECONDS"
+  },
+  {
+   "who": "narrator",
+   "text": "Then, off. Back to normal air. The fires calm down. Mostly.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "o": [
+     42,
+     21
+    ],
+    "t": [
+     4,
+     5
+    ]
+   },
+   "vals": {
+    "o": 21,
+    "t": 5
+   },
+   "t": "+5 SECONDS"
+  },
+  {
+   "who": "narrator",
+   "text": "But Earth really tried this. Three hundred million years ago, oxygen was over thirty percent.",
+   "bg": "toxic",
+   "shot": "push",
+   "sfx": "riser",
+   "anim": {
+    "o": [
+     21,
+     32
+    ]
+   },
+   "vals": {
+    "o": 32,
+    "t": 5
+   },
+   "t": "300 MILLION YEARS AGO"
+  },
+  {
+   "who": "narrator",
+   "text": "And there were dragonflies with wings two and a half feet across.",
+   "bg": "toxic",
+   "shot": "push",
+   "sfx": "boom",
+   "vals": {
+    "o": 32,
+    "t": 5
+   },
+   "props": [
+    {
+     "e": "🪰",
+     "x": 540,
+     "y": 1250,
+     "s": 1.6,
+     "fx": "grow"
+    }
+   ],
+   "big": "2.5 FT WINGS"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Turn it back! Turn it back!",
+   "bg": "day",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "anim": {
+    "o": [
+     32,
+     21
+    ]
+   },
+   "vals": {
+    "o": 21,
+    "t": 5
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Extra oxygen, but giant bugs. A or B?",
+   "bg": "day",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "o": 21,
+    "t": 5
+   },
+   "hero": true,
+   "choice": {
+    "a": "Give me oxygen",
+    "b": "No giant bugs"
+   }
+  }
+ ]
+}

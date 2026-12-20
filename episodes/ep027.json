@@ -1,0 +1,282 @@
+{
+ "title": "What if your train never stopped accelerating? 🚄",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m3",
+ "hud": [
+  {
+   "key": "s",
+   "label": "🚄 SPEED",
+   "unit": " MPH",
+   "max": 25000,
+   "badAbove": 767
+  },
+  {
+   "key": "m",
+   "label": "⏱️ MINUTES",
+   "unit": "",
+   "max": 185
+  }
+ ],
+ "sources": [
+  "Constant gentle push of 1 m/s² (about a tenth of gravity); times computed as v/a: 375 mph at 2.8 min, 767 mph at 5.7 min, 17,700 mph at 2.2 h, 24,790 mph at 3.1 h (air drag ignored)",
+  "Fastest maglev train 603 km/h (374.68 mph), Japan, 2015 — guinnessworldrecords.com/world-records/fastest-maglev-train/",
+  "Apollo 10 crew 24,790 mph; light 670,616,629 mph — guinnessworldrecords.com/news/2022/7/...711669",
+  "Speed of sound about 767 mph — spectrumlocalnews.com 2023-08-14",
+  "Weightless at about 17,700 mph: circular speed at Earth's surface, sqrt(g x R), computed",
+  "Theme: scout 2026-12-19 #13"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine your train leaves the station. And it never stops speeding up.",
+   "bg": "street",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "s": 0,
+    "m": 0
+   },
+   "props": [
+    {
+     "e": "🚄",
+     "x": 540,
+     "y": 1300,
+     "s": 1.3,
+     "fx": "fly"
+    }
+   ],
+   "t": "MINUTE 0",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "It's a gentle push. You can still hold your coffee.",
+   "bg": "street",
+   "shot": "push",
+   "sfx": "tick",
+   "anim": {
+    "s": [
+     0,
+     60
+    ],
+    "m": [
+     0,
+     0.5
+    ]
+   },
+   "vals": {
+    "s": 60,
+    "m": 0.5
+   },
+   "props": [
+    {
+     "e": "☕",
+     "x": 540,
+     "y": 1250,
+     "s": 0.9
+    }
+   ],
+   "t": "30 SECONDS",
+   "big": "60 MPH"
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Smooth. I like this train.",
+   "bg": "street",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "s": 60,
+    "m": 0.5
+   },
+   "mood": "smirk",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Under three minutes. You just beat the fastest train ever built.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "s": [
+     60,
+     375
+    ],
+    "m": [
+     0.5,
+     2.8
+    ]
+   },
+   "vals": {
+    "s": 375,
+    "m": 2.8
+   },
+   "t": "MINUTE 3",
+   "big": "375 MPH 🏆"
+  },
+  {
+   "who": "narrator",
+   "text": "Minute six. You break the sound barrier. Every window on the route hates you.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "s": [
+     375,
+     767
+    ],
+    "m": [
+     2.8,
+     5.7
+    ]
+   },
+   "vals": {
+    "s": 767,
+    "m": 5.7
+   },
+   "props": [
+    {
+     "txt": "BOOM!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ],
+   "t": "MINUTE 6",
+   "big": "767 MPH"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] That was my stop!",
+   "bg": "fire",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "s": 767,
+    "m": 5.7
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Two hours in. Seventeen thousand seven hundred. And your coffee starts to float.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "riser",
+   "anim": {
+    "s": [
+     767,
+     17700
+    ],
+    "m": [
+     5.7,
+     132
+    ]
+   },
+   "vals": {
+    "s": 17700,
+    "m": 132
+   },
+   "props": [
+    {
+     "e": "☕",
+     "x": 540,
+     "y": 1200,
+     "s": 0.9,
+     "fx": "float"
+    }
+   ],
+   "t": "HOUR 2",
+   "big": "17,700 MPH"
+  },
+  {
+   "who": "narrator",
+   "text": "You're now so fast that Earth curves away before you can fall.",
+   "bg": "space",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "s": 17700,
+    "m": 132
+   },
+   "big": "YOU'RE IN ORBIT"
+  },
+  {
+   "who": "narrator",
+   "text": "Your train wants to leave the planet. Only the rails hold it down.",
+   "bg": "space",
+   "shot": "shake",
+   "sfx": "tick",
+   "vals": {
+    "s": 17700,
+    "m": 132
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Hour three. You're as fast as the Apollo ten astronauts.",
+   "bg": "space",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "s": [
+     17700,
+     24790
+    ],
+    "m": [
+     132,
+     185
+    ]
+   },
+   "vals": {
+    "s": 24790,
+    "m": 185
+   },
+   "props": [
+    {
+     "e": "🚀",
+     "x": 760,
+     "y": 1050,
+     "s": 1,
+     "fx": "fly"
+    }
+   ],
+   "t": "HOUR 3",
+   "big": "24,790 MPH"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] What's the next stop?!",
+   "bg": "dark",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "s": 24790,
+    "m": 185
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "The Moon. A, stay on. B, pull the brake. Comment!",
+   "bg": "night",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "s": 24790,
+    "m": 185
+   },
+   "moon": "on",
+   "hero": true,
+   "choice": {
+    "a": "Stay on",
+    "b": "Pull the brake"
+   }
+  }
+ ]
+}

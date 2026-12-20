@@ -61,8 +61,8 @@ Not made for kids. Время: 22:00 и 05:00 Алматы (12:00 / 19:00 ET). 1
 - [x] Imagine you live on floor 9,000 (разведка 12.12, 1088x) — ep012/ep013
 - [x] What if the Sun disappeared (разведка 12.12, 1029x) — ep014
 - [x] What if Earth stopped spinning for 1 second (по мотивам «Earth lost these things», 1715x) — ep015
-- [ ] Imagine you break a bone — what happens inside, second by second (разведка 12.12, 914x)
-- [ ] Imagine you could steal speed with one touch (разведка 12.12, 898x)
+- [x] (ep032) Imagine you break a bone — what happens inside, second by second (разведка 12.12, 914x)
+- [x] (ep020) Imagine you could steal speed with one touch (разведка 12.12, 898x)
 - [x] Imagine a stranger offers you $10M to never touch your phone again
 - [x] You're lost in a forest at −20°F with only a lighter
 - [x] You find a gold bar the size of a car in your backyard
@@ -72,7 +72,7 @@ Not made for kids. Время: 22:00 и 05:00 Алматы (12:00 / 19:00 ET). 1
 - [x] You find a diamond on a public beach — who owns it? (ep018, Arkansas)
 - [ ] You inherit a skyscraper — what does it cost per month?
 - [ ] You must survive one night in a mall after closing
-- [ ] Every light in your city goes out at 3 AM
+- [x] (ep028) Every light in your city goes out at 3 AM
 - [ ] You get $1 for every step you take
 - [ ] You become the richest person on Earth for one day
 
@@ -80,12 +80,12 @@ Not made for kids. Время: 22:00 и 05:00 Алматы (12:00 / 19:00 ET). 1
 - [x] ep003 Moon disappeared (готово)
 - [x] ep004 Friction gone 5 seconds (готово)
 - [x] Gravity off for 5 seconds
-- [ ] How would a dragon survive its own fire
+- [x] (ep029) How would a dragon survive its own fire
 - [x] Earth stopped spinning for 1 second
 - [ ] You fell into a black hole
-- [ ] You had a hummingbird's heart
-- [ ] Oxygen doubled for 5 seconds
-- [ ] Speed of sound became 1 m/s
+- [x] (ep031) You had a hummingbird's heart
+- [x] (ep026) Oxygen doubled for 5 seconds
+- [x] (ep025) Speed of sound became 1 m/s
 - [ ] Your bones became glass for 1 day
 - [x] The Sun disappeared (8 minutes 20 seconds)
 - [ ] Sharks could fly

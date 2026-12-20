@@ -1,0 +1,288 @@
+{
+ "title": "Your phone falls out of a plane at 16,000 feet 📱",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m3",
+ "hud": [
+  {
+   "key": "h",
+   "label": "📏 HEIGHT",
+   "unit": " FT",
+   "max": 16000
+  },
+  {
+   "key": "s",
+   "label": "💨 FALL SPEED",
+   "unit": " MPH",
+   "max": 100,
+   "badAbove": 45
+  }
+ ],
+ "sources": [
+  "iPhone fell 16,000 ft from a plane in January 2024, found on Barnes Road, Portland, Oregon, no scratches; flat about 30 mph, edge-on at most about 100 mph; foliage cushioned it — adn.com/nation-world/2024/01/08/heres-how-an-iphone-survived-a-16000-foot-fall-from-a-plane",
+  "Fall time computed: 16,000 ft at 30 mph = about 6 minutes; at 100 mph = under 2 minutes",
+  "Theme inspired by scout 2026-12-19 #2 (unbreakable object)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Your phone just fell out of a plane. Sixteen thousand feet up.",
+   "bg": "day",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "h": 16000,
+    "s": 0
+   },
+   "props": [
+    {
+     "e": "📱",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "spin"
+    }
+   ],
+   "t": "16,000 FT",
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] I have no backup!",
+   "bg": "day",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "h": 16000,
+    "s": 0
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "It speeds up. Ten. Twenty. Thirty miles an hour. And then, it just stops speeding up.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "h": [
+     16000,
+     15500
+    ],
+    "s": [
+     0,
+     30
+    ]
+   },
+   "vals": {
+    "h": 15500,
+    "s": 30
+   },
+   "props": [
+    {
+     "e": "📱",
+     "x": 540,
+     "y": 1250,
+     "s": 1,
+     "fx": "float"
+    }
+   ],
+   "t": "FALLING",
+   "big": "30 MPH. THAT'S IT."
+  },
+  {
+   "who": "narrator",
+   "text": "Flat like that, it catches the air. Air pushes up as hard as gravity pulls down.",
+   "bg": "lab",
+   "shot": "push",
+   "sfx": "ding",
+   "vals": {
+    "h": 15500,
+    "s": 30
+   },
+   "props": [
+    {
+     "txt": "AIR ↑",
+     "x": 300,
+     "y": 1200,
+     "c": "#7dff9b",
+     "s": 1
+    },
+    {
+     "txt": "GRAVITY ↓",
+     "x": 740,
+     "y": 1350,
+     "c": "#ff4d4d",
+     "s": 0.8
+    }
+   ],
+   "big": "IT'S A TIE"
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] So my phone is a parachute?",
+   "bg": "day",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "h": 15500,
+    "s": 30
+   },
+   "mood": "smirk",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Until it flips on its edge. Then it can hit about one hundred.",
+   "bg": "dark",
+   "shot": "shake",
+   "sfx": "riser",
+   "anim": {
+    "h": [
+     15500,
+     8000
+    ],
+    "s": [
+     30,
+     100
+    ]
+   },
+   "vals": {
+    "h": 8000,
+    "s": 100
+   },
+   "props": [
+    {
+     "e": "📱",
+     "x": 540,
+     "y": 1250,
+     "s": 1,
+     "fx": "fall"
+    }
+   ],
+   "t": "IT FLIPS",
+   "big": "100 MPH 😬"
+  },
+  {
+   "who": "narrator",
+   "text": "Flat, the trip takes six minutes. You could watch it on your other phone.",
+   "bg": "street",
+   "shot": "push",
+   "sfx": "tick",
+   "anim": {
+    "h": [
+     8000,
+     1000
+    ],
+    "s": [
+     100,
+     30
+    ]
+   },
+   "vals": {
+    "h": 1000,
+    "s": 30
+   },
+   "t": "6 MINUTES"
+  },
+  {
+   "who": "narrator",
+   "text": "Then, the ground.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "h": [
+     1000,
+     0
+    ],
+    "s": [
+     30,
+     0
+    ]
+   },
+   "vals": {
+    "h": 0,
+    "s": 0
+   },
+   "props": [
+    {
+     "txt": "THUD.",
+     "x": 540,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ],
+   "t": "0 FT"
+  },
+  {
+   "who": "narrator",
+   "text": "And this really happened. January, twenty twenty four. Portland, Oregon.",
+   "bg": "night",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "h": 0,
+    "s": 0
+   },
+   "t": "TRUE STORY",
+   "moon": "off",
+   "big": "16,000 FT DROP"
+  },
+  {
+   "who": "narrator",
+   "text": "A man found it under a bush. In one piece. Not a scratch.",
+   "bg": "forest",
+   "shot": "push",
+   "sfx": "ding",
+   "vals": {
+    "h": 0,
+    "s": 0
+   },
+   "props": [
+    {
+     "e": "🌿",
+     "x": 400,
+     "y": 1300,
+     "s": 1.2
+    },
+    {
+     "e": "📱",
+     "x": 600,
+     "y": 1250,
+     "s": 0.8
+    }
+   ],
+   "big": "0 SCRATCHES"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Mine died falling off the couch!",
+   "bg": "house",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "h": 0,
+    "s": 0
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "What's the worst fall your phone survived? Tell me.",
+   "bg": "house",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "h": 0,
+    "s": 0
+   },
+   "hero": true,
+   "cta": "WORST DROP? 👇"
+  }
+ ]
+}

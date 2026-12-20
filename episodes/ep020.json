@@ -1,0 +1,277 @@
+{
+ "title": "What if you could steal speed with one touch? ⚡",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m1",
+ "hud": [
+  {
+   "key": "s",
+   "label": "⚡ YOUR SPEED",
+   "unit": " MPH",
+   "max": 1000,
+   "badAbove": 100
+  },
+  {
+   "key": "g",
+   "label": "👆 THINGS TOUCHED",
+   "unit": "",
+   "max": 6
+  }
+ ],
+ "sources": [
+  "Usain Bolt top speed about 27.8 mph; Earth spins about 1,000 mph at the equator — earthhow.com/how-fast-does-the-earth-spin/",
+  "Cheetah 64.3 mph; Formula Rossa coaster 149.1 mph; light 670,616,629 mph — guinnessworldrecords.com/news/2022/7/10-of-the-fastest-things-ever-and-how-they-compare-711669",
+  "Fictional power; numbers are real. Theme: scout 2026-12-19 #1"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine you touch something once, and steal all of its speed.",
+   "bg": "street",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "s": 3,
+    "g": 0
+   },
+   "props": [
+    {
+     "txt": "ZAP!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ],
+   "t": "TOUCH 0",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "You tap the fastest man ever. Now you run twenty eight miles an hour.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "s": [
+     3,
+     28
+    ],
+    "g": [
+     0,
+     1
+    ]
+   },
+   "vals": {
+    "s": 28,
+    "g": 1
+   },
+   "props": [
+    {
+     "e": "🏃",
+     "x": 540,
+     "y": 1300,
+     "s": 1.2,
+     "fx": "fly"
+    }
+   ],
+   "t": "TOUCH 1",
+   "big": "28 MPH"
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Okay, gym class is over.",
+   "bg": "day",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "s": 28,
+    "g": 1
+   },
+   "mood": "smirk",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Next, a cheetah. Sixty four. And the poor cat is just standing there, confused.",
+   "bg": "desert",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "s": [
+     28,
+     64
+    ],
+    "g": [
+     1,
+     2
+    ]
+   },
+   "vals": {
+    "s": 64,
+    "g": 2
+   },
+   "props": [
+    {
+     "e": "🐆",
+     "x": 540,
+     "y": 1300,
+     "s": 1.2
+    }
+   ],
+   "t": "TOUCH 2",
+   "big": "64 MPH 🐆"
+  },
+  {
+   "who": "narrator",
+   "text": "One of the world's fastest roller coasters. One hundred forty nine. Your eyes are watering.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "s": [
+     64,
+     149
+    ],
+    "g": [
+     2,
+     3
+    ]
+   },
+   "vals": {
+    "s": 149,
+    "g": 3
+   },
+   "props": [
+    {
+     "e": "🎢",
+     "x": 540,
+     "y": 1300,
+     "s": 1.3,
+     "fx": "shake"
+    }
+   ],
+   "t": "TOUCH 3",
+   "big": "149 MPH"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] How do I stop?!",
+   "bg": "fire",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "s": 149,
+    "g": 3
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Good question. You stole speed. You did not steal brakes.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "s": 149,
+    "g": 3
+   },
+   "props": [
+    {
+     "e": "🛑",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    }
+   ],
+   "big": "NO BRAKES"
+  },
+  {
+   "who": "narrator",
+   "text": "Then you trip. And your hand touches the ground. You just touched Earth.",
+   "bg": "dark",
+   "shot": "shake",
+   "sfx": "riser",
+   "anim": {
+    "g": [
+     3,
+     4
+    ]
+   },
+   "vals": {
+    "s": 149,
+    "g": 4
+   },
+   "props": [
+    {
+     "txt": "TAP.",
+     "x": 540,
+     "y": 1150,
+     "c": "#ff4d4d",
+     "s": 1
+    }
+   ],
+   "t": "TOUCH 4"
+  },
+  {
+   "who": "narrator",
+   "text": "At the equator, Earth spins at one thousand miles an hour. Now that's yours.",
+   "bg": "space",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "s": [
+     149,
+     1000
+    ]
+   },
+   "vals": {
+    "s": 1000,
+    "g": 4
+   },
+   "t": "UH OH",
+   "big": "1,000 MPH 🌍"
+  },
+  {
+   "who": "narrator",
+   "text": "You have the speed. And the whole planet just stopped turning.",
+   "bg": "space",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "s": 1000,
+    "g": 4
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] I broke the planet?!",
+   "bg": "dark",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "s": 1000,
+    "g": 4
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "A, give it back. B, touch a sunbeam next. Six hundred seventy million.",
+   "bg": "day",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "s": 1000,
+    "g": 4
+   },
+   "hero": true,
+   "choice": {
+    "a": "Give it back",
+    "b": "Touch the light"
+   }
+  }
+ ]
+}

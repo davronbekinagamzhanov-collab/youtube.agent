@@ -1,0 +1,261 @@
+{
+ "title": "How would a dragon survive its own fire? 🐉",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m1",
+ "hud": [
+  {
+   "key": "f",
+   "label": "🔥 MOUTH TEMP",
+   "unit": " °F",
+   "max": 212,
+   "badAbove": 150
+  },
+  {
+   "key": "p",
+   "label": "💥 BURSTS",
+   "unit": " /SEC",
+   "max": 735
+  }
+ ],
+ "sources": [
+  "Bombardier beetle: spray around 100°C (212°F), up to 22 mph, 368-735 pulses per second; pulsing gives the chamber time to cool — nationalgeographic.com/science/article/how-this-beetle-creates-500-explosions-per-second-in-its-bum",
+  "Pulsing may protect the reaction chamber by letting its walls cool — news.mit.edu/2015/how-bombardier-beetles-produce-defensive-spray-0430",
+  "Dragon is fictional and our own design"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "A dragon breathes fire. So why doesn't it burn its own tongue?",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "f": 100,
+    "p": 0
+   },
+   "props": [
+    {
+     "e": "🐉",
+     "x": 540,
+     "y": 1250,
+     "s": 1.5,
+     "fx": "shake"
+    }
+   ],
+   "t": "PROBLEM 1",
+   "big": "OUCH? 🐉"
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Maybe it drinks cold milk.",
+   "bg": "fire",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "f": 100,
+    "p": 0
+   },
+   "mood": "smirk",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Close. First rule: never store fire. Store cold chemicals in a tank.",
+   "bg": "lab",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "f": 100,
+    "p": 0
+   },
+   "props": [
+    {
+     "e": "🧪",
+     "x": 320,
+     "y": 1250,
+     "s": 1
+    },
+    {
+     "e": "🧪",
+     "x": 760,
+     "y": 1250,
+     "s": 1
+    }
+   ],
+   "t": "STEP 1",
+   "big": "COLD TANK 🧊"
+  },
+  {
+   "who": "narrator",
+   "text": "Then squirt them into a blast chamber. They react, and boil in an instant.",
+   "bg": "lab",
+   "shot": "push",
+   "sfx": "boom",
+   "anim": {
+    "f": [
+     100,
+     212
+    ]
+   },
+   "vals": {
+    "f": 212,
+    "p": 0
+   },
+   "props": [
+    {
+     "txt": "FSSSH!",
+     "x": 540,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ],
+   "t": "STEP 2",
+   "big": "212°F"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] So the dragon explodes!",
+   "bg": "fire",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "f": 212,
+    "p": 0
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Only if it fires one long blast. So it fires in tiny pulses.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "riser",
+   "anim": {
+    "p": [
+     0,
+     500
+    ]
+   },
+   "vals": {
+    "f": 212,
+    "p": 500
+   },
+   "t": "STEP 3",
+   "big": "500 PER SECOND"
+  },
+  {
+   "who": "narrator",
+   "text": "Between every burst, there's a tiny pause. And the chamber cools down.",
+   "bg": "ice",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "f": [
+     212,
+     120
+    ]
+   },
+   "vals": {
+    "f": 120,
+    "p": 500
+   },
+   "props": [
+    {
+     "txt": "POP POP POP",
+     "x": 540,
+     "y": 1200,
+     "c": "#8fd3ff",
+     "s": 0.9
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Now the twist. I didn't invent that. This animal is real.",
+   "bg": "dark",
+   "shot": "shake",
+   "sfx": "riser",
+   "vals": {
+    "f": 120,
+    "p": 500
+   },
+   "t": "PLOT TWIST",
+   "big": "IT'S REAL"
+  },
+  {
+   "who": "narrator",
+   "text": "The bombardier beetle. It sprays boiling liquid, up to seven hundred thirty five bursts a second.",
+   "bg": "forest",
+   "shot": "push",
+   "sfx": "boom",
+   "anim": {
+    "f": [
+     120,
+     212
+    ],
+    "p": [
+     500,
+     735
+    ]
+   },
+   "vals": {
+    "f": 212,
+    "p": 735
+   },
+   "props": [
+    {
+     "e": "🪲",
+     "x": 540,
+     "y": 1250,
+     "s": 1.4,
+     "fx": "shake"
+    }
+   ],
+   "big": "735 BURSTS 🪲"
+  },
+  {
+   "who": "narrator",
+   "text": "And it shoots it out of its butt. At twenty two miles an hour.",
+   "bg": "forest",
+   "shot": "push",
+   "sfx": "pop",
+   "vals": {
+    "f": 212,
+    "p": 735
+   },
+   "big": "22 MPH 💨"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Wrong end, dragon!",
+   "bg": "forest",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "f": 212,
+    "p": 735
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "So which one would you rather own? A or B?",
+   "bg": "day",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "f": 212,
+    "p": 735
+   },
+   "hero": true,
+   "choice": {
+    "a": "Tiny dragon",
+    "b": "Giant beetle"
+   }
+  }
+ ]
+}

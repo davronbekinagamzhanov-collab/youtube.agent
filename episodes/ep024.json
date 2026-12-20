@@ -1,0 +1,270 @@
+{
+ "title": "What if Venus crashed into Earth? 💥",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m3",
+ "hud": [
+  {
+   "key": "d",
+   "label": "📏 MILES AWAY",
+   "unit": "",
+   "max": 24000000,
+   "badBelow": 1000000
+  },
+  {
+   "key": "m",
+   "label": "🌕 SIZE vs MOON",
+   "unit": "×",
+   "max": 35,
+   "badAbove": 1
+  }
+ ],
+ "sources": [
+  "Venus: 7,521 miles wide vs 7,926 for Earth; 872°F; 93x Earth's pressure; sulfuric acid clouds; nearest approach about 24 million miles — science.nasa.gov/venus/facts",
+  "Impact speed at least about 24,000 mph — computed from both planets' mass and radius (mutual escape velocity); apparent size vs the Moon computed from distance",
+  "A Mars-sized object (Theia) is thought to have hit Earth about 4.5 billion years ago and made the Moon — science.nasa.gov/moon/formation",
+  "Theme: scout 2026-12-19 #5"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "That bright star isn't a star. It's Venus. And it's coming here.",
+   "bg": "night",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "d": 24000000,
+    "m": 0.1
+   },
+   "props": [
+    {
+     "e": "✨",
+     "x": 780,
+     "y": 950,
+     "s": 0.7,
+     "fx": "grow"
+    }
+   ],
+   "t": "24 MILLION MILES",
+   "moon": "off",
+   "hero": true,
+   "mood": "confused"
+  },
+  {
+   "who": "narrator",
+   "text": "This is not a rock. Venus is almost exactly as big as Earth.",
+   "bg": "space",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "d": 24000000,
+    "m": 0.1
+   },
+   "big": "EARTH'S TWIN 🪐"
+  },
+  {
+   "who": "narrator",
+   "text": "Half a million miles away, it already looks bigger than the Moon.",
+   "bg": "night",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "d": [
+     24000000,
+     500000
+    ],
+    "m": [
+     0.1,
+     1.7
+    ]
+   },
+   "vals": {
+    "d": 500000,
+    "m": 1.7
+   },
+   "props": [
+    {
+     "e": "🟠",
+     "x": 540,
+     "y": 1100,
+     "s": 0.9,
+     "fx": "grow"
+    }
+   ],
+   "moon": "off",
+   "t": "500,000 MILES"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Can we move?!",
+   "bg": "night",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "d": 500000,
+    "m": 1.7
+   },
+   "mood": "shock",
+   "hero": true,
+   "moon": "off"
+  },
+  {
+   "who": "narrator",
+   "text": "Move where? It has sixty six times the Moon's mass. So imagine the tides.",
+   "bg": "beach",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "d": [
+     500000,
+     239000
+    ],
+    "m": [
+     1.7,
+     3.5
+    ]
+   },
+   "vals": {
+    "d": 239000,
+    "m": 3.5
+   },
+   "props": [
+    {
+     "txt": "66×",
+     "x": 300,
+     "y": 1150,
+     "c": "#4fd2ff",
+     "s": 1.4
+    }
+   ],
+   "t": "MOON DISTANCE"
+  },
+  {
+   "who": "narrator",
+   "text": "Twenty four thousand miles away. It's over thirty times wider than the Moon.",
+   "bg": "fire",
+   "shot": "push",
+   "sfx": "riser",
+   "anim": {
+    "d": [
+     239000,
+     24000
+    ],
+    "m": [
+     3.5,
+     34
+    ]
+   },
+   "vals": {
+    "d": 24000,
+    "m": 34
+   },
+   "props": [
+    {
+     "e": "🟠",
+     "x": 540,
+     "y": 1150,
+     "s": 1.6,
+     "fx": "grow"
+    }
+   ],
+   "t": "24,000 MILES",
+   "big": "NO MORE SKY"
+  },
+  {
+   "who": "narrator",
+   "text": "Its clouds are sulfuric acid. Below them, it's eight hundred seventy degrees.",
+   "bg": "toxic",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "d": 24000,
+    "m": 34
+   },
+   "big": "872°F 🔥"
+  },
+  {
+   "who": "narrator",
+   "text": "Then, contact. At twenty four thousand miles an hour, minimum.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "d": [
+     24000,
+     0
+    ]
+   },
+   "vals": {
+    "d": 0,
+    "m": 34
+   },
+   "props": [
+    {
+     "e": "💥",
+     "x": 540,
+     "y": 1250,
+     "s": 1.5,
+     "fx": "grow"
+    }
+   ],
+   "t": "IMPACT",
+   "big": "BOOM!"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Tell me this never happens!",
+   "bg": "dark",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "d": 0,
+    "m": 34
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "It kind of did. Scientists think a world the size of Mars once hit Earth.",
+   "bg": "space",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "d": 0,
+    "m": 34
+   },
+   "t": "4.5 BILLION YEARS AGO"
+  },
+  {
+   "who": "narrator",
+   "text": "The pieces flew up, came together, and made that.",
+   "bg": "night",
+   "shot": "push",
+   "sfx": "ding",
+   "vals": {
+    "d": 0,
+    "m": 34
+   },
+   "moon": "return",
+   "big": "THE MOON 🌕"
+  },
+  {
+   "who": "narrator",
+   "text": "So one crash gave us the Moon. Last day on Earth: A or B?",
+   "bg": "night",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "d": 0,
+    "m": 34
+   },
+   "moon": "on",
+   "hero": true,
+   "choice": {
+    "a": "Watch it come",
+    "b": "Nap through it"
+   }
+  }
+ ]
+}

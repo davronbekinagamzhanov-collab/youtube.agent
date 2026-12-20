@@ -1,0 +1,272 @@
+{
+ "title": "What if you had a hummingbird's heart? 💓",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m1",
+ "hud": [
+  {
+   "key": "b",
+   "label": "💓 HEARTBEAT",
+   "unit": " BPM",
+   "max": 1200,
+   "badAbove": 200
+  },
+  {
+   "key": "c",
+   "label": "🍔 FUEL PER DAY",
+   "unit": " CAL",
+   "max": 155000,
+   "badAbove": 3000
+  }
+ ],
+ "sources": [
+  "Hummingbird heart 500 to 1,200 beats per minute, human about 72 at rest; torpor down to about 50; human-scale need 155,000 calories a day — birdsandblooms.com/birding/attracting-hummingbirds/hummingbird-heart-rate/",
+  "Metabolism can drop as much as 95 percent in torpor; about 155,000 calories at human scale — audubon.org/magazine/where-do-hummingbirds-get-all-energy",
+  "1,200 bpm = 20 beats per second (computed)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Your heart just became a hummingbird's heart. Listen.",
+   "bg": "body",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "b": 72,
+    "c": 2500
+   },
+   "props": [
+    {
+     "txt": "THUMP!",
+     "x": 300,
+     "y": 1100,
+     "c": "#ffd84d",
+     "s": 1
+    },
+    {
+     "txt": "THUMP!",
+     "x": 780,
+     "y": 1300,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ],
+   "t": "SECOND 0",
+   "anim": {
+    "b": [
+     72,
+     1200
+    ]
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "It used to beat seventy two times a minute. Now it's twelve hundred.",
+   "bg": "body",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "b": 1200,
+    "c": 2500
+   },
+   "props": [
+    {
+     "e": "💓",
+     "x": 540,
+     "y": 1250,
+     "s": 1.4,
+     "fx": "shake"
+    }
+   ],
+   "big": "1,200 BPM"
+  },
+  {
+   "who": "narrator",
+   "text": "That's twenty beats every second. It's not a beat anymore. It's a buzz.",
+   "bg": "body",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "b": 1200,
+    "c": 2500
+   },
+   "props": [
+    {
+     "txt": "BZZZZZ",
+     "x": 540,
+     "y": 1200,
+     "c": "#ff7a8a",
+     "s": 1
+    }
+   ],
+   "t": "+1 SECOND",
+   "big": "20 PER SECOND"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] I'm vibrating!",
+   "bg": "street",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "b": 1200,
+    "c": 2500
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "And that engine needs fuel. At your size, one hundred fifty five thousand calories a day.",
+   "bg": "lab",
+   "shot": "push",
+   "sfx": "boom",
+   "anim": {
+    "c": [
+     2500,
+     155000
+    ]
+   },
+   "vals": {
+    "b": 1200,
+    "c": 155000
+   },
+   "t": "+1 HOUR",
+   "big": "155,000 CAL"
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Finally. A good problem.",
+   "bg": "mall",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "b": 1200,
+    "c": 155000
+   },
+   "mood": "smirk",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Not really. A hummingbird drinks up to three times its weight in nectar. Every day.",
+   "bg": "mall",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "b": 1200,
+    "c": 155000
+   },
+   "props": [
+    {
+     "e": "🌺",
+     "x": 300,
+     "y": 1250,
+     "s": 1
+    },
+    {
+     "e": "🐦",
+     "x": 760,
+     "y": 1150,
+     "s": 0.9,
+     "fx": "float"
+    }
+   ],
+   "big": "3× ITS WEIGHT"
+  },
+  {
+   "who": "narrator",
+   "text": "So you never stop. No school. No movies. Just refueling.",
+   "bg": "mall",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "b": 1200,
+    "c": 155000
+   },
+   "t": "ALL DAY"
+  },
+  {
+   "who": "narrator",
+   "text": "Then night comes. No flowers are open. How does it not run out?",
+   "bg": "night",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "b": 1200,
+    "c": 155000
+   },
+   "moon": "on",
+   "t": "9:00 PM"
+  },
+  {
+   "who": "narrator",
+   "text": "It powers down. From twelve hundred beats, to about fifty. Like sleep mode.",
+   "bg": "ice",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "b": [
+     1200,
+     50
+    ],
+    "c": [
+     155000,
+     7750
+    ]
+   },
+   "vals": {
+    "b": 50,
+    "c": 7750
+   },
+   "moon": "on",
+   "big": "SLEEP MODE 🔋"
+  },
+  {
+   "who": "narrator",
+   "text": "And at sunrise, it starts the engine again.",
+   "bg": "day",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "b": [
+     50,
+     1200
+    ],
+    "c": [
+     7750,
+     155000
+    ]
+   },
+   "vals": {
+    "b": 1200,
+    "c": 155000
+   },
+   "props": [
+    {
+     "txt": "BZZZ!",
+     "x": 300,
+     "y": 1100,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ],
+   "t": "6:00 AM"
+  },
+  {
+   "who": "narrator",
+   "text": "So, would you swap hearts for one day? Yes or no?",
+   "bg": "day",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "b": 1200,
+    "c": 155000
+   },
+   "hero": true,
+   "cta": "YES or NO? 👇"
+  }
+ ]
+}

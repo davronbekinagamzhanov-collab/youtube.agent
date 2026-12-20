@@ -1,0 +1,277 @@
+{
+ "title": "What if you jumped into a hole through the Earth? 🕳️ (Part 1)",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m3",
+ "hud": [
+  {
+   "key": "d",
+   "label": "🕳️ DEPTH",
+   "unit": " MI",
+   "max": 7926
+  },
+  {
+   "key": "s",
+   "label": "⚡ SPEED",
+   "unit": " MPH",
+   "max": 18000,
+   "badAbove": 1000
+  }
+ ],
+ "sources": [
+  "Fall through Earth: 42 min 12 s (uniform Earth) or 38 min 11 s with real density (Klotz); speed over 17,895 mph — livescience.com/50312-how-long-to-fall-through-earth.html",
+  "Idealised airless tunnel: you pass the center, stop at the far side and fall back; with air about 120 mph and you end up floating at the center — wtamu.edu/~cbaird/sq/2013/10/04/",
+  "Earth diameter 7,926 miles — science.nasa.gov/venus/facts",
+  "Theme: scout 2026-12-19 #9, #18"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine a hole straight through the Earth. And you just jumped in.",
+   "bg": "desert",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "d": 0,
+    "s": 0
+   },
+   "props": [
+    {
+     "txt": "AAAH!",
+     "x": 760,
+     "y": 1100,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ],
+   "t": "MINUTE 0",
+   "hero": true,
+   "big": "7,926 MILES ↓"
+  },
+  {
+   "who": "narrator",
+   "text": "First, the magic version. No air. No heat.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "d": [
+     0,
+     200
+    ],
+    "s": [
+     0,
+     4000
+    ]
+   },
+   "vals": {
+    "d": 200,
+    "s": 4000
+   },
+   "props": [
+    {
+     "e": "🕳️",
+     "x": 540,
+     "y": 1300,
+     "s": 1.5,
+     "fx": "spin"
+    }
+   ],
+   "t": "FALLING"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] When does it end?!",
+   "bg": "dark",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "d": 200,
+    "s": 4000
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "At the center, you pass seventeen thousand miles an hour. But gravity there is zero.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "anim": {
+    "d": [
+     200,
+     3963
+    ],
+    "s": [
+     4000,
+     17800
+    ]
+   },
+   "vals": {
+    "d": 3963,
+    "s": 17800
+   },
+   "t": "THE CENTER",
+   "big": "GRAVITY = 0"
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] So I stop and float?",
+   "bg": "fire",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "d": 3963,
+    "s": 17800
+   },
+   "mood": "confused",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Nope. You're going way too fast. You fly right past the center.",
+   "bg": "fire",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "d": [
+     3963,
+     5000
+    ]
+   },
+   "vals": {
+    "d": 5000,
+    "s": 17800
+   },
+   "props": [
+    {
+     "txt": "WHOOSH!",
+     "x": 540,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Now gravity pulls you back. You slow down. And down.",
+   "bg": "ice",
+   "shot": "push",
+   "sfx": "tick",
+   "anim": {
+    "d": [
+     5000,
+     7900
+    ],
+    "s": [
+     17800,
+     100
+    ]
+   },
+   "vals": {
+    "d": 7900,
+    "s": 100
+   },
+   "t": "MINUTE 37"
+  },
+  {
+   "who": "narrator",
+   "text": "Thirty eight minutes after the jump, you pop out on the other side of Earth.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "ding",
+   "anim": {
+    "d": [
+     7900,
+     7926
+    ],
+    "s": [
+     100,
+     0
+    ]
+   },
+   "vals": {
+    "d": 7926,
+    "s": 0
+   },
+   "t": "MINUTE 38",
+   "hero": true,
+   "mood": "happy",
+   "big": "HELLO! 👋"
+  },
+  {
+   "who": "narrator",
+   "text": "You've got one second to grab the edge. Miss it, and you fall back.",
+   "bg": "day",
+   "shot": "shake",
+   "sfx": "riser",
+   "vals": {
+    "d": 7926,
+    "s": 0
+   },
+   "props": [
+    {
+     "txt": "1...",
+     "x": 300,
+     "y": 1100,
+     "c": "#ff4d4d",
+     "s": 1
+    }
+   ],
+   "t": "GRAB IT!",
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] I missed it!",
+   "bg": "dark",
+   "shot": "punch_m",
+   "sfx": "boom",
+   "anim": {
+    "d": [
+     7926,
+     7700
+    ],
+    "s": [
+     0,
+     4000
+    ]
+   },
+   "vals": {
+    "d": 7700,
+    "s": 4000
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "That was the magic hole. The real one has air, crushing pressure, and hot rock.",
+   "bg": "fire",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "d": 7700,
+    "s": 4000
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "Want to see the real one? Five hundred likes, and Omar drops you in.",
+   "bg": "fire",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "d": 7700,
+    "s": 4000
+   },
+   "hero": true,
+   "cta": "500 LIKES = PART 2 👀"
+  }
+ ]
+}

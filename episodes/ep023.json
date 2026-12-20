@@ -1,0 +1,231 @@
+{
+ "title": "What if Earth's magnetic field switched off? 🧲",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m1",
+ "hud": [
+  {
+   "key": "f",
+   "label": "🧲 SHIELD",
+   "unit": "%",
+   "max": 100,
+   "badBelow": 50
+  },
+  {
+   "key": "y",
+   "label": "📅 YEARS",
+   "unit": "",
+   "max": 700
+  }
+ ],
+ "sources": [
+  "About 41,000 years ago (Laschamp event) the field fell to as little as 5% of normal; transition about 250 years, flipped for about 440 years; ozone weakened, more UV; extinction links have not withstood scrutiny — universetoday.com/166893",
+  "Auroras strayed to near-equatorial latitudes; the magnetosphere shrank but never disappeared — livescience.com/wandering-aurora-laschamp-event",
+  "Sea turtles and salmon can sense the magnetic field — usgs.gov/faqs/do-animals-use-magnetic-field-orientation"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Earth's invisible shield just switched off. And you didn't feel a thing.",
+   "bg": "space",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "f": 0,
+    "y": 0
+   },
+   "t": "SECOND 0",
+   "big": "SHIELD: 0%"
+  },
+  {
+   "who": "narrator",
+   "text": "Your compass goes first. The needle has no idea where north is.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "f": 0,
+    "y": 0
+   },
+   "props": [
+    {
+     "e": "🧭",
+     "x": 540,
+     "y": 1250,
+     "s": 1.4,
+     "fx": "spin"
+    }
+   ],
+   "t": "+1 SECOND"
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] I use my phone anyway.",
+   "bg": "day",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "f": 0,
+    "y": 0
+   },
+   "mood": "smirk",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Sea turtles don't. They sense the field to cross whole oceans. Now they're lost.",
+   "bg": "reef",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "f": 0,
+    "y": 0
+   },
+   "props": [
+    {
+     "e": "🐢",
+     "x": 540,
+     "y": 1250,
+     "s": 1.2,
+     "fx": "float"
+    }
+   ],
+   "t": "THAT NIGHT"
+  },
+  {
+   "who": "narrator",
+   "text": "Up above, solar particles slam into the air with nothing in the way.",
+   "bg": "space",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "f": 0,
+    "y": 0
+   },
+   "props": [
+    {
+     "txt": "BZZT!",
+     "x": 760,
+     "y": 950,
+     "c": "#7dff9b",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Sounds like science fiction? It almost happened. Forty one thousand years ago.",
+   "bg": "ice",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "f": 0,
+    "y": 0
+   },
+   "t": "41,000 YEARS AGO",
+   "big": "TRUE STORY"
+  },
+  {
+   "who": "narrator",
+   "text": "The shield dropped to about five percent. Northern lights wandered almost to the equator.",
+   "bg": "toxic",
+   "shot": "push",
+   "sfx": "boom",
+   "anim": {
+    "f": [
+     0,
+     5
+    ]
+   },
+   "vals": {
+    "f": 5,
+    "y": 0
+   },
+   "big": "5% LEFT"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] So everybody died?!",
+   "bg": "toxic",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "f": 5,
+    "y": 0
+   },
+   "mood": "shock",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "No. Humans were there. They looked up, and they survived it.",
+   "bg": "forest",
+   "shot": "push",
+   "sfx": "ding",
+   "vals": {
+    "f": 5,
+    "y": 0
+   },
+   "props": [
+    {
+     "e": "🛖",
+     "x": 800,
+     "y": 1350,
+     "s": 0.8
+    }
+   ],
+   "fire": true
+  },
+  {
+   "who": "narrator",
+   "text": "But the ozone got thinner. More ultraviolet hit the ground. For hundreds of years.",
+   "bg": "desert",
+   "shot": "push",
+   "sfx": "riser",
+   "anim": {
+    "y": [
+     0,
+     690
+    ]
+   },
+   "vals": {
+    "f": 5,
+    "y": 690
+   },
+   "t": "FOR CENTURIES"
+  },
+  {
+   "who": "narrator",
+   "text": "Then the shield came back. All by itself.",
+   "bg": "space",
+   "shot": "push",
+   "sfx": "whoosh",
+   "anim": {
+    "f": [
+     5,
+     100
+    ]
+   },
+   "vals": {
+    "f": 100,
+    "y": 690
+   },
+   "t": "BACK TO NOW",
+   "big": "100% 🛡️"
+  },
+  {
+   "who": "narrator",
+   "text": "Today we have satellites and power grids. Would we handle it better? Yes or no?",
+   "bg": "night",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "f": 100,
+    "y": 690
+   },
+   "moon": "on",
+   "hero": true,
+   "cta": "YES or NO? 👇"
+  }
+ ]
+}
