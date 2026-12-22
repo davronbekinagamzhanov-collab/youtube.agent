@@ -294,15 +294,15 @@ namespace kitchen{
       float cheek=bell((q.y+.25f)*5.01f),base=.193f*q.y+.046f*cheek;
       V local{.448f*(1+base)*q.x,.476f*q.y,.413f*q.z+.064f*sq(q.y)+.017f*cheek};
       float blush=s(.31f,.1f,sq(abs(q.x)-.596f)+sq(q.y+.253f));
-      V col=mix(skin,flush,.611f*blush);
+      V col=mix(skin,flush,.18f*blush);
       return Vertex{p+B*local,col,local};
    });
    d.ell(HAIR,P(0,.129f,-.163f),{.518f,.49f,.399f},hair,B,32);
-   d.ell(HAIR,P(0,.238f,-.411f),{.396f,.328f,.218f},ink,B,24);
+   
    for(int j:{-1,1}){
      d.ell(SKIN,P(j*.432f,-.038f,-.026f),{.086f,.121f,.08f},skin,B*rz(-j*.248f),18);
      d.ell(SKIN,P(j*.456f,-.041f,.033f),{.048f,.072f,.021f},flush,B,15);
-     d.ell(GOLD,P(j*.459f,-.143f,.012f),gray(.035f),custard,B,15);
+     
      float base=.025f+.014f*smile;
      V e=P(.169f*j,base,.383f);
      M E=B*ry(j*.208f)*rz(.096f*j);
@@ -324,10 +324,10 @@ namespace kitchen{
      d.tube(HAIR,19,8,lid,ink,.013f,.004f,B.z);
      d.stroke(HAIR,lid(.12f),lid(.07f)+E.y*.024f,lid(.03f)+E.x*(.021f*j),lid(0)+E*V{.041f*j,.057f,-.008f},ink,.012f,.0001f,10);
      float br=.172f+.048f*alert+.017f*smile+.043f*eyes-.046f*a.duck;
-     lobe(d,HAIR,P(j*.058f,br,.393f),P(j*.102f,br+.079f,.394f),P(j*.237f,br+.039f,.327f),P(j*.31f,br-.023f,.241f),hair,.034f,.019f,B.z,.59f,-.64f);
+     lobe(d,HAIR,P(j*.058f,br,.393f),P(j*.102f,br+.079f,.394f),P(j*.237f,br+.039f,.327f),P(j*.31f,br-.023f,.241f),hair,.052f,.03f,B.z,.59f,-.64f);
      V cheek=P(j*.227f,-.133f+.023f*smile,.31f);
-     d.ell(SKIN,cheek,{.144f,.103f,.081f},mix(skin,flush,.36f),B*ry(j*.504f),21);
-     for(int i=0;i<7;i++){
+     d.ell(SKIN,cheek,{.144f,.103f,.081f},mix(skin,flush,.1f),B*ry(j*.504f),21);
+     for(int i=0;i<0;i++){
        float u=.58f*bipolar(i+31*j),v=.52f*bipolar(i*29+5);
        V point=cheek+B*ry(j*.504f)*V{.144f*u,.103f*v,.081f*sqrtf(1-u*u-v*v)};
        d.ell(SKIN,point,gray(.004f+.006f*rnd(i+2)),wood,B,8);
@@ -372,7 +372,7 @@ namespace kitchen{
    d.grid(CLOTH,43,29,[&](float u,float v){
        float phi=(u-.5f)*(3.361f-2.17f*s(.5f,.81f,v)),ripple=.019f*cosf(phi*11)*s(.517f,0,v);
        float r=.344f+.113f*sq(1-v)-.071f*v+.09f*bell((v-.719f)/.198f);
-       float y=-.361f+1.077f*v+.031f*sin(phi*5)*sq(1-v);
+       float y=-.02f+.74f*v+.031f*sin(phi*5)*sq(1-v);
        float knees=s(.771f,.022f,v)*a.catching;
        V q{(r+.076f+ripple+.126f*knees)*sinf(phi),y+.151f*knees,(r+ripple+.176f*knees)*cosf(phi)};
        return Vertex{hip+R*q,rgb(0xc23d28),{phi*.371f,y,0}};
@@ -406,8 +406,8 @@ namespace kitchen{
          }
          vertex.p+=R*axis*(want-radius);
       }
-      d.bar(CLOTH,seat,knee,.181f,green,17,.147f);d.ell(CLOTH,knee,gray(.15f),green,R,16);
-      d.bar(CLOTH,knee,ankle,.141f,green,15,.086f);
+      d.bar(CLOTH,seat,knee,.181f,rgb(0x2b3a55),17,.147f);d.ell(CLOTH,knee,gray(.15f),rgb(0x2b3a55),R,16);
+      d.bar(CLOTH,knee,ankle,.141f,rgb(0x2b3a55),15,.086f);
       M shoe=ry(j*.311f)*rx(-.231f*sin(pi*step));
       d.ell(MATTE,ankle+shoe.z*.097f,{.156f,.125f,.267f},hair,shoe,19);
       d.ell(MATTE,ankle+shoe*V{0,-.077f,.097f},{.163f,.048f,.274f},ink,shoe,20);
@@ -422,13 +422,13 @@ namespace kitchen{
          elbow.z=min(elbow.z,a.plate.z-.462f);
       }
       V bends=elbow+norm(hand-elbow)*.066f;
-      d.ell(STRIPE,shoulder,{.187f,.181f,.164f},teal,R,18);
-      lobe(d,STRIPE,shoulder+R.y*.116f,shoulder,elbow,elbow-unit*.098f,teal,.192f,.165f,R.z,.327f);
-      d.ell(STRIPE,elbow,gray(.168f),teal,R,17);
-      d.bar(SKIN,elbow,hand,.112f,skin,19,.071f);
+      d.ell(CLOTH,shoulder,{.187f,.181f,.164f},rgb(0xd2462f),R,18);
+      lobe(d,CLOTH,shoulder+R.y*.116f,shoulder,elbow,elbow-unit*.098f,rgb(0xd2462f),.192f,.165f,R.z,.327f);
+      d.ell(CLOTH,elbow,gray(.168f),rgb(0xd2462f),R,17);
+      d.bar(CLOTH,elbow,hand,.118f,rgb(0xd2462f),19,.071f);
       for(int k=0;k<3;k++){
         V ring=bends+unit*(.029f*k);
-        d.ring(CLOTH,ring,orient(unit),.146f-.012f*k,.043f,cream,22);
+        d.ring(CLOTH,ring,orient(unit),.146f-.012f*k,.043f,rgb(0xa8321f),22);
       }
       M B=j<0?a.panR*ry(-.419f):ry(-.518f);
       d.ell(SKIN,hand,{.117f,.094f,.133f},skin,B,18);
