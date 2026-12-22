@@ -157,7 +157,8 @@ namespace kitchen{
       for(int i=-1;i<2;i++)pot(d,p+V{-.269f*j,.643f,1.281f*i},ry(float(i)),.278f+.04f*i,i==1?cream:copper);
    }
  }
- struct Move{
+ V SHIRT=rgb(0xd2462f),PANTS=rgb(0x2b3a55),HAIRC=rgb(0x1b1820);bool OMAR=false;
+struct Move{
    float f,duck,launch,fly,hop,stride,brace,catching,bounce,smile,peel,fall,bonk,shock,weight,upper;
    V hip,pan,plate,panGrip,plateGrip,face,cap;
    M torso,head,panR;
@@ -297,7 +298,7 @@ namespace kitchen{
       V col=mix(skin,flush,.18f*blush);
       return Vertex{p+B*local,col,local};
    });
-   d.ell(HAIR,P(0,.129f,-.163f),{.518f,.49f,.399f},hair,B,32);
+   d.ell(HAIR,P(0,.129f,-.163f),{.518f,.49f,.399f},HAIRC,B,32);
    
    for(int j:{-1,1}){
      d.ell(SKIN,P(j*.432f,-.038f,-.026f),{.086f,.121f,.08f},skin,B*rz(-j*.248f),18);
@@ -332,13 +333,21 @@ namespace kitchen{
        V point=cheek+B*ry(j*.504f)*V{.144f*u,.103f*v,.081f*sqrtf(1-u*u-v*v)};
        d.ell(SKIN,point,gray(.004f+.006f*rnd(i+2)),wood,B,8);
      }
-     for(int i=0;i<7;i++){
+     for(int i=0;i<0;i++){
        float t=i*.261f;
        V centre=P(j*(.327f+.111f*cosf(t)),.267f-.316f*(t-.383f),-.186f+.349f*sinf(t));
        d.ell(HAIR,centre,{.096f,.119f,.094f},mix(hair,wood,.42f*rnd(i+3)),B*rz(j*.394f),16);
      }
    }
    d.ell(SKIN,P(0,-.084f,.442f),{.088f,.073f,.081f},mix(flush,skin,.631f),B,21);
+   if(OMAR){
+     for(int j:{-1,1}){
+       d.ell(HAIR,P(j*.1f,-.17f,.43f),{.13f,.045f,.06f},rgb(0x3a2a22),B*rz(j*.35f),16);
+       d.ell(HAIR,P(j*.21f,-.19f,.39f),{.07f,.035f,.05f},rgb(0x3a2a22),B*rz(j*.7f),12);
+       d.ring(METAL,P(j*.169f,.03f,.47f),B,.135f,.016f,rgb(0x2a2530),28,6);
+     }
+     d.bar(METAL,P(-.04f,.05f,.5f),P(.04f,.05f,.5f),.012f,rgb(0x2a2530),6);
+   }
    for(int j:{-1,1})d.ell(SKIN,P(.038f*j,-.117f,.502f),{.014f,.007f,.007f},lip,B,10);
    float height=.019f+.037f*alert+.044f*smile+.021f*a.bonk;
    float width=.108f-.049f*alert+.063f*smile;
@@ -366,7 +375,7 @@ namespace kitchen{
    int torsoStart=d.verts.size();
    d.globe(CLOTH,32,20,[&](V q,float u,float v){
       V local{.382f*q.x*(1-.129f*q.y),.539f*q.y,.27f*q.z};
-      return Vertex{P(0,.347f,0)+R*local,rgb(0xd2462f),local};});
+      return Vertex{P(0,.347f,0)+R*local,SHIRT,local};});
    d.bar(SKIN,P(0,.71f,0),P(0,.982f,0),.137f,skin,21);
    int apronFirst=d.verts.size();
    d.grid(CLOTH,43,29,[&](float u,float v){
@@ -375,7 +384,7 @@ namespace kitchen{
        float y=-.02f+.74f*v+.031f*sin(phi*5)*sq(1-v);
        float knees=s(.771f,.022f,v)*a.catching;
        V q{(r+.076f+ripple+.126f*knees)*sinf(phi),y+.151f*knees,(r+ripple+.176f*knees)*cosf(phi)};
-       return Vertex{hip+R*q,rgb(0xc23d28),{phi*.371f,y,0}};
+       return Vertex{hip+R*q,SHIRT*0.92f,{phi*.371f,y,0}};
    });
    int apronLast=d.verts.size();
    
@@ -406,8 +415,8 @@ namespace kitchen{
          }
          vertex.p+=R*axis*(want-radius);
       }
-      d.bar(CLOTH,seat,knee,.181f,rgb(0x2b3a55),17,.147f);d.ell(CLOTH,knee,gray(.15f),rgb(0x2b3a55),R,16);
-      d.bar(CLOTH,knee,ankle,.141f,rgb(0x2b3a55),15,.086f);
+      d.bar(CLOTH,seat,knee,.181f,PANTS,17,.147f);d.ell(CLOTH,knee,gray(.15f),PANTS,R,16);
+      d.bar(CLOTH,knee,ankle,.141f,PANTS,15,.086f);
       M shoe=ry(j*.311f)*rx(-.231f*sin(pi*step));
       d.ell(MATTE,ankle+shoe.z*.097f,{.156f,.125f,.267f},hair,shoe,19);
       d.ell(MATTE,ankle+shoe*V{0,-.077f,.097f},{.163f,.048f,.274f},ink,shoe,20);
@@ -422,10 +431,10 @@ namespace kitchen{
          elbow.z=min(elbow.z,a.plate.z-.462f);
       }
       V bends=elbow+norm(hand-elbow)*.066f;
-      d.ell(CLOTH,shoulder,{.187f,.181f,.164f},rgb(0xd2462f),R,18);
-      lobe(d,CLOTH,shoulder+R.y*.116f,shoulder,elbow,elbow-unit*.098f,rgb(0xd2462f),.192f,.165f,R.z,.327f);
-      d.ell(CLOTH,elbow,gray(.168f),rgb(0xd2462f),R,17);
-      d.bar(CLOTH,elbow,hand,.118f,rgb(0xd2462f),19,.071f);
+      d.ell(CLOTH,shoulder,{.187f,.181f,.164f},SHIRT,R,18);
+      lobe(d,CLOTH,shoulder+R.y*.116f,shoulder,elbow,elbow-unit*.098f,SHIRT,.192f,.165f,R.z,.327f);
+      d.ell(CLOTH,elbow,gray(.168f),SHIRT,R,17);
+      d.bar(CLOTH,elbow,hand,.118f,SHIRT,19,.071f);
       for(int k=0;k<3;k++){
         V ring=bends+unit*(.029f*k);
         d.ring(CLOTH,ring,orient(unit),.146f-.012f*k,.043f,rgb(0xa8321f),22);
@@ -462,5 +471,11 @@ namespace kitchen{
     d.sky=rgb(0x95b7cb);d.ground=rgb(0xe28158);d.ambient=.361f;d.fill=.194f;d.softness=.134f;
     d.bloom=.081f;d.vignette=.438f;d.grain=1.44f;
     room(d);panAndPlate(d,a);cook(d,a);flapjacks(d,a);
+    { // Omar: same rig, calm frame, moved to the right and turned
+      V s0=SHIRT,p0=PANTS,h0=HAIRC; SHIRT=rgb(0x1f8a8a);PANTS=rgb(0x3a3340);HAIRC=rgb(0x4a4048);OMAR=true;
+      int st=d.verts.size(); Move o(4+.0f*d.frame); cook(d,o);
+      M R=ry(-.35f); for(size_t i=st;i<d.verts.size();i++){ d.verts[i].p=R*(d.verts[i].p)+V{1.25f,0,-1.1f}; }
+      SHIRT=s0;PANTS=p0;HAIRC=h0;OMAR=false;
+    }
  }
 }
