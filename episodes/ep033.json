@@ -1,0 +1,22 @@
+{
+ "title": "What if gravity turned off mid-pancake? 🥞",
+ "format": "remote", "engine": "cpp", "gap": 5, "music": "m2",
+ "sources": ["NASA: flames in microgravity form spheres (FLEX / ISS combustion research)", "Newton's laws: without gravity the push of your feet on the floor is not cancelled, so you drift up"],
+ "lines": [
+  {"who": "mustafa", "text": "Highest pancake flip in history. Watch this!"},
+  {"who": "omar", "text": "What if gravity turned off, right now?"},
+  {"who": "mustafa", "text": "Yes! It's still going up!"},
+  {"who": "omar", "text": "It's never coming down. And neither are you."},
+  {"who": "mustafa", "text": "Wait. Why am I floating?!"},
+  {"who": "omar", "text": "Your feet pushed the floor. Nothing pulls you back."},
+  {"who": "mustafa", "text": "Fine! I'll just swim down!"},
+  {"who": "omar", "text": "In air? Good luck. Oh, and look at your stove."},
+  {"who": "mustafa", "text": "Why is the fire a ball?!"},
+  {"who": "omar", "text": "Hot air can't rise without gravity. So flames turn round."},
+  {"who": "mustafa", "text": "Okay, okay! Turn it back on!"},
+  {"who": "omar", "text": "Are you sure? Look up."},
+  {"who": "mustafa", "text": "Uh oh."},
+  {"who": "mustafa", "text": "New record."},
+  {"who": "omar", "text": "What should I turn off next?"}
+ ]
+}
