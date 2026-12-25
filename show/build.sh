@@ -1,7 +1,7 @@
 #!/bin/bash
 # build.sh ep033 audio_dir out.mp4 [w h]   — one command from script+voice to finished Short
 set -euo pipefail
-cd "$(dirname "$0")"; EP=$1; AUD=$(realpath "$2"); OUT=$(realpath -m "$3"); W=${4:-1080}; H=${5:-1920}
+EP=$1; AUD=$(realpath "$2"); OUT=$(realpath -m "$3"); cd "$(dirname "$0")"; W=${4:-1080}; H=${5:-1920}
 WD=work/$EP; mkdir -p $WD; python3 prep.py ../episodes/$EP.json "$AUD" $WD
 python3 mix.py ../episodes/$EP.json "$AUD" $WD $WD/mix.wav
 ${CXX:-clang++} -std=c++20 -O3 -march=native -ffast-math -I$WD episodes/$EP.cpp -o $WD/render
