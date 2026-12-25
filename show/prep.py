@@ -37,12 +37,12 @@ for i,l in enumerate(E["lines"]):
         if len(cur)==3 or x[0][-1] in ".!?,": ph.append(cur);cur=[]
     if cur: ph.append(cur)
     for a,p in enumerate(ph):
-        end=ph[a+1][0][1] if a+1<len(ph) else T[i]+.08
+        end=min(ph[a+1][0][1] if a+1<len(ph) else T[i]+.08,p[-1][2]+.35)
         for k,x in enumerate(p):
             e=p[k+1][1] if k+1<len(p) else end
             s=x[1] if k else p[0][1]
             if e<=s: continue
-            txt=" ".join((f"{{\\c{col[l['who']]}\\fscx108\\fscy108}}{y[0].upper()}{{\\r}}" if q==k else y[0].upper()) for q,y in enumerate(p))
+            txt=" ".join((f"{{\\c{col[l['who']]}}}{y[0].upper()}{{\\r}}" if q==k else y[0].upper()) for q,y in enumerate(p))
             pop="{\\fscx82\\fscy82\\t(0,90,\\fscx100\\fscy100)}" if k==0 else ""
             ev.append(f"Dialogue: 0,{ts(S[i]+s)},{ts(S[i]+e)},C,,0,0,0,,{pop}{txt}")
 for o in E.get("overlays",[]):
@@ -56,8 +56,8 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: C,Poppins,104,&H00FFFFFF,&H00FFFFFF,&H00180F14,&H80000000,-1,0,0,0,100,100,0,0,1,9,3,2,90,90,500,1
-Style: B,Poppins,84,&H00FFFFFF,&H00FFFFFF,&H00180F14,&H80000000,-1,0,0,0,100,100,1,0,1,8,2,5,40,40,40,1
+Style: C,Poppins,66,&H00FFFFFF,&H00FFFFFF,&H00180F14,&H90000000,-1,0,0,0,100,100,0,0,1,4,2,2,90,90,470,1
+Style: B,Poppins,60,&H00FFFFFF,&H00FFFFFF,&H00180F14,&H80000000,-1,0,0,0,100,100,1,0,1,4,2,5,40,40,40,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

@@ -3,14 +3,14 @@ namespace kitchen{
    green=rgb(0x305549),mint=rgb(0x71ada0),wood=rgb(0x6a332b),orange=rgb(0xe74428),hair=rgb(0x1b1820),
    skin=rgb(0xd57c53),flush=rgb(0xd85441),lip=rgb(0x8c2428),white=rgb(0xfff9e8);
  constexpr float roof=3.846f,R=.386f,T=.103f;
-V flameP;float flameI=0;V flameC{1,.55f,.25f};float cool=0;
+V flameP;float flameI=0;V flameC{1,.55f,.25f};float cool=0;V fogC=rgb(0xc77f57);float fogK=.246f,fogA=1.03f,fogB=6.31f,sunbeam=1;bool winOpen=false;
  V paint(Stage& d,int m,V p,V n,V eye,V col,V uv,int x,int y,float z){
    V refl=reflect(-eye,n);
    float view=sat(dot(n,eye)),sh=d.shade(p,n),o=d.ao(x,y,n,z),fres=sq(1-view);
    float nl=dot(n,d.lamp),gloss=.36f,spec=13;
    V extra{},wrap{},peach{1,.816f,.576f};
    float beam=pulse(-1.63f,-1.39f,2.05f,2.38f,p.x+.813f*p.y-.272f*p.z);
-   float sunlight=.561f+.439f*beam*(1-.6f*cool);
+   beam*=sunbeam;float sunlight=mix(1.f,.561f+.439f*beam*(1-.6f*cool),sunbeam);
    if(m==SKIN){
       float pore=noise(uv*139),dye=noise(uv*29);
       col=col*(1+.021f*pore+.018f*dye);
@@ -90,7 +90,7 @@ V flameP;float flameI=0;V flameC{1,.55f,.25f};float cool=0;
    }
    float air=beam*s(-1.71f,4.f,z-d.focus)*(1-.7f*cool);
    if(m==DECOR||m==SET||m==GLAZE||m==WOOD||m==PANE)c=mix(c,V{c.x*.72f,c.y*.86f,c.z*1.22f},cool*.75f);
-   return mix(c,rgb(0xc77f57),.246f*s(1.03f,6.31f,z-d.focus))+V{41,26,8}*air;
+   return mix(c,fogC,fogK*s(fogA,fogB,z-d.focus))+V{41,26,8}*air;
  }
  void pot(Stage& d,V p,M B,float r,V colour){
     d.solid(METAL,p,p+B.y*(r*.93f),r*.91f,colour,r,24);
@@ -113,7 +113,7 @@ V flameP;float flameI=0;V flameC{1,.55f,.25f};float cool=0;
    }
    V win{-2.09f,2.178f,-3.831f};
    d.box(BRIGHT,win,{1.172f,1.232f,.044f},{385,314,172});
-   for(int i=-2;i<=2;i++){
+   if(!winOpen)for(int i=-2;i<=2;i++){
       d.box(WOOD,win+V{.576f*i,0,.149f},{.032f,1.25f,.033f},cream);
       d.box(WOOD,win+V{0,.593f*i,.15f},{1.21f,.034f,.033f},cream);
    }

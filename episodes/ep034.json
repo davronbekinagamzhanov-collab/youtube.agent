@@ -1,22 +1,240 @@
 {
  "title": "In this town, gravity turns off at noon 🕛",
- "format": "town", "engine": "show", "gap": 3, "music": "m2", "tail": 0.6,
- "sources": ["Newton's first law: without gravity nothing pulls a rising body back down", "NASA: microgravity"],
- "lines": [
-  {"who": "mustafa", "text": "In this town, gravity turns off every day at noon."},
-  {"who": "mustafa", "text": "When the bell rings, everybody yells..."},
-  {"who": "omar", "text": "Buckle!"},
-  {"who": "mustafa", "text": "Everybody except me. I was making pancakes."},
-  {"who": "mustafa", "text": "The pancake went up. Then I went up."},
-  {"who": "mustafa", "text": "And the window was open."},
-  {"who": "omar", "text": "Relax! You will never hit the ground!"},
-  {"who": "mustafa", "text": "That's good, right?"},
-  {"who": "omar", "text": "No. Nothing is pulling you back."},
-  {"who": "mustafa", "text": "When does it turn back on?!"},
-  {"who": "omar", "text": "Shh. Nobody knows it's me."},
-  {"who": "mustafa", "text": "Not again!"},
-  {"who": "mustafa", "text": "I hate noon."},
-  {"who": "omar", "text": "Tomorrow, I turn off sound."}
+ "format": "town",
+ "engine": "show",
+ "gap": 3,
+ "music": "m2",
+ "tail": 0.6,
+ "sources": [
+  "Newton's first law: without gravity nothing pulls a rising body back down",
+  "NASA: microgravity"
  ],
- "pause": {"1": 0.12, "2": 0.45, "10": 0.35, "11": 0.75, "12": 0.25}
+ "lines": [
+  {
+   "who": "mustafa",
+   "text": "In this town, gravity turns off every day at noon."
+  },
+  {
+   "who": "mustafa",
+   "text": "When the bell rings, everybody yells..."
+  },
+  {
+   "who": "omar",
+   "text": "Buckle up, everybody!"
+  },
+  {
+   "who": "mustafa",
+   "text": "Everybody except me. I was making pancakes."
+  },
+  {
+   "who": "mustafa",
+   "text": "The pancake went up. Then I went up."
+  },
+  {
+   "who": "mustafa",
+   "text": "And the window was open."
+  },
+  {
+   "who": "omar",
+   "text": "Relax! You will never hit the ground!"
+  },
+  {
+   "who": "mustafa",
+   "text": "That's good, right?"
+  },
+  {
+   "who": "omar",
+   "text": "No. Nothing is pulling you back."
+  },
+  {
+   "who": "mustafa",
+   "text": "When does it turn back on?!"
+  },
+  {
+   "who": "omar",
+   "text": "Shh. Nobody knows it's me."
+  },
+  {
+   "who": "mustafa",
+   "text": "Not again!"
+  },
+  {
+   "who": "mustafa",
+   "text": "I hate noon."
+  },
+  {
+   "who": "omar",
+   "text": "Tomorrow, I turn off sound."
+  }
+ ],
+ "pause": {
+  "1": 0.12,
+  "2": 0.45,
+  "10": 0.35,
+  "11": 0.75,
+  "12": 0.25
+ },
+ "sfx": [
+  {
+   "s": "floaty",
+   "line": 0,
+   "at": 0.05,
+   "v": 0.1
+  },
+  {
+   "s": "whoosh",
+   "line": 0,
+   "at": 0,
+   "v": 0.18
+  },
+  {
+   "s": "bell",
+   "line": 1,
+   "at": 0,
+   "v": 0.3
+  },
+  {
+   "s": "bell",
+   "line": 1,
+   "at": 0.55,
+   "v": 0.28
+  },
+  {
+   "s": "buckle",
+   "line": 2,
+   "at": 0.35,
+   "v": 0.5
+  },
+  {
+   "s": "powerdown",
+   "line": 2,
+   "at": 1,
+   "plus": 0.1,
+   "v": 0.35
+  },
+  {
+   "s": "flip",
+   "line": 3,
+   "at": 0.84,
+   "v": 0.32
+  },
+  {
+   "s": "pop",
+   "line": 4,
+   "at": 0.1,
+   "v": 0.2
+  },
+  {
+   "s": "boing",
+   "line": 4,
+   "at": 0.5,
+   "v": 0.16
+  },
+  {
+   "s": "whoosh",
+   "line": 5,
+   "at": 0.55,
+   "v": 0.38
+  },
+  {
+   "s": "rush",
+   "line": 7,
+   "at": 0,
+   "v": 0.1
+  },
+  {
+   "s": "floaty",
+   "line": 7,
+   "at": 0.3,
+   "v": 0.07
+  },
+  {
+   "s": "rush",
+   "line": 9,
+   "at": 0,
+   "v": 0.12
+  },
+  {
+   "s": "pop",
+   "line": 10,
+   "at": 0.2,
+   "v": 0.2
+  },
+  {
+   "s": "click",
+   "line": 10,
+   "at": 1,
+   "plus": 0.17,
+   "v": 0.6
+  },
+  {
+   "s": "powerup",
+   "line": 10,
+   "at": 1,
+   "plus": 0.18,
+   "v": 0.25
+  },
+  {
+   "s": "rush",
+   "line": 11,
+   "at": 0,
+   "v": 0.34
+  },
+  {
+   "s": "thud",
+   "line": 11,
+   "at": 1,
+   "plus": 0.32,
+   "v": 0.6
+  },
+  {
+   "s": "splat",
+   "line": 11,
+   "at": 1,
+   "plus": 0.36,
+   "v": 0.2
+  },
+  {
+   "s": "splat",
+   "line": 11,
+   "at": 1,
+   "plus": 0.74,
+   "v": 0.4
+  },
+  {
+   "s": "ding",
+   "line": 12,
+   "at": 1,
+   "v": 0.16
+  },
+  {
+   "s": "riser",
+   "line": 13,
+   "at": 0.1,
+   "v": 0.1
+  }
+ ],
+ "zone": {
+  "from": {
+   "line": 2,
+   "at": 1,
+   "plus": 0.12
+  },
+  "to": {
+   "line": 10,
+   "at": 1,
+   "plus": 0.18
+  }
+ },
+ "overlays": [
+  {
+   "line": 13,
+   "at": 0.35,
+   "to": 1,
+   "hold": 0.6,
+   "x": 540,
+   "y": 300,
+   "text": "EPISODE 1"
+  }
+ ]
 }

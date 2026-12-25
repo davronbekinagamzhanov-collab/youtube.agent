@@ -1,7 +1,8 @@
 #pragma once
 // Reusable actor: every pose value is a plain number, so an episode only writes numbers over time.
-struct Look{V shirt,sleeve,pants,shoes,hair,skin;bool omar;};
+struct Look{V shirt,sleeve,pants,shoes,hair,skin;bool omar;int hat=0;V hatC{};};
 const Look MUSTAFA{rgb(0xe03a2c),rgb(0xb3281f),rgb(0x2d4470),rgb(0xf4efe4),rgb(0x1d1719),rgb(0xd58358),false};
+const Look TOWN[3]={{rgb(0xf0b13c),rgb(0xc4862a),rgb(0x4b5a44),rgb(0x5a3a2a),rgb(0x8a4a24),rgb(0xe8b08a),false,1,rgb(0xb5653a)},{rgb(0x7a5bb8),rgb(0x5b4193),rgb(0x37404f),rgb(0xe9e2d2),rgb(0x2a2024),rgb(0x9a6242),false,2,rgb(0xe9e2d2)},{rgb(0x5f9e58),rgb(0x44773f),rgb(0x6b5a48),rgb(0x3a2d28),rgb(0xb9b2aa),rgb(0xdba07a),true,1,rgb(0x3f5a52)}};
 const Look OMAR{rgb(0x17908c),rgb(0x0f6a6b),rgb(0x3b3344),rgb(0x6b3b2a),rgb(0x33272a),rgb(0xc98058),true};
 struct Pose{
  V hip{0,.99f,0};float yaw=0,pitch=0,roll=0;      // body
@@ -76,7 +77,8 @@ Out actor(Stage& d,const Look& L,const Pose& a){
    V l{.452f*q.x,.47f*q.y,.41f*q.z-.012f};
    float r=mix(.93f,1.10f+(L.omar?0.f:.035f)*sinf(q.x*15+q.z*9),lift);if(q.z<.15f&&q.y>-.42f)r=max(r,1.07f);
    return Vertex{p+B*(l*r),L.hair,l};});
- if(!L.omar){for(int i=0;i<9;i++){float x=(i-4)*.088f,w=.5f+.5f*rnd(i+7);
+ if(L.hat){}
+ else if(!L.omar){for(int i=0;i<9;i++){float x=(i-4)*.088f,w=.5f+.5f*rnd(i+7);
    lobe(d,HAIR,H(x*.8f,.40f,.02f),H(x*.9f+.02f,.52f+.05f*w,.16f),H(x+.05f,.47f+.04f*w,.36f),H(x*1.02f+.05f,.22f+.05f*w,.40f-.5f*x*x),mix(L.hair,wood,.18f*w),.088f,.07f,B.z,.55f);}}
  else for(int i=0;i<7;i++){float x=(i-3)*.105f;
    lobe(d,HAIR,H(x*1.0f,.31f-.25f*abs(x),.30f-.5f*x*x),H(x*1.05f+.03f,.55f-.35f*abs(x),.27f),H(x*1.1f+.05f,.58f-.4f*abs(x),.02f),H(x*1.0f+.03f,.42f,-.24f),mix(L.hair,rgb(0x8a7f80),i==5?.45f:.05f),.088f,.05f,B.z,.55f);}
@@ -85,28 +87,28 @@ Out actor(Stage& d,const Look& L,const Pose& a){
    d.ell(SKIN,H(j*.445f,-.04f,-.01f),{.075f,.112f,.07f},L.skin,B*rz(-j*.22f),16);
    d.ell(SKIN,H(j*.468f,-.042f,.035f),{.04f,.066f,.02f},flush,B,12);
    V e=H(.168f*j,.035f,.362f);M E=B*ry(j*.2f);
-   float h=.148f*max(.03f,a.eyes);
-   d.ell(EYE,e,{.132f,h,.082f*sat(a.eyes+.25f)},white,E,26);
+   float h=.112f*max(.03f,a.eyes);
+   d.ell(EYE,e,{.108f,h,.070f*sat(a.eyes+.25f)},white,E,26);
    V w=norm(B.inv(a.look-e));
    if(a.eyes>.12f){
      V q{clamp(w.x*1.05f,-.62f,.62f)*.09f,clamp(w.y*1.05f,-.6f,.6f)*.095f*a.eyes,0};
-     q.z=.079f*sqrtf(max(.1f,1-sq(q.x/.14f)-sq(q.y/.16f)));
-     d.ell(IRIS,e+E*q,{.072f,.078f*min(1.f,a.eyes),.026f},ink,E,24);
-     d.ell(BRIGHT,e+E*(q+V{-.024f,.03f*a.eyes,.024f}),{.017f,.019f*min(1.f,a.eyes),.008f},{400,392,380},E,10);
-     d.ell(BRIGHT,e+E*(q+V{.02f,-.024f*a.eyes,.024f}),{.008f,.009f,.005f},{330,322,310},E,8);
+     q.x*=.72f;q.y*=.70f;q.z=.068f*sqrtf(max(.1f,1-sq(q.x/.115f)-sq(q.y/.125f)));
+     d.ell(IRIS,e+E*q,{.064f,.068f*min(1.f,a.eyes),.022f},ink,E,24);
+     d.ell(BRIGHT,e+E*(q+V{-.021f,.026f*a.eyes,.021f}),{.015f,.016f*min(1.f,a.eyes),.008f},{400,392,380},E,10);
+     d.ell(BRIGHT,e+E*(q+V{.018f,-.021f*a.eyes,.021f}),{.007f,.009f,.005f},{330,322,310},E,8);
    }
-   auto lid=[&](float t){float x=cosf(pi*t),y=sinf(pi*t);return e+E*V{j*.137f*x,h*y*1.02f-.018f*shut*y,.014f+.066f*y*sat(a.eyes+.2f)+.03f*shut*y};};
+   auto lid=[&](float t){float x=cosf(pi*t),y=sinf(pi*t);return e+E*V{j*.113f*x,h*y*1.02f-.014f*shut*y,.012f+.056f*y*sat(a.eyes+.2f)+.025f*shut*y};};
    d.tube(HAIR,20,8,lid,ink,.013f,.006f,B.z);
-   if(shut>.12f&&a.eyes>.12f) // heavy upper lid
-     d.globe(SKIN,20,10,[&](V q,float u,float v){float y=max(q.y,.95f-2.f*shut);return Vertex{e+E*V{.139f*q.x*sqrtf(max(0.f,1-y*y))/max(.001f,sqrtf(max(.000001f,1-q.y*q.y))),.156f*y,.086f*q.z},L.skin,q};});
-   float by=.225f+.075f*a.brow;
+   if(a.eyes>.12f) // heavy upper lid
+     d.globe(SKIN,20,10,[&](V q,float u,float v){float y=max(q.y,.97f-2.f*shut);return Vertex{e+E*V{.114f*q.x*sqrtf(max(0.f,1-y*y))/max(.001f,sqrtf(max(.000001f,1-q.y*q.y))),.118f*y,.074f*q.z},L.skin,q};});
+   float by=.182f+.065f*a.brow;
    lobe(d,HAIR,H(j*.055f,by-.02f+.085f*a.worry,.40f),H(j*.12f,by+.05f+.03f*a.worry,.415f),H(j*.23f,by+.045f-.03f*a.worry,.375f),H(j*.31f,by-.03f-.06f*a.worry,.30f),L.hair,L.omar?.043f:.036f,.028f,B.z,.55f);
  }
  d.ell(SKIN,H(0,-.082f,.43f),{L.omar?.088f:.07f,L.omar?.075f:.06f,.075f},mix(flush,L.skin,.62f),B,20);
  if(L.omar){
    for(int j:{-1,1}){
      lobe(d,HAIR,H(j*.005f,-.158f,.45f),H(j*.10f,-.135f,.47f),H(j*.17f,-.20f,.43f),H(j*.235f,-.155f+.02f*a.smile,.36f),mix(L.hair,wood,.25f),.062f,.05f,B.z,.55f);
-     d.ring(METAL,H(j*.172f,.03f,.455f),B*ry(j*.13f),.152f,.0135f,rgb(0x1c1a22),40,8);
+     d.ring(METAL,H(j*.172f,.03f,.445f),B*ry(j*.13f),.135f,.0115f,rgb(0x1c1a22),40,8);
      d.bar(METAL,H(j*.32f,.05f,.42f),H(j*.445f,.03f,.05f),.011f,rgb(0x1c1a22),7);}
    d.bar(METAL,H(-.03f,.055f,.475f),H(.03f,.055f,.475f),.012f,rgb(0x1c1a22),7);
  }
@@ -125,6 +127,10 @@ Out actor(Stage& d,const Look& L,const Pose& a){
      return Vertex{surf(w*x,-h*(.94f-.5f*v*e)+curve*x*x,.012f+.012f*sinf(pi*v)),rgb(0xd9515a),{x,v,0}};});
  }
  d.tube(SKIN,34,8,[&](float u){float t=tau*u,x=cosf(t),y=sinf(t);return surf(w*x*1.04f,(h+.006f)*y+curve*x*x,.010f);},mix(L.skin,lip,.42f),.0145f);
+ if(L.hat){V hb=H(0,.30f,-.03f);
+   if(L.hat==1){d.solid(CLOTH,hb,hb+B.y*.32f,.44f,L.hatC,.36f,34,B.z);d.solid(CLOTH,hb-B.y*.01f,hb+B.y*.03f,.68f,L.hatC,.66f,40,B.z);d.ring(CLOTH,hb+B.y*.07f,B*rx(pi*.5f),.435f,.03f,L.hatC*.6f,36,7);}
+   else{d.globe(CLOTH,34,16,[&](V q,float u,float v){V l{.475f*q.x,.40f*max(q.y,-.05f),.45f*q.z};return Vertex{hb+B*l,L.hatC,l};});d.ring(CLOTH,hb,B*rx(pi*.5f),.45f,.045f,L.hatC*.82f,36,8);d.ell(CLOTH,hb+B.y*.42f,gray(.075f),L.hatC,B,14);}}
+ {V nb=P(0,.84f,.01f);for(size_t i=hs;i<d.verts.size();i++)d.verts[i].p=nb+(d.verts[i].p-nb)*.90f;o.face=nb+(p-nb)*.90f;p=o.face;}
  // squash and stretch of the head
  if(a.squash!=1){float k=a.squash,q=1/sqrtf(k);for(size_t i=hs;i<d.verts.size();i++){auto&v=d.verts[i];V l=B.inv(v.p-p);v.p=p+B*V{l.x*q,l.y*k,l.z*q};}}
  (void)st;(void)m;

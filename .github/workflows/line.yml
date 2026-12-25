@@ -1,0 +1,26 @@
+name: Voice line
+# перезаписать одну плохую реплику
+on:
+  workflow_dispatch:
+    inputs: { ep: { required: true }, line: { required: true } }
+permissions: { contents: write }
+jobs:
+  line:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc || true
+      - run: sudo fallocate -l 12G /swapx && sudo chmod 600 /swapx && sudo mkswap /swapx && sudo swapon /swapx && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: hf-qwen3tts-base-v1 }
+      - env: { EP: "${{ inputs.ep }}", SHARD: "${{ inputs.line }}", SHARDS: "999", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          python -m venv /tmp/v && /tmp/v/bin/pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && /tmp/v/bin/pip install -q qwen-tts soundfile
+          /tmp/v/bin/python tools/tts_qwen.py voice "$EP"; pip install -q numpy faster-whisper
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"; git clone -q --depth 1 --branch renders "$URL" /tmp/rb
+          python tools/tts_cb.py post "$EP"; python tools/tts_cb.py words "$EP"; python tools/merge_voice.py "$EP" "/tmp/rb/audio/$EP" "$SHARD"; python tools/check_voice.py "$EP" || true
+          cp -r video/public/audio/$EP /tmp/rb/audio/; cd /tmp/rb; git config user.name omarwhy-factory; git config user.email factory@users.noreply.github.com
+          git add audio; git commit -qm "voice $EP line $SHARD"; git push -q origin renders

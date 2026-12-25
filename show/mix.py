@@ -34,7 +34,10 @@ def ding(): t=T(.9);return nrm((np.sin(2*np.pi*1318*t)+.5*np.sin(2*np.pi*2637*t)
 def pop(): t=T(.08);return nrm(sweep(320,1100,.08)*np.exp(-t*30))
 def swim(): t=T(.4);return nrm(lp(noise(.4),700)*np.sin(np.pi*t/.4)**2)
 def riser(): t=T(.8);return nrm((sweep(180,900,.8)*.4+hp(lp(noise(.8),3000),600)*.6)*(t/.8)**2)
-SFX=dict(click=click,powerdown=powerdown,powerup=powerup,whoosh=whoosh,flip=flip,boing=boing,floaty=floaty,fwump=fwump,thud=thud,clang=clang,crack=crack,splat=splat,crash=crash,ding=ding,pop=pop,swim=swim,riser=riser)
+def bell(): t=T(2.6);return nrm(sum(a*np.sin(2*np.pi*392*r*t)*np.exp(-t*k) for r,a,k in [(.5,.6,1.1),(1,1,1.5),(1.19,.5,2),(2,.6,2.6),(2.74,.4,4),(4.1,.25,7)])*np.minimum(1,t*400))
+def rush(): t=T(1.6);return nrm(hp(lp(noise(1.6),1800),260)*(.35+.65*(t/1.6)**1.5)*np.minimum(1,(1.6-t)*25))
+def buckle(): return nrm(np.concatenate([click(),np.zeros(int(.03*SR)),clang(2100,.18)*.6]))
+SFX=dict(bell=bell,rush=rush,buckle=buckle,click=click,powerdown=powerdown,powerup=powerup,whoosh=whoosh,flip=flip,boing=boing,floaty=floaty,fwump=fwump,thud=thud,clang=clang,crack=crack,splat=splat,crash=crash,ding=ding,pop=pop,swim=swim,riser=riser)
 def put(b,x,t,g):
     i=int(t*SR)
     if i<0:x=x[-i:];i=0
