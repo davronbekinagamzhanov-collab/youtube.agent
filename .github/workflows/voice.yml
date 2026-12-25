@@ -1,0 +1,45 @@
+name: Voice
+# только голос (5 машин), чтобы кадры можно было подогнать под него
+on:
+  workflow_dispatch:
+    inputs: { ep: { description: "эпизод", required: true } }
+permissions: { contents: write }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { matrix: { shard: [0, 1, 2, 3, 4] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc || true
+      - run: sudo fallocate -l 12G /swapx && sudo chmod 600 /swapx && sudo mkswap /swapx && sudo swapon /swapx
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: hf-qwen3tts-base-v1 }
+      - env: { EP: "${{ inputs.ep }}", SHARD: "${{ matrix.shard }}", SHARDS: "5" }
+        run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile
+          python tools/tts_qwen.py voice "$EP"; mkdir -p raw; cp /tmp/raw_$EP/*.wav raw/
+      - uses: actions/upload-artifact@v4
+        with: { name: "raw-${{ matrix.shard }}", path: raw, retention-days: 2 }
+  save:
+    needs: voice
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy faster-whisper
+      - uses: actions/download-artifact@v4
+        with: { pattern: "raw-*", path: /tmp/rawin, merge-multiple: true }
+      - env: { EP: "${{ inputs.ep }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/raw_$EP video/public/audio; cp /tmp/rawin/*.wav /tmp/raw_$EP/; python tools/tts_cb.py post "$EP"; python tools/tts_cb.py words "$EP"; python tools/check_voice.py "$EP" || true
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          for n in 1 2 3 4; do
+            rm -rf /tmp/rb; git clone -q --depth 1 --branch renders "$URL" /tmp/rb; mkdir -p /tmp/rb/audio; cp -r video/public/audio/$EP /tmp/rb/audio/
+            cd /tmp/rb; git config user.name omarwhy-factory; git config user.email factory@users.noreply.github.com
+            git add audio; git commit -qm "voice $EP" || exit 0; git push -q origin renders && exit 0; cd "$GITHUB_WORKSPACE"; sleep 5
+          done; exit 1
