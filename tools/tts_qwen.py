@@ -26,7 +26,10 @@ prompts = {}
 def who(w):
     v = cfg.get(w, cfg["omar"])
     return cfg[v] if isinstance(v, str) else v
+SH, NS = int(os.environ.get("SHARD", 0)), int(os.environ.get("SHARDS", 1))  # озвучка по частям на разных машинах
 for i, l in enumerate(episode["lines"]):
+    if i % NS != SH:
+        continue
     text = TAGS.sub("", l["text"]).strip()
     if text.strip(". ") == "":
         continue
