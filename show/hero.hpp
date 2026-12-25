@@ -23,11 +23,11 @@ Out actor(Stage& d,const Look& L,const Pose& a){
  // torso: pear shape with a hem and a collar
  d.globe(CLOTH,44,60,[&](V q,float u,float v){
    float belly=1-.17f*q.y+.05f*bell((q.y+.45f)*3);
-   V l{.372f*q.x*belly,max(.5f*q.y,-.375f),.268f*q.z*belly};l+=V{0,0,.012f*sinf(q.y*17+q.x*3)*sat(-q.y)};
+   V l{.372f*q.x*belly,max(.5f*q.y,-.30f),.268f*q.z*belly};l+=V{0,0,.012f*sinf(q.y*17+q.x*3)*sat(-q.y)};
    V c=L.shirt;if(!L.omar){float k=s_band(l.y);c=mix(c,rgb(0xfff2dc),k);}return Vertex{P(0,.345f,0)+R*l,c,l};});
  d.ring(CLOTH,P(0,.80f,.0f),R*rx(pi*.5f),.158f,.045f,L.sleeve,30,9);
- d.globe(CLOTH,30,18,[&](V q,float u,float v){V l{.31f*q.x,.19f*q.y,.255f*q.z};return Vertex{P(0,-.045f,0)+R*l,L.pants,l};});
- d.grid(CLOTH,44,9,[&](float u,float v){float c=cosf(u*tau),n=sinf(u*tau),q=.034f*cosf(v*tau);return Vertex{P((.318f+q)*c,-.025f+.045f*sinf(v*tau),(.238f+q)*n),L.sleeve,{c,v,n}};},true,true);
+ d.globe(CLOTH,30,18,[&](V q,float u,float v){V l{.335f*q.x,.21f*q.y,.262f*q.z};return Vertex{P(0,-.02f,0)+R*l,L.pants,l};});
+ d.grid(CLOTH,44,9,[&](float u,float v){float c=cosf(u*tau),n=sinf(u*tau),q=.034f*cosf(v*tau);return Vertex{P((.318f+q)*c,.05f+.045f*sinf(v*tau),(.238f+q)*n),L.sleeve,{c,v,n}};},true,true);
  if(L.omar){for(int i=0;i<3;i++)d.ell(METAL,P(0,.62f-.2f*i,.262f-.012f*i),{.024f,.024f,.014f},rgb(0xffd27a),R,12);}
  d.bar(SKIN,P(0,.70f,0),P(0,.95f,.01f),.125f,L.skin,20);
  for(int k=0;k<2;k++){
