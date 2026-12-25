@@ -1,0 +1,29 @@
+name: Show 3D
+# сценарий + голос -> готовый 3D-Short. Ноутбук не нужен.
+on:
+  workflow_dispatch:
+    inputs:
+      ep: { description: "эпизод", required: true, default: "ep033" }
+permissions: { contents: write }
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg clang python3-numpy
+      - name: Рендер
+        env: { EP: "${{ inputs.ep }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 --branch renders "$URL" /tmp/rb
+          time show/build.sh "$EP" "/tmp/rb/audio/$EP" /tmp/out.mp4
+      - name: Сохранить
+        env: { EP: "${{ inputs.ep }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          for n in 1 2 3 4; do
+            rm -rf /tmp/rb; git clone -q --depth 1 --branch renders "$URL" /tmp/rb; mkdir -p /tmp/rb/renders; cp /tmp/out.mp4 /tmp/rb/renders/$EP.mp4
+            cd /tmp/rb; git config user.name omarwhy-factory; git config user.email factory@users.noreply.github.com
+            git add renders; git commit -qm "3D $EP" || exit 0; git push -q origin renders && exit 0; cd "$GITHUB_WORKSPACE"; sleep 5
+          done; exit 1
