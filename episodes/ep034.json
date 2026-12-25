@@ -1,0 +1,22 @@
+{
+ "title": "In this town, gravity turns off at noon 🕛",
+ "format": "town", "engine": "show", "gap": 3, "music": "m2", "tail": 0.6,
+ "sources": ["Newton's first law: without gravity nothing pulls a rising body back down", "NASA: microgravity"],
+ "lines": [
+  {"who": "mustafa", "text": "In this town, gravity turns off every day at noon."},
+  {"who": "mustafa", "text": "When the bell rings, everybody yells..."},
+  {"who": "omar", "text": "Buckle!"},
+  {"who": "mustafa", "text": "Everybody except me. I was making pancakes."},
+  {"who": "mustafa", "text": "The pancake went up. Then I went up."},
+  {"who": "mustafa", "text": "And the window was open."},
+  {"who": "omar", "text": "Relax! You will never hit the ground!"},
+  {"who": "mustafa", "text": "That's good, right?"},
+  {"who": "omar", "text": "No. Nothing is pulling you back."},
+  {"who": "mustafa", "text": "When does it turn back on?!"},
+  {"who": "omar", "text": "Shh. Nobody knows it's me."},
+  {"who": "mustafa", "text": "Not again!"},
+  {"who": "mustafa", "text": "I hate noon."},
+  {"who": "omar", "text": "Tomorrow, I turn off sound."}
+ ],
+ "pause": {"1": 0.12, "2": 0.45, "10": 0.35, "11": 0.75, "12": 0.25}
+}
