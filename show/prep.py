@@ -25,7 +25,7 @@ constexpr float ENV[]={{{ar(env)}}};
 """)
 # captions: short phrases, the spoken word lights up
 def ts(x): x=max(0,x);return f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"
-ev=[];col={"mustafa":"&H002BD4FF&","omar":"&H00E8D23C&"}
+ev=[];col={"mustafa":"&H002BD4FF&","omar":"&H002BD4FF&"}
 for i,l in enumerate(E["lines"]):
     true=l["text"].split();w=W[i]
     if len(w)!=len(true): # fall back to even timing by length, text always from the script
