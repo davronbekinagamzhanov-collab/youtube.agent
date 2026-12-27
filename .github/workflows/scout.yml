@@ -1,7 +1,7 @@
-name: Scout (free YouTube API)
+name: Agents (scout, hooks, teacher)
 on:
   schedule:
-    - cron: "17 3 * * 6"   # суббота 08:17 Алматы — за день до воскресного мозга
+    - cron: "17 3 * * 3,6"   # среда и суббота 08:17 Алматы
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,10 +15,10 @@ jobs:
       - name: Разведка
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-        run: python tools/scout.py && python tools/analyst.py
+        run: python tools/scout.py && python tools/analyst.py && python tools/hooks.py && python tools/learn.py
       - name: Сохранить отчёт
         run: |
           git config user.name "omarwhy-factory"
           git config user.email "factory@users.noreply.github.com"
-          git add scout && git commit -m "scout $(date +%F)" || exit 0
+          git add scout weeks bible && git commit -m "agents $(date +%F)" || exit 0
           for n in 1 2 3; do git push && exit 0; git pull --rebase; done

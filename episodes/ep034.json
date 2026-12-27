@@ -1,6 +1,6 @@
 {
- "title": "In this town, gravity turns off at noon 🕛",
- "format": "town",
+ "title": "What if gravity turned off every day at noon? 🕛",
+ "format": "law",
  "engine": "show",
  "gap": 3,
  "music": "m2",
@@ -237,5 +237,23 @@
    "y": 300,
    "text": "EPISODE 1"
   }
- ]
+ ],
+ "places": [
+  "street",
+  "tower",
+  "street",
+  "kitchen",
+  "kitchen",
+  "kitchen",
+  "street",
+  "sky",
+  "street",
+  "sky",
+  "street",
+  "sky",
+  "street",
+  "street"
+ ],
+ "gag": "блинчик в конце падает Мустафе на голову; «Buckle up, everybody!»",
+ "twist": "гравитацию тайно выключает сам Омар"
 }
