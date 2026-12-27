@@ -1,0 +1,243 @@
+{
+ "title": "What if your skeleton disappeared for 5 seconds? 🦴",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m1",
+ "hud": [
+  {
+   "key": "b",
+   "label": "🦴 BONES",
+   "unit": "",
+   "max": 206,
+   "badBelow": 1
+  },
+  {
+   "key": "s",
+   "label": "⏱️ SECOND",
+   "unit": "",
+   "max": 5
+  }
+ ],
+ "sources": [
+  "Adult human skeleton has 206 bones — livescience.com/22537-skeletal-system.html",
+  "Resting heart rate about 60 to 100 beats per minute — uofmhealth.org/health-library/te7147abc",
+  "Fall time 'under a second': free fall from ~1 m takes ~0.45 s (computed)",
+  "Format: 'disappeared for 5 seconds' (FORMULA, best performer)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine your skeleton vanishes for five seconds. All 206 bones. Right now.",
+   "bg": "street",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "b": 0,
+    "s": 0
+   },
+   "anim": {
+    "b": [
+     206,
+     0
+    ]
+   },
+   "t": "SECOND 0",
+   "hero": true,
+   "mood": "shock",
+   "props": [
+    {
+     "txt": "POOF!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Why am I a puddle?!",
+   "bg": "street",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "b": 0,
+    "s": 0
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "Bones hold you up. Without them, gravity folds you onto the floor in under a second.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "b": 0,
+    "s": 1
+   },
+   "anim": {
+    "s": [
+     0,
+     1
+    ]
+   },
+   "t": "SECOND 1",
+   "props": [
+    {
+     "txt": "SPLAT!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Good news: your heart has no bones. It keeps beating, 60 to 100 times a minute.",
+   "bg": "body",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "b": 0,
+    "s": 1
+   },
+   "big": "❤️ STILL BEATING"
+  },
+  {
+   "who": "narrator",
+   "text": "Bad news: breathing gets hard. Your ribs were the frame that helped your lungs open.",
+   "bg": "dark",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "b": 0,
+    "s": 2
+   },
+   "anim": {
+    "s": [
+     1,
+     2
+    ]
+   },
+   "t": "SECOND 2"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Can I at least wiggle?",
+   "bg": "dark",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "b": 0,
+    "s": 2
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "Muscles pull on bones like ropes on poles. No poles, so pulling does nothing.",
+   "bg": "lab",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "b": 0,
+    "s": 3
+   },
+   "anim": {
+    "s": [
+     2,
+     3
+    ]
+   },
+   "t": "SECOND 3",
+   "props": [
+    {
+     "e": "🪢",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Your skull is gone too. Your brain has no helmet. Only skin.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "b": 0,
+    "s": 4
+   },
+   "anim": {
+    "s": [
+     3,
+     4
+    ]
+   },
+   "t": "SECOND 4",
+   "big": "NO HELMET"
+  },
+  {
+   "who": "narrator",
+   "text": "Second five. All 206 bones snap back. Exactly where they were.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "b": 206,
+    "s": 5
+   },
+   "anim": {
+    "b": [
+     0,
+     206
+    ],
+    "s": [
+     4,
+     5
+    ]
+   },
+   "t": "SECOND 5",
+   "props": [
+    {
+     "txt": "CLICK!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Okay. I'm never skipping milk again.",
+   "bg": "day",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "b": 206,
+    "s": 5
+   },
+   "mood": "happy",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "Would you survive five seconds without bones? YES or NO. Comment!",
+   "bg": "day",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "b": 206,
+    "s": 5
+   },
+   "hero": true,
+   "cta": "YES or NO? 👇"
+  }
+ ]
+}

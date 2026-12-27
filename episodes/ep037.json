@@ -1,0 +1,266 @@
+{
+ "title": "What if electricity stopped for 5 seconds? ⚡",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m3",
+ "hud": [
+  {
+   "key": "e",
+   "label": "⚡ POWER",
+   "unit": "%",
+   "max": 100,
+   "badBelow": 50
+  },
+  {
+   "key": "b",
+   "label": "❤️ MISSED BEATS",
+   "unit": "",
+   "max": 8,
+   "badAbove": 2
+  }
+ ],
+ "sources": [
+  "Heartbeat starts in the sinoatrial (sinus) node, the heart's natural pacemaker; resting rate about 60–100 beats per minute — uofmhealth.org/health-library/te7147abc",
+  "5 seconds at 60–100 bpm = 5 to 8 beats (computed)",
+  "Format: 'stopped for 5 seconds' (FORMULA)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine electricity stops for five seconds. Everywhere. Even inside you.",
+   "bg": "night",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "e": 0,
+    "b": 0
+   },
+   "anim": {
+    "e": [
+     100,
+     0
+    ]
+   },
+   "t": "SECOND 0",
+   "hero": true,
+   "mood": "shock",
+   "props": [
+    {
+     "txt": "CLICK.",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Who turned off the world?!",
+   "bg": "dark",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "e": 0,
+    "b": 0
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "Every light goes dark. Every phone, every car, every plane's computer. At once.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "e": 0,
+    "b": 0
+   },
+   "t": "SECOND 1",
+   "props": [
+    {
+     "e": "💡",
+     "x": 200,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "vanish"
+    },
+    {
+     "e": "📱",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "vanish"
+    },
+    {
+     "e": "🚗",
+     "x": 880,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "vanish"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "But here's the scary part. Your heartbeat is electric.",
+   "bg": "body",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "e": 0,
+    "b": 1
+   },
+   "anim": {
+    "b": [
+     0,
+     1
+    ]
+   },
+   "big": "⚡❤️"
+  },
+  {
+   "who": "narrator",
+   "text": "A tiny spot in your heart, the sinus node, fires a spark for every beat.",
+   "bg": "body",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "e": 0,
+    "b": 2
+   },
+   "anim": {
+    "b": [
+     1,
+     2
+    ]
+   },
+   "t": "SECOND 2"
+  },
+  {
+   "who": "narrator",
+   "text": "Normally 60 to 100 sparks a minute. Now? Zero.",
+   "bg": "body",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "e": 0,
+    "b": 4
+   },
+   "anim": {
+    "b": [
+     2,
+     4
+    ]
+   },
+   "t": "SECOND 3",
+   "big": "0 SPARKS"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Is my heart paused?!",
+   "bg": "body",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "e": 0,
+    "b": 4
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "Five seconds means five to eight missed beats. You'd feel dizzy fast.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "e": 0,
+    "b": 8
+   },
+   "anim": {
+    "b": [
+     4,
+     8
+    ]
+   },
+   "t": "SECOND 4",
+   "big": "8 MISSED"
+  },
+  {
+   "who": "narrator",
+   "text": "Second five. The spark returns. Your heart kicks back in.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "e": 100,
+    "b": 8
+   },
+   "anim": {
+    "e": [
+     0,
+     100
+    ]
+   },
+   "t": "SECOND 5",
+   "props": [
+    {
+     "txt": "THUMP!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ff4d4d",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Your phone survives too. Your unsaved homework doesn't.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "pop",
+   "vals": {
+    "e": 100,
+    "b": 8
+   },
+   "props": [
+    {
+     "e": "📄",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "vanish"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Best excuse ever.",
+   "bg": "day",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "e": 100,
+    "b": 8
+   },
+   "hero": true,
+   "mood": "smirk"
+  },
+  {
+   "who": "narrator",
+   "text": "What would YOU lose in those five seconds? Comment below!",
+   "bg": "day",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "e": 100,
+    "b": 8
+   },
+   "hero": true,
+   "cta": "WHAT WOULD YOU LOSE? 👇"
+  }
+ ]
+}

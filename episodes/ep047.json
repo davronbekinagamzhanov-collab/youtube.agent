@@ -1,0 +1,246 @@
+{
+ "title": "What if every bee disappeared tonight? 🐝",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m1",
+ "hud": [
+  {
+   "key": "f",
+   "label": "🍎 FOOD CROPS",
+   "unit": "%",
+   "max": 100,
+   "badBelow": 80
+  },
+  {
+   "key": "b",
+   "label": "🐝 BEES",
+   "unit": "%",
+   "max": 100
+  }
+ ],
+ "sources": [
+  "Up to 35 percent of the world's food crops depend on animal pollinators; one out of every three bites; almonds, apples, blueberries, cherries, pumpkins — fws.gov/our-work/pollinators/pollinators-benefit-agriculture",
+  "About 60 percent of food volume does not require animal pollination; almonds 'simply wouldn't exist' (California Almond Board); coffee would become expensive and rare — nrdc.org/stories/without-bees-foods-we-love-will-be-lost",
+  "Format: 'disappeared' (FORMULA)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine every bee on Earth disappears tonight. Tomorrow, you go grocery shopping.",
+   "bg": "street",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "f": 100,
+    "b": 0
+   },
+   "anim": {
+    "b": [
+     100,
+     0
+    ]
+   },
+   "t": "DAY 1",
+   "hero": true,
+   "mood": "shock",
+   "props": [
+    {
+     "e": "🐝",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "vanish"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] No stings? Sounds great.",
+   "bg": "street",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "f": 100,
+    "b": 0
+   },
+   "hero": true,
+   "mood": "smirk"
+  },
+  {
+   "who": "narrator",
+   "text": "Pollinators help make one out of every three bites you eat.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "f": 100,
+    "b": 0
+   },
+   "big": "1 IN 3 BITES"
+  },
+  {
+   "who": "narrator",
+   "text": "Up to 35 percent of the world's food crops depend on them.",
+   "bg": "mall",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "f": 65,
+    "b": 0
+   },
+   "anim": {
+    "f": [
+     100,
+     65
+    ]
+   },
+   "t": "THE STORE"
+  },
+  {
+   "who": "narrator",
+   "text": "First aisle: almonds. Growers say without bees, they simply wouldn't exist.",
+   "bg": "mall",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "f": 65,
+    "b": 0
+   },
+   "props": [
+    {
+     "e": "🥜",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "vanish"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Not my almond milk!",
+   "bg": "mall",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "f": 65,
+    "b": 0
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "Apples, blueberries, cherries, pumpkins. Suddenly rare and expensive.",
+   "bg": "mall",
+   "shot": "push",
+   "sfx": "pop",
+   "vals": {
+    "f": 65,
+    "b": 0
+   },
+   "props": [
+    {
+     "e": "🍎",
+     "x": 200,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "vanish"
+    },
+    {
+     "e": "🫐",
+     "x": 426,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "vanish"
+    },
+    {
+     "e": "🍒",
+     "x": 652,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "vanish"
+    },
+    {
+     "e": "🎃",
+     "x": 878,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "vanish"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Coffee too. Expensive and rare.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "f": 65,
+    "b": 0
+   },
+   "t": "WEEK 1",
+   "big": "☕ RARE"
+  },
+  {
+   "who": "narrator",
+   "text": "Good news: about 60 percent of our food doesn't need animal pollinators at all.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "f": 65,
+    "b": 0
+   },
+   "props": [
+    {
+     "e": "🍚",
+     "x": 200,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "🌽",
+     "x": 880,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] So bread, but no jam?!",
+   "bg": "day",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "f": 65,
+    "b": 0
+   },
+   "props": [
+    {
+     "e": "🍞",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    }
+   ],
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "Would you trade bee stings for blueberries? YES or NO. Comment!",
+   "bg": "day",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "f": 65,
+    "b": 0
+   },
+   "hero": true,
+   "cta": "YES or NO? 👇"
+  }
+ ]
+}

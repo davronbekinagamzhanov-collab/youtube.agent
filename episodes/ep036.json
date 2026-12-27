@@ -1,0 +1,236 @@
+{
+ "title": "What if you started shrinking instead of growing? 🤏",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m2",
+ "hud": [
+  {
+   "key": "h",
+   "label": "📏 HEIGHT",
+   "unit": " in",
+   "max": 70
+  },
+  {
+   "key": "r",
+   "label": "❤️ HEART",
+   "unit": " bpm",
+   "max": 1511,
+   "badAbove": 200
+  }
+ ],
+ "sources": [
+  "Etruscan shrew: about 1.8 g, heart up to 1,511 beats/min, eats 1.5–2 times its body weight per day, starves after about four hours without food — en.wikipedia.org/wiki/Etruscan_shrew",
+  "US penny weighs 2.5 g (US Mint)",
+  "Small bodies lose heat faster: surface grows with the square, volume with the cube (square-cube law, computed)",
+  "Theme: scout 2026-12-26 #1 (2799x), own version"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine you wake up shrinking. Half your height. Every single day.",
+   "bg": "street",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "h": 70,
+    "r": 70
+   },
+   "t": "DAY 0",
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] My jeans are a tent!",
+   "bg": "street",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "h": 70,
+    "r": 70
+   },
+   "props": [
+    {
+     "e": "👖",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    }
+   ],
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "Day one: 35 inches. Your fridge is a skyscraper now.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "h": 35,
+    "r": 80
+   },
+   "anim": {
+    "h": [
+     70,
+     35
+    ],
+    "r": [
+     70,
+     80
+    ]
+   },
+   "t": "DAY 1",
+   "big": "35 IN"
+  },
+  {
+   "who": "narrator",
+   "text": "Day three: 9 inches. And tiny bodies lose heat fast. More skin per ounce.",
+   "bg": "ice",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "h": 9,
+    "r": 150
+   },
+   "anim": {
+    "h": [
+     35,
+     9
+    ],
+    "r": [
+     80,
+     150
+    ]
+   },
+   "t": "DAY 3"
+  },
+  {
+   "who": "narrator",
+   "text": "So your heart speeds up just to keep you warm.",
+   "bg": "body",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "h": 9,
+    "r": 400
+   },
+   "anim": {
+    "r": [
+     150,
+     400
+    ]
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Why am I always hungry?",
+   "bg": "body",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "h": 9,
+    "r": 400
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "The tiniest real mammal weighs about 1.8 grams. Less than a penny.",
+   "bg": "lab",
+   "shot": "push",
+   "sfx": "pop",
+   "vals": {
+    "h": 1,
+    "r": 600
+   },
+   "anim": {
+    "h": [
+     9,
+     1
+    ],
+    "r": [
+     400,
+     600
+    ]
+   },
+   "t": "DAY 6",
+   "props": [
+    {
+     "e": "🪙",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Its heart can hit 1,511 beats a minute. It eats twice its weight daily.",
+   "bg": "body",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "h": 1,
+    "r": 1511
+   },
+   "anim": {
+    "r": [
+     600,
+     1511
+    ]
+   },
+   "big": "1,511 BPM"
+  },
+  {
+   "who": "narrator",
+   "text": "Skip food for four hours, and it starves. That's your life now.",
+   "bg": "dark",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "h": 1,
+    "r": 1511
+   },
+   "big": "4 HOURS ⏳"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Someone get me a crumb!",
+   "bg": "dark",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "h": 1,
+    "r": 1511
+   },
+   "props": [
+    {
+     "e": "🍞",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    }
+   ],
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "A: shrink forever, or B: grow forever? Comment!",
+   "bg": "day",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "h": 1,
+    "r": 1511
+   },
+   "hero": true,
+   "choice": {
+    "a": "Shrink",
+    "b": "Grow"
+   }
+  }
+ ]
+}

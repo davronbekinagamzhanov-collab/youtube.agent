@@ -1,0 +1,220 @@
+{
+ "title": "What if you could run 62 miles per hour? 🏃",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m2",
+ "hud": [
+  {
+   "key": "s",
+   "label": "🏃 SPEED",
+   "unit": " mph",
+   "max": 62
+  },
+  {
+   "key": "x",
+   "label": "⚡ × FASTEST HUMAN",
+   "unit": "×",
+   "max": 2.2
+  }
+ ],
+ "sources": [
+  "Fastest human peaked at 44.7 km/h (27.8 mph) in 2009; cheetah about 60–70 mph — scienceabc.com/humans/why-cant-humans-run-as-fast-as-cheetahs",
+  "Air drag grows with speed squared: (62/27.8)^2 = about 5 (computed)",
+  "Theme: scout 2026-12-26 #28 (653x), own version"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine you wake up and can run 62 miles per hour. Highway speed. On foot.",
+   "bg": "street",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "s": 0,
+    "x": 0
+   },
+   "t": "SECOND 0",
+   "hero": true,
+   "mood": "shock",
+   "props": [
+    {
+     "txt": "ZOOM!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] I'm never taking the bus again.",
+   "bg": "street",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "s": 0,
+    "x": 0
+   },
+   "hero": true,
+   "mood": "smirk"
+  },
+  {
+   "who": "narrator",
+   "text": "The fastest human ever peaked at about 27.8 miles per hour.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "s": 27.8,
+    "x": 1
+   },
+   "anim": {
+    "s": [
+     0,
+     27.8
+    ],
+    "x": [
+     0,
+     1
+    ]
+   },
+   "big": "27.8 MPH"
+  },
+  {
+   "who": "narrator",
+   "text": "You're more than double that. Faster than any human who ever lived.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "s": 62,
+    "x": 2.2
+   },
+   "anim": {
+    "s": [
+     27.8,
+     62
+    ],
+    "x": [
+     1,
+     2.2
+    ]
+   },
+   "big": "×2.2"
+  },
+  {
+   "who": "narrator",
+   "text": "A cheetah tops out around 60 to 70. You're racing a cheetah. And it's close.",
+   "bg": "desert",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "s": 62,
+    "x": 2.2
+   },
+   "props": [
+    {
+     "e": "🐆",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "slide"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "But at 62, the air shoves back about five times harder than on that sprinter.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "s": 62,
+    "x": 2.2
+   },
+   "t": "THE WALL",
+   "big": "5× AIR"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] My face is flapping!",
+   "bg": "fire",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "s": 62,
+    "x": 2.2
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "And stopping? You can't stop on a dime at highway speed.",
+   "bg": "dark",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "s": 62,
+    "x": 2.2
+   },
+   "props": [
+    {
+     "txt": "SKRRT!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Plus you'd burn energy like crazy. Time for your fifth lunch.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "pop",
+   "vals": {
+    "s": 62,
+    "x": 2.2
+   },
+   "props": [
+    {
+     "e": "🍔",
+     "x": 200,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "🍕",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "🌮",
+     "x": 880,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "A: run at 62, or B: fly at 10? Comment!",
+   "bg": "day",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "s": 62,
+    "x": 2.2
+   },
+   "hero": true,
+   "choice": {
+    "a": "Run at 62",
+    "b": "Fly at 10"
+   }
+  }
+ ]
+}

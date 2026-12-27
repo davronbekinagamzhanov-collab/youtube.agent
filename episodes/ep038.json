@@ -1,0 +1,233 @@
+{
+ "title": "What if a blue whale landed in the desert? 🐋",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m1",
+ "hud": [
+  {
+   "key": "w",
+   "label": "🐋 WEIGHT",
+   "unit": " tons",
+   "max": 200
+  },
+  {
+   "key": "t",
+   "label": "🌡️ HEAT",
+   "unit": "°F",
+   "max": 134,
+   "badAbove": 100
+  }
+ ],
+ "sources": [
+  "Blue whales weigh up to 200 tons, as heavy as about 33 elephants; heart the size of a Volkswagen Beetle — worldwildlife.org (blue whale facts)",
+  "Blue whale tongue typically c. 4 tonnes; heaviest 190 t — guinnessworldrecords.com/world-records/115537-largest-animal",
+  "Hottest recorded air temperature 134°F, Death Valley, July 10, 1913 — ncei.noaa.gov/news/earths-hottest-temperature",
+  "Theme: scout 2026-12-26 #5 (1647x), own version"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine a blue whale drops into the desert. Right next to you.",
+   "bg": "desert",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "w": 200,
+    "t": 110
+   },
+   "t": "SECOND 0",
+   "hero": true,
+   "mood": "shock",
+   "props": [
+    {
+     "e": "🐋",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "fall"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Where did THAT come from?!",
+   "bg": "desert",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "w": 200,
+    "t": 110
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "Blue whales weigh up to 200 tons. As heavy as 33 elephants.",
+   "bg": "desert",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "w": 200,
+    "t": 110
+   },
+   "big": "200 TONS",
+   "props": [
+    {
+     "e": "🐘",
+     "x": 200,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "🐘",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "🐘",
+     "x": 880,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Its heart is the size of a small car. Its tongue weighs about four tons.",
+   "bg": "desert",
+   "shot": "push",
+   "sfx": "pop",
+   "vals": {
+    "w": 200,
+    "t": 115
+   },
+   "anim": {
+    "t": [
+     110,
+     115
+    ]
+   },
+   "props": [
+    {
+     "e": "🚗",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] At least it can't run away.",
+   "bg": "desert",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "w": 200,
+    "t": 115
+   },
+   "hero": true,
+   "mood": "smirk"
+  },
+  {
+   "who": "narrator",
+   "text": "In the ocean, water holds it up. Here, nothing does.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "w": 200,
+    "t": 120
+   },
+   "anim": {
+    "t": [
+     115,
+     120
+    ]
+   },
+   "t": "MINUTE 1"
+  },
+  {
+   "who": "narrator",
+   "text": "And this desert once hit 134 degrees. The hottest air ever recorded.",
+   "bg": "fire",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "w": 200,
+    "t": 134
+   },
+   "anim": {
+    "t": [
+     120,
+     134
+    ]
+   },
+   "big": "134°F"
+  },
+  {
+   "who": "narrator",
+   "text": "Whales wear thick blubber for icy oceans. Here, that's a winter coat in an oven.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "w": 200,
+    "t": 134
+   },
+   "props": [
+    {
+     "e": "🧥",
+     "x": 200,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "🔥",
+     "x": 880,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Somebody get a really big bucket!",
+   "bg": "fire",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "w": 200,
+    "t": 134
+   },
+   "props": [
+    {
+     "e": "🪣",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    }
+   ],
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "A: giant helicopter, or B: dig a pool around it? Comment!",
+   "bg": "beach",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "w": 200,
+    "t": 134
+   },
+   "hero": true,
+   "choice": {
+    "a": "Helicopter",
+    "b": "Build a pool"
+   }
+  }
+ ]
+}

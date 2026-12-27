@@ -1,0 +1,218 @@
+{
+ "title": "What if a jumbo jet were 10 times bigger? ✈️",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m2",
+ "hud": [
+  {
+   "key": "w",
+   "label": "✈️ WINGSPAN",
+   "unit": " ft",
+   "max": 1960
+  },
+  {
+   "key": "m",
+   "label": "⚖️ WEIGHT",
+   "unit": " M lb",
+   "max": 833,
+   "badAbove": 10
+  }
+ ],
+ "sources": [
+  "Boeing 747 wingspan about 195 ft 8 in (59.6 m); 747-200 maximum takeoff weight 833,000 lb — en.wikipedia.org/wiki/Boeing_747",
+  "Square-cube law: 10x size gives 100x area and 1,000x volume/weight (computed)",
+  "Football field 360 ft with end zones; 1,960 ft = about 5.4 fields (computed)",
+  "Theme: scout 2026-12-26 #7 (1628x), own version"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine a jumbo jet, but ten times bigger. In every direction.",
+   "bg": "street",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "w": 196,
+    "m": 0.833
+   },
+   "t": "SIZE ×10",
+   "hero": true,
+   "mood": "shock",
+   "props": [
+    {
+     "e": "✈️",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "grow"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] More legroom! Finally!",
+   "bg": "street",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "w": 196,
+    "m": 0.833
+   },
+   "hero": true,
+   "mood": "smirk"
+  },
+  {
+   "who": "narrator",
+   "text": "A normal jumbo's wings are almost 200 feet wide. Now? Nearly 2,000.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "w": 1960,
+    "m": 0.833
+   },
+   "anim": {
+    "w": [
+     196,
+     1960
+    ]
+   },
+   "big": "1,960 FT"
+  },
+  {
+   "who": "narrator",
+   "text": "That's longer than five football fields, wingtip to wingtip.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "w": 1960,
+    "m": 0.833
+   },
+   "props": [
+    {
+     "e": "🏈",
+     "x": 200,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "🏈",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "🏈",
+     "x": 880,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "But here's the trap. Ten times bigger means a thousand times heavier.",
+   "bg": "lab",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "w": 1960,
+    "m": 0.833
+   },
+   "t": "THE TRAP",
+   "big": "×1,000"
+  },
+  {
+   "who": "narrator",
+   "text": "It used to take off at 833,000 pounds. Now: 833 million.",
+   "bg": "fire",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "w": 1960,
+    "m": 833
+   },
+   "anim": {
+    "m": [
+     0.833,
+     833
+    ]
+   },
+   "big": "833,000,000 LB"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Will it even take off?!",
+   "bg": "fire",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "w": 1960,
+    "m": 833
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "The wings only get 100 times bigger. So every square foot lifts ten times more.",
+   "bg": "lab",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "w": 1960,
+    "m": 833
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "It needs way more speed and a longer runway. Every tire carries 1,000 times more.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "w": 1960,
+    "m": 833
+   },
+   "props": [
+    {
+     "txt": "POP!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ff4d4d",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] I'll take the train.",
+   "bg": "fire",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "w": 1960,
+    "m": 833
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "A: fly it once, or B: never board it? Comment!",
+   "bg": "day",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "w": 1960,
+    "m": 833
+   },
+   "hero": true,
+   "choice": {
+    "a": "Fly it once",
+    "b": "Never board"
+   }
+  }
+ ]
+}

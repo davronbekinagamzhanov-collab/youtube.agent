@@ -1,0 +1,215 @@
+{
+ "title": "What if you stood on a neutron star? 🌌",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m3",
+ "hud": [
+  {
+   "key": "g",
+   "label": "🧲 GRAVITY",
+   "unit": " billion×",
+   "max": 2,
+   "badAbove": 0.5
+  },
+  {
+   "key": "s",
+   "label": "🥄 TEASPOON",
+   "unit": " billion tons",
+   "max": 1
+  }
+ ],
+ "sources": [
+  "Neutron star: mass of the Sun in a city-size ball; most massive seen about 12.4 miles across; a teaspoon weighs a billion tons; gravity 2 billion times Earth's; spins up to 700 times per second — livescience.com/neutron-star.html",
+  "Heavier than our Sun, as small as a city — science.nasa.gov/universe/neutron-stars-are-weird",
+  "150 lb x 2 billion = about 150 million tons (computed)",
+  "Theme: scout 2026-12-26 #15 (1168x)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine you land on a neutron star. A dead star, smaller than a city.",
+   "bg": "space",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "g": 0,
+    "s": 0
+   },
+   "t": "SECOND 0",
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Small? Easy. I got this.",
+   "bg": "space",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "g": 0,
+    "s": 0
+   },
+   "hero": true,
+   "mood": "smirk"
+  },
+  {
+   "who": "narrator",
+   "text": "Small, but heavier than our Sun. Squeezed into a ball about 12 miles wide.",
+   "bg": "space",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "g": 0,
+    "s": 0
+   },
+   "big": "12 MILES"
+  },
+  {
+   "who": "narrator",
+   "text": "One teaspoon of it weighs about a billion tons.",
+   "bg": "lab",
+   "shot": "push",
+   "sfx": "pop",
+   "vals": {
+    "g": 0,
+    "s": 1
+   },
+   "anim": {
+    "s": [
+     0,
+     1
+    ]
+   },
+   "big": "1 BILLION TONS",
+   "props": [
+    {
+     "e": "🥄",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] For a TEASPOON?!",
+   "bg": "lab",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "g": 0,
+    "s": 1
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "Now the gravity. Two billion times stronger than on Earth.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "g": 2,
+    "s": 1
+   },
+   "anim": {
+    "g": [
+     0,
+     2
+    ]
+   },
+   "t": "TOUCHDOWN",
+   "big": "2,000,000,000×"
+  },
+  {
+   "who": "narrator",
+   "text": "You weigh 150 pounds at home. Here, about 150 million tons.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "g": 2,
+    "s": 1
+   },
+   "props": [
+    {
+     "txt": "CRUNCH!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ff4d4d",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "And it spins. Some spin about 700 times every second.",
+   "bg": "space",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "g": 2,
+    "s": 1
+   },
+   "big": "700 SPINS / SEC",
+   "props": [
+    {
+     "e": "🌀",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "spin"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "You'd be flatter than a sheet of paper before you could blink.",
+   "bg": "dark",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "g": 2,
+    "s": 1
+   },
+   "props": [
+    {
+     "e": "📄",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Okay. Take me home!",
+   "bg": "dark",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "g": 2,
+    "s": 1
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "A: watch from far away, or B: never go near it? Comment!",
+   "bg": "night",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "g": 2,
+    "s": 1
+   },
+   "hero": true,
+   "choice": {
+    "a": "Watch from afar",
+    "b": "Never go"
+   }
+  }
+ ]
+}

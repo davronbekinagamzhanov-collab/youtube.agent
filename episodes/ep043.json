@@ -1,0 +1,212 @@
+{
+ "title": "What if light moved at 1 meter per second? 💡",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m3",
+ "hud": [
+  {
+   "key": "l",
+   "label": "💡 LIGHT SPEED",
+   "unit": " km/s",
+   "max": 300000,
+   "badBelow": 1
+  },
+  {
+   "key": "y",
+   "label": "☀️ SUNLIGHT ARRIVES IN",
+   "unit": " yrs",
+   "max": 4750
+  }
+ ],
+ "sources": [
+  "Light travels about 300,000 km/s; sunlight reaches Earth in 8 minutes 20 seconds on average — skyatnightmagazine.com/space-science/how-take-light-from-sun-reach-earth",
+  "Sun-Earth distance ~150 million km / 1 m/s = ~1.5e11 s = ~4,750 years (computed)",
+  "Great Pyramid built about 4,500 years ago",
+  "Theme: FORMULA proven list ('speed of light 1 m/s')"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine light slows down to one meter per second. Slower than you walk.",
+   "bg": "night",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "l": 0,
+    "y": 0
+   },
+   "anim": {
+    "l": [
+     300000,
+     0
+    ]
+   },
+   "t": "SECOND 0",
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Why is everything so dark?",
+   "bg": "night",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "l": 0,
+    "y": 0
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "Normally light flies about 300,000 kilometers every single second.",
+   "bg": "space",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "l": 0,
+    "y": 0
+   },
+   "big": "300,000 KM/S"
+  },
+  {
+   "who": "narrator",
+   "text": "Now you could outwalk light. Flip a lamp across the room. Wait five seconds.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "l": 0,
+    "y": 0
+   },
+   "props": [
+    {
+     "e": "💡",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Wave at a mirror. Your reflection waves back late.",
+   "bg": "lab",
+   "shot": "push",
+   "sfx": "pop",
+   "vals": {
+    "l": 0,
+    "y": 0
+   },
+   "props": [
+    {
+     "e": "🪞",
+     "x": 200,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "👋",
+     "x": 880,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Then I'll beat the light home!",
+   "bg": "lab",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "l": 0,
+    "y": 0
+   },
+   "hero": true,
+   "mood": "smirk"
+  },
+  {
+   "who": "narrator",
+   "text": "Today, sunlight reaches us in 8 minutes and 20 seconds.",
+   "bg": "space",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "l": 0,
+    "y": 0
+   },
+   "big": "8 MIN 20 SEC"
+  },
+  {
+   "who": "narrator",
+   "text": "At one meter per second? About 4,750 years.",
+   "bg": "space",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "l": 0,
+    "y": 4750
+   },
+   "anim": {
+    "y": [
+     0,
+     4750
+    ]
+   },
+   "big": "4,750 YEARS"
+  },
+  {
+   "who": "narrator",
+   "text": "The light on your face would have left the Sun before the pyramids were built.",
+   "bg": "desert",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "l": 0,
+    "y": 4750
+   },
+   "props": [
+    {
+     "e": "🔺",
+     "x": 200,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "☀️",
+     "x": 880,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] I'm getting ANCIENT sunshine?!",
+   "bg": "desert",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "l": 0,
+    "y": 4750
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "Would you want to watch light crawl across your room? YES or NO. Comment!",
+   "bg": "night",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "l": 0,
+    "y": 4750
+   },
+   "hero": true,
+   "cta": "YES or NO? 👇"
+  }
+ ]
+}

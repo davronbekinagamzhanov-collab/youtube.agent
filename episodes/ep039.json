@@ -1,0 +1,236 @@
+{
+ "title": "What if every ocean disappeared? 🌊",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m2",
+ "hud": [
+  {
+   "key": "d",
+   "label": "⬇️ DEPTH",
+   "unit": " ft",
+   "max": 35876
+  },
+  {
+   "key": "w",
+   "label": "💧 EARTH'S WATER",
+   "unit": "%",
+   "max": 100,
+   "badBelow": 50
+  }
+ ],
+ "sources": [
+  "About 97 percent of Earth's water is in the ocean; ocean covers more than 70 percent of the surface — oceanservice.noaa.gov/facts/oceanwater.html",
+  "Average ocean depth 3,682 m (12,080 ft); deepest point Challenger Deep 10,935 m (35,876 ft) — oceanexplorer.noaa.gov/ocean-fact/ocean-depth/",
+  "Underwater mountain ranges are bigger than those on land — svs.gsfc.nasa.gov/4823",
+  "Mount Everest 29,032 ft is shorter than the trench is deep (computed)"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine every ocean drains away in one second. 97 percent of Earth's water. Gone.",
+   "bg": "beach",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "d": 0,
+    "w": 3
+   },
+   "anim": {
+    "w": [
+     100,
+     3
+    ]
+   },
+   "t": "SECOND 0",
+   "hero": true,
+   "mood": "shock",
+   "props": [
+    {
+     "txt": "WHOOSH!",
+     "x": 300,
+     "y": 1150,
+     "c": "#4dd2ff",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] My beach is a cliff now!",
+   "bg": "beach",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "d": 0,
+    "w": 3
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "The ocean covered over 70 percent of the planet. Now it's a giant empty bowl.",
+   "bg": "space",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "d": 0,
+    "w": 3
+   },
+   "big": "70% EMPTY"
+  },
+  {
+   "who": "narrator",
+   "text": "The average sea floor sits 12,080 feet down. Deeper than most mountains are tall.",
+   "bg": "desert",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "d": 12080,
+    "w": 3
+   },
+   "anim": {
+    "d": [
+     0,
+     12080
+    ]
+   },
+   "t": "THE FLOOR",
+   "big": "12,080 FT"
+  },
+  {
+   "who": "narrator",
+   "text": "And the biggest mountain ranges on Earth? They were underwater the whole time.",
+   "bg": "desert",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "d": 12080,
+    "w": 3
+   },
+   "props": [
+    {
+     "e": "⛰️",
+     "x": 200,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "⛰️",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "⛰️",
+     "x": 880,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Free real estate!",
+   "bg": "desert",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "d": 12080,
+    "w": 3
+   },
+   "hero": true,
+   "mood": "smirk"
+  },
+  {
+   "who": "narrator",
+   "text": "Then the deepest spot: the Mariana Trench. 35,876 feet down.",
+   "bg": "dark",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "d": 35876,
+    "w": 3
+   },
+   "anim": {
+    "d": [
+     12080,
+     35876
+    ]
+   },
+   "t": "THE TRENCH",
+   "big": "35,876 FT"
+  },
+  {
+   "who": "narrator",
+   "text": "Drop Mount Everest in there, and its peak still stays below sea level.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "pop",
+   "vals": {
+    "d": 35876,
+    "w": 3
+   },
+   "props": [
+    {
+     "e": "🏔️",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "fall"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Ships sit on the sand. Every whale is a stranded whale.",
+   "bg": "desert",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "d": 35876,
+    "w": 3
+   },
+   "props": [
+    {
+     "e": "🚢",
+     "x": 200,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "🐋",
+     "x": 880,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] So where do I swim?!",
+   "bg": "desert",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "d": 35876,
+    "w": 3
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "Would you hike down to the deepest point? YES or NO. Comment!",
+   "bg": "night",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "d": 35876,
+    "w": 3
+   },
+   "hero": true,
+   "cta": "YES or NO? 👇"
+  }
+ ]
+}

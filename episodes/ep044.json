@@ -1,0 +1,212 @@
+{
+ "title": "What if all the gold ever mined became one cube? 🪙",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m1",
+ "hud": [
+  {
+   "key": "g",
+   "label": "🪙 GOLD",
+   "unit": " K tonnes",
+   "max": 222.6
+  },
+  {
+   "key": "c",
+   "label": "📦 CUBE SIDE",
+   "unit": " m",
+   "max": 22.6
+  }
+ ],
+ "sources": [
+  "Around 222,600 tonnes of gold mined throughout history; a cube about 22.6 metres on each side — gold.org/about-gold/gold-supply/gold-mining/how-much-gold",
+  "22.6 m = about 74 ft = roughly a 7-story building (computed)",
+  "Theme: scout 2026-12-26 #26 (693x), own version"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine all the gold ever mined, melted into one cube. Sitting in your yard.",
+   "bg": "money",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "g": 222.6,
+    "c": 22.6
+   },
+   "t": "ALL OF HISTORY",
+   "hero": true,
+   "mood": "shock",
+   "props": [
+    {
+     "e": "🪙",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "fall"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] That's MY cube now.",
+   "bg": "money",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "g": 222.6,
+    "c": 22.6
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "That's about 222,600 tonnes. Every coin, ring and bar in history.",
+   "bg": "money",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "g": 222.6,
+    "c": 0
+   },
+   "anim": {
+    "g": [
+     0,
+     222.6
+    ]
+   },
+   "big": "222,600 TONNES",
+   "props": [
+    {
+     "e": "💍",
+     "x": 200,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "🪙",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    },
+    {
+     "e": "🏅",
+     "x": 880,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "So how big is it? A mountain? A stadium?",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "g": 222.6,
+    "c": 0
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Nope. About 22.6 meters on each side. Roughly a seven-story building.",
+   "bg": "day",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "g": 222.6,
+    "c": 22.6
+   },
+   "anim": {
+    "c": [
+     0,
+     22.6
+    ]
+   },
+   "big": "22.6 M",
+   "props": [
+    {
+     "e": "🏢",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] It fits in my backyard!",
+   "bg": "day",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "g": 222.6,
+    "c": 22.6
+   },
+   "hero": true,
+   "mood": "smirk"
+  },
+  {
+   "who": "narrator",
+   "text": "Your lawn disagrees. 222,600 tonnes pressing on one patch of grass.",
+   "bg": "dark",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "g": 222.6,
+    "c": 22.6
+   },
+   "props": [
+    {
+     "txt": "CRUNCH!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "And try selling it. Flood the world with that much gold, and the price drops.",
+   "bg": "fire",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "g": 222.6,
+    "c": 22.6
+   },
+   "big": "📉"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] So I'm rich AND broke?!",
+   "bg": "fire",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "g": 222.6,
+    "c": 22.6
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "A: keep the giant cube, or B: one perfect gold bar? Comment!",
+   "bg": "money",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "g": 222.6,
+    "c": 22.6
+   },
+   "hero": true,
+   "choice": {
+    "a": "Giant cube",
+    "b": "One gold bar"
+   }
+  }
+ ]
+}

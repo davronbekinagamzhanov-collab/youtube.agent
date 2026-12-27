@@ -1,0 +1,215 @@
+{
+ "title": "What if your swing never stopped speeding up? 🎢",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m3",
+ "hud": [
+  {
+   "key": "g",
+   "label": "🎢 G-FORCE",
+   "unit": " g",
+   "max": 9,
+   "badAbove": 4
+  },
+  {
+   "key": "s",
+   "label": "👁️ VISION",
+   "unit": "%",
+   "max": 100,
+   "badBelow": 50
+  }
+ ],
+ "sources": [
+  "Average unprotected person: dimming vision at 3–3.5 g, loss of side vision at 3.5–4.5 g — airandspaceforces.com/article/1091glock/",
+  "Most people pass out at 4–5 g head-to-toe; fighter pilots handle up to 8–9 g with anti-G suits — pbs.org/wgbh/nova/article/gravity-forces",
+  "Theme: scout 2026-12-26 #12 (1202x), own version"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine your swing starts speeding up. And it won't stop.",
+   "bg": "day",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "g": 1,
+    "s": 100
+   },
+   "t": "SECOND 0",
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Higher! Higher! This is fun!",
+   "bg": "day",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "g": 1,
+    "s": 100
+   },
+   "mood": "happy",
+   "hero": true
+  },
+  {
+   "who": "narrator",
+   "text": "At the bottom of every swing, you feel heavier. That's g-force.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "g": 2,
+    "s": 100
+   },
+   "anim": {
+    "g": [
+     1,
+     2
+    ]
+   },
+   "t": "SWING 10",
+   "big": "2 G"
+  },
+  {
+   "who": "narrator",
+   "text": "At about 3 g, a normal person's vision starts to dim.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "g": 3,
+    "s": 70
+   },
+   "anim": {
+    "g": [
+     2,
+     3
+    ],
+    "s": [
+     100,
+     70
+    ]
+   },
+   "t": "SWING 30",
+   "big": "3 G"
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Why is everything going gray?",
+   "bg": "dark",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "g": 3,
+    "s": 70
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "At 4 g, your side vision disappears. Like looking through a tube.",
+   "bg": "dark",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "g": 4,
+    "s": 30
+   },
+   "anim": {
+    "g": [
+     3,
+     4
+    ],
+    "s": [
+     70,
+     30
+    ]
+   },
+   "t": "SWING 50"
+  },
+  {
+   "who": "narrator",
+   "text": "Most people pass out at 4 or 5 g. Blood can't reach the brain.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "g": 5,
+    "s": 0
+   },
+   "anim": {
+    "g": [
+     4,
+     5
+    ],
+    "s": [
+     30,
+     0
+    ]
+   },
+   "big": "5 G 😵"
+  },
+  {
+   "who": "narrator",
+   "text": "Fighter pilots handle up to 9 g. With special suits and lots of training.",
+   "bg": "lab",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "g": 5,
+    "s": 0
+   },
+   "big": "9 G ✈️"
+  },
+  {
+   "who": "narrator",
+   "text": "You? You're on a backyard swing. In pajamas.",
+   "bg": "day",
+   "shot": "push",
+   "sfx": "pop",
+   "vals": {
+    "g": 5,
+    "s": 0
+   },
+   "props": [
+    {
+     "e": "🩳",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] How do I make it stop?!",
+   "bg": "day",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "g": 5,
+    "s": 0
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "A: hold on tight, or B: drag your feet? Comment!",
+   "bg": "day",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "g": 5,
+    "s": 0
+   },
+   "hero": true,
+   "choice": {
+    "a": "Hold on",
+    "b": "Drag feet"
+   }
+  }
+ ]
+}

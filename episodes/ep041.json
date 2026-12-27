@@ -1,0 +1,207 @@
+{
+ "title": "You fall through ice. Remember 1-10-1 🧊",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m1",
+ "hud": [
+  {
+   "key": "c",
+   "label": "⏱️ TIME",
+   "unit": " min",
+   "max": 60
+  },
+  {
+   "key": "k",
+   "label": "💪 STRENGTH",
+   "unit": "%",
+   "max": 100,
+   "badBelow": 40
+  }
+ ],
+ "sources": [
+  "1-10-1: one minute to control your breathing, less than 10 minutes for self-rescue, 1 hour before unconsciousness from hypothermia; get as much of your body out of the water as possible; H.E.L.P. position — army.mil/article/212474",
+  "Cold shock in the first 2–3 minutes: gasping, hyperventilation, panic; swim failure as arms and legs cool — dnr.state.mn.us/safety/boatwater/cold-water.html",
+  "General safety info, not professional training"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine you're walking on a frozen lake. Crack. You're in the water.",
+   "bg": "ice",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "c": 0,
+    "k": 100
+   },
+   "t": "SECOND 0",
+   "hero": true,
+   "mood": "shock",
+   "props": [
+    {
+     "txt": "CRACK!",
+     "x": 300,
+     "y": 1150,
+     "c": "#4dd2ff",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] So cold! I can't breathe!",
+   "bg": "ice",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "c": 0,
+    "k": 100
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "That's cold shock. Gasping and panic hit in the first two to three minutes.",
+   "bg": "ice",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "c": 1,
+    "k": 95
+   },
+   "anim": {
+    "c": [
+     0,
+     1
+    ]
+   },
+   "t": "MINUTE 1",
+   "big": "DON'T PANIC"
+  },
+  {
+   "who": "narrator",
+   "text": "Rescuers teach the 1-10-1 rule. One: one minute to get your breathing under control.",
+   "bg": "ice",
+   "shot": "push",
+   "sfx": "pop",
+   "vals": {
+    "c": 1,
+    "k": 95
+   },
+   "big": "1 MINUTE"
+  },
+  {
+   "who": "narrator",
+   "text": "Slow breaths. In. Out. Panic burns the energy you need.",
+   "bg": "ice",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "c": 2,
+    "k": 90
+   },
+   "anim": {
+    "c": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Ten: less than ten minutes before your arms and legs stop helping. Use them now.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "c": 10,
+    "k": 40
+   },
+   "anim": {
+    "c": [
+     2,
+     10
+    ],
+    "k": [
+     90,
+     40
+    ]
+   },
+   "t": "MINUTE 10",
+   "big": "10 MINUTES"
+  },
+  {
+   "who": "narrator",
+   "text": "Get as much of your body out of the water as you can. Onto anything solid.",
+   "bg": "ice",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "c": 10,
+    "k": 40
+   }
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] What if I can't climb out?",
+   "bg": "ice",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "c": 10,
+    "k": 40
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "One: about one hour before the cold knocks you out.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "c": 60,
+    "k": 10
+   },
+   "anim": {
+    "c": [
+     10,
+     60
+    ],
+    "k": [
+     40,
+     10
+    ]
+   },
+   "t": "HOUR 1",
+   "big": "1 HOUR"
+  },
+  {
+   "who": "narrator",
+   "text": "So hug your knees, keep your heat in, and yell for help.",
+   "bg": "dark",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "c": 60,
+    "k": 10
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "1 minute. 10 minutes. 1 hour. Will you remember it? YES or NO. Comment!",
+   "bg": "day",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "c": 60,
+    "k": 10
+   },
+   "hero": true,
+   "mood": "happy",
+   "cta": "1-10-1 🧊"
+  }
+ ]
+}

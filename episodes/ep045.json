@@ -1,0 +1,187 @@
+{
+ "title": "What if Earth had rings like Saturn? 🪐",
+ "format": "whatif",
+ "gap": 6,
+ "music": "m2",
+ "hud": [
+  {
+   "key": "y",
+   "label": "⏳ YEARS AGO",
+   "unit": " M",
+   "max": 466
+  },
+  {
+   "key": "c",
+   "label": "☄️ CRATERS",
+   "unit": "",
+   "max": 21
+  }
+ ],
+ "sources": [
+  "Evidence Earth may have had a ring about 466 million years ago: 21 craters from a ~40-million-year impact spike; ring could persist a few tens of millions of years; an outside geologist says data not yet sufficient — smithsonianmag.com (Sept 2024, 'Did Earth once have a ring like Saturn')",
+  "Theory: an asteroid broke up near Earth and formed a debris ring — lens.monash.edu 2024-09-26"
+ ],
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Imagine looking up and seeing a giant ring across the sky. Like Saturn's.",
+   "bg": "night",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "y": 0,
+    "c": 0
+   },
+   "t": "TONIGHT",
+   "hero": true,
+   "mood": "shock",
+   "props": [
+    {
+     "e": "🪐",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "grow"
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[chuckle] Cool. When does that happen?",
+   "bg": "night",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "y": 0,
+    "c": 0
+   },
+   "hero": true,
+   "mood": "smirk"
+  },
+  {
+   "who": "narrator",
+   "text": "Maybe it already did. Around 466 million years ago.",
+   "bg": "space",
+   "shot": "push",
+   "sfx": "whoosh",
+   "vals": {
+    "y": 466,
+    "c": 0
+   },
+   "anim": {
+    "y": [
+     0,
+     466
+    ]
+   },
+   "big": "466,000,000 YEARS"
+  },
+  {
+   "who": "narrator",
+   "text": "Scientists found 21 craters, all made in the same stretch of time.",
+   "bg": "lab",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "y": 466,
+    "c": 21
+   },
+   "anim": {
+    "c": [
+     0,
+     21
+    ]
+   },
+   "big": "21 CRATERS"
+  },
+  {
+   "who": "narrator",
+   "text": "Their idea: a big space rock broke apart and circled Earth as a ring.",
+   "bg": "space",
+   "shot": "push",
+   "sfx": "riser",
+   "vals": {
+    "y": 466,
+    "c": 21
+   },
+   "props": [
+    {
+     "e": "☄️",
+     "x": 540,
+     "y": 1250,
+     "s": 1.1,
+     "fx": "spin"
+    }
+   ]
+  },
+  {
+   "who": "narrator",
+   "text": "Then the pieces rained down. The ring may have lasted tens of millions of years.",
+   "bg": "fire",
+   "shot": "shake",
+   "sfx": "boom",
+   "vals": {
+    "y": 466,
+    "c": 21
+   },
+   "props": [
+    {
+     "txt": "BOOM!",
+     "x": 300,
+     "y": 1150,
+     "c": "#ffd84d",
+     "s": 1
+    }
+   ]
+  },
+  {
+   "who": "mustafa",
+   "text": "[gasp] Rocks falling? Not so cool.",
+   "bg": "fire",
+   "shot": "punch_m",
+   "sfx": "pop",
+   "vals": {
+    "y": 466,
+    "c": 21
+   },
+   "hero": true,
+   "mood": "shock"
+  },
+  {
+   "who": "narrator",
+   "text": "Not every scientist agrees. One says the data isn't enough yet.",
+   "bg": "lab",
+   "shot": "push",
+   "sfx": "pop",
+   "vals": {
+    "y": 466,
+    "c": 21
+   },
+   "big": "NOT PROVEN"
+  },
+  {
+   "who": "narrator",
+   "text": "But picture it today: a glowing arch every night. Every single night.",
+   "bg": "night",
+   "shot": "push",
+   "sfx": "tick",
+   "vals": {
+    "y": 466,
+    "c": 21
+   }
+  },
+  {
+   "who": "narrator",
+   "text": "Would you want Earth to have rings again? YES or NO. Comment!",
+   "bg": "night",
+   "shot": "two",
+   "sfx": "pop",
+   "vals": {
+    "y": 466,
+    "c": 21
+   },
+   "hero": true,
+   "cta": "YES or NO? 👇"
+  }
+ ]
+}
