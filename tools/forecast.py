@@ -2,7 +2,7 @@
 Две вещи отдельно: вилка просмотров по нашим прошлым роликам этой темы и баллы за сходство с приёмами лидеров ниши."""
 import json, sys, re, glob, statistics as st
 ep = sys.argv[1]; E = json.load(open(f"episodes/{ep}.json")); L = [l["text"] for l in E["lines"]]; title = E["title"].lower()
-STOP = set("what if the a an of to in on you your were was had how long would is it its and for s".split()); W = lambda s: {w for w in re.findall(r"[a-z]{3,}", s.lower())} - STOP
+STOP = set("what if the a an of to in on you your were was had how long would is it its and for s every day one two time times got get gets happens happen happened body minute second seconds turned off noon stood never stopped they their this that there year years old".split()); W = lambda s: {w for w in re.findall(r"[a-z]{3,}", s.lower())} - STOP
 own = [(int(m[1].replace(",", "")), m[2]) for l in open(sorted(glob.glob("weeks/stats-*.md"))[-1]) for m in [re.match(r"\| \d{4}-\d\d-\d\d \| ([\d,]+) \|.*?\[(.+?)\]\(", l)] if m]
 same = [v for v, t in own if re.search(r"^\W*what if|gravity|friction|speed", t.lower()) and "part" not in t.lower()]
 q = st.quantiles(same, n=4)
