@@ -13,7 +13,8 @@ if len(set(P)) < 3: bad.append("нужно минимум 3 разных мес�
 if len(P) != len(L): bad.append(f"places должно быть по одному на реплику: {len(P)} из {len(L)}")
 if not E.get("gag"): bad.append("нет шутки серии (поле gag)")
 if not E.get("twist"): bad.append("нет поворота (поле twist)")
-if E.get("format") not in ("law", "power", "vanish", "survive", "size"): bad.append("format: law / power / vanish / survive / size")
+if not re.match(r"\W*(what if|how )", E["title"].lower()): bad.append("название должно начинаться с What if или How: ниша одна")
+if len(E.get("chain", [])) < 4: bad.append("chain: минимум 4 проблемы, каждая рождается из прошлого решения")
 if re.search(r"\b(marvel|roblox|gta|minecraft|fortnite|disney|pixar|spider-?man|batman|goku|naruto|religio\w*|sex\w*|suicid\w*|president)\b", " ".join(L + [E["title"]]).lower()): bad.append("чужой бренд или запретная тема")
 prev = [f for f in sorted(glob.glob("episodes/ep*.json")) if ep not in f]
 for f in prev:
@@ -22,7 +23,8 @@ for f in prev:
     r = difflib.SequenceMatcher(None, " ".join(L).lower(), " ".join(x.get("text", "") for x in O["lines"]).lower(), autojunk=False).ratio()
     if r > .55: bad.append(f"слишком похоже на {f[9:14]} ({r:.0%})")
 show = [json.load(open(f)) for f in prev if f[9:14] >= "ep034" and '"engine": "show"' in open(f).read()][-2:]
-if len(show) == 2 and all(o.get("format") == E.get("format") for o in show): bad.append("третий раз подряд один формат: YouTube считает это шаблоном")
+W = lambda t: set(re.findall(r"[a-z]{4,}", t.lower())) - {"what", "were", "would"}
+if any(W(o["title"]) & W(E["title"]) for o in show): bad.append("тот же предмет, что в одном из двух прошлых роликов: нужна новая тема")
 if n and sum(len(words(x)) for x in L) / len(L) > 11: warn.append("реплики длинноваты")
 if not any("?" in x for x in L): warn.append("нет ни одного вопроса")
 for x in warn: print("совет:", x)

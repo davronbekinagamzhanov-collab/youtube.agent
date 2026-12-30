@@ -15,7 +15,7 @@ jobs:
       - name: Разведка
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-        run: python tools/scout.py && python tools/analyst.py && python tools/hooks.py && python tools/learn.py
+        run: python tools/scout.py && python tools/analyst.py && python tools/hooks.py && python tools/study.py && python tools/learn.py
       - name: Сохранить отчёт
         run: |
           git config user.name "omarwhy-factory"
