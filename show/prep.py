@@ -59,6 +59,8 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: C,Poppins,66,&H00FFFFFF,&H00FFFFFF,&H00180F14,&H90000000,-1,0,0,0,100,100,0,0,1,4,2,2,90,90,470,1
 Style: B,Poppins,60,&H00FFFFFF,&H00FFFFFF,&H00180F14,&H80000000,-1,0,0,0,100,100,1,0,1,4,2,5,40,40,40,1
 
+Style: N,Poppins,150,&H002BD4FF,&H00FFFFFF,&H00180F14,&H80000000,-1,0,0,0,100,100,0,0,1,7,3,5,40,40,40,1
+
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """+"\n".join(ev)+"\n")

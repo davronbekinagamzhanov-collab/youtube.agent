@@ -13,6 +13,7 @@ struct Pose{
  float mouth=0,wide=0,smile=.2f,eyes=1,brow=0,worry=0,squash=1,teeth=1;
  V handW[2];bool world[2]={false,false};          // hands pinned to the world
 };
+inline float eyeK=1; // episodes may ask for smaller eyes
 float s_band(float y){return s(.0f,.02f,y)*s(.13f,.11f,y)+s(-.06f,-.045f,y)*s(-.015f,-.03f,y);}
 struct Out{V hand[2],face;M body,head,palm[2];};
 Out actor(Stage& d,const Look& L,const Pose& a){
@@ -88,6 +89,7 @@ Out actor(Stage& d,const Look& L,const Pose& a){
    d.ell(SKIN,H(j*.468f,-.042f,.035f),{.04f,.066f,.02f},flush,B,12);
    V e=H(.168f*j,.035f,.362f);M E=B*ry(j*.2f);
    float h=.112f*max(.03f,a.eyes);
+   size_t es=d.verts.size();
    d.ell(EYE,e,{.108f,h,.070f*sat(a.eyes+.25f)},white,E,26);
    V w=norm(B.inv(a.look-e));
    if(a.eyes>.12f){
@@ -101,6 +103,7 @@ Out actor(Stage& d,const Look& L,const Pose& a){
    d.tube(HAIR,20,8,lid,ink,.013f,.006f,B.z);
    if(a.eyes>.12f) // heavy upper lid
      d.globe(SKIN,20,10,[&](V q,float u,float v){float y=max(q.y,.97f-2.f*shut);return Vertex{e+E*V{.114f*q.x*sqrtf(max(0.f,1-y*y))/max(.001f,sqrtf(max(.000001f,1-q.y*q.y))),.118f*y,.074f*q.z},L.skin,q};});
+   {float k=L.omar?mix(1.f,eyeK,.5f):eyeK;if(k!=1)for(size_t i=es;i<d.verts.size();i++)d.verts[i].p=e+(d.verts[i].p-e)*k;}
    float by=.182f+.065f*a.brow;
    lobe(d,HAIR,H(j*.055f,by-.02f+.085f*a.worry,.40f),H(j*.12f,by+.05f+.03f*a.worry,.415f),H(j*.23f,by+.045f-.03f*a.worry,.375f),H(j*.31f,by-.03f-.06f*a.worry,.30f),L.hair,L.omar?.043f:.036f,.028f,B.z,.55f);
  }

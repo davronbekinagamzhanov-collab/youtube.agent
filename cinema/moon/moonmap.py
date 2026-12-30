@@ -2,12 +2,12 @@
 # usage: moonmap.py moon.jpg outdir  -> albedo.png, height.png (16 bit), moon.raw (albedo + height bytes for the C++ engine)
 import sys,numpy as np
 from PIL import Image,ImageFilter
-src,out=sys.argv[1:3];W,H=4096,2048;rng=np.random.default_rng(7)
+src,out=sys.argv[1:3];W,H=8192,4096;rng=np.random.default_rng(7)
 im=Image.open(src).convert('L');big=im.resize((W,H),Image.BICUBIC)
-A=np.asarray(big.filter(ImageFilter.GaussianBlur(5)),np.float32)/255;D=np.asarray(big.filter(ImageFilter.GaussianBlur(2)),np.float32)/255
-sea=np.clip((.58-np.asarray(big.filter(ImageFilter.GaussianBlur(24)),np.float32)/255)/.14,0,1)
+A=np.asarray(big.filter(ImageFilter.GaussianBlur(9)),np.float32)/255;D=np.asarray(big.filter(ImageFilter.GaussianBlur(3)),np.float32)/255
+sea=np.clip((.58-np.asarray(big.filter(ImageFilter.GaussianBlur(48)),np.float32)/255)/.14,0,1)
 h=(D-A)*.22;alb=.30*D+.70*A;alb=.5+(alb-.5)*1.5
-n=5200;u=rng.random(n);z=rng.uniform(-1,1,n);R=np.clip(3.2*(rng.random(n)+1e-4)**(-1/1.55),3.2,150);R=np.sort(R)[::-1]
+n=16000;u=rng.random(n);z=rng.uniform(-1,1,n);R=np.clip(3.2*(rng.random(n)+1e-4)**(-1/1.55),3.2,300);R=np.sort(R)[::-1]
 for k in range(n):
     x0=u[k]*W;y0=np.arccos(z[k])/np.pi*H;r=R[k];c=max(.12,np.sin(np.pi*y0/H))
     if sea[int(y0)%H,int(x0)%W]>rng.random()*1.15: continue
@@ -19,4 +19,3 @@ for k in range(n):
     if rng.random()<.05: alb[ix]+=.13*np.exp(-(q/1.1)**2)*ed
 h=np.clip(h*.5+.5,0,1);alb=np.clip(alb,0,1)
 Image.fromarray((alb*255).astype(np.uint8)).save(out+'/albedo.png');Image.fromarray((h*65535).astype(np.uint16)).save(out+'/height.png')
-np.concatenate([alb.astype(np.float32).ravel(),h.astype(np.float32).ravel()]).tofile(out+'/moon.raw')
