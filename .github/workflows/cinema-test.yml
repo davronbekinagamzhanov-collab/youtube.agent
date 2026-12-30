@@ -1,0 +1,16 @@
+name: Cinema test (Blender)
+on: { workflow_dispatch: {} }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq clang libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 && pip install -q bpy==5.3.1 numpy
+      - run: |
+          cd cinema; clang++ -std=c++20 -O2 -march=native -ffast-math -I. scene_test.cpp -o r 2>/dev/null; DUMP=/tmp/s.bin ./r 540 960 45 1 >/dev/null; nproc
+          for s in "720 16" "1080 16" "1080 32"; do set -- $s; echo "== $s"; python -I render_test.py $1 $2 .07 /tmp/s.bin /tmp/$1_$2.png 2>&1 | grep RENDER; done
+      - uses: actions/upload-artifact@v4
+        with: { name: frames, path: "/tmp/*.png", retention-days: 7 }
