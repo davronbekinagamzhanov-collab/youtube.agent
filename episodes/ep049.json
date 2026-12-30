@@ -1,0 +1,27 @@
+{
+ "title": "What if the Moon was as close as the space station? 🌕",
+ "engine": "show", "gap": 3, "music": "m2", "tail": 0.6,
+ "lines": [
+  {"who": "omar", "text": "What if the Moon was as close as the space station?"},
+  {"who": "mustafa", "text": "It covers half the sky! I'm filming this!"},
+  {"who": "omar", "text": "Film fast. It flies past in five minutes."},
+  {"who": "mustafa", "text": "Uh, why is the ocean coming with it?"},
+  {"who": "omar", "text": "Its pull on the tides is now a hundred thousand times stronger."},
+  {"who": "mustafa", "text": "Fine! I'll build a wall!"},
+  {"who": "omar", "text": "But it stretches the ground too. Hello, earthquakes."},
+  {"who": "mustafa", "text": "Then I'm moving to the mountains!"},
+  {"who": "omar", "text": "But Earth pulls back. Look at the Moon."},
+  {"who": "mustafa", "text": "Is it... cracking?"},
+  {"who": "omar", "text": "Earth is ripping it apart. Piece by piece."},
+  {"who": "mustafa", "text": "We broke the MOON?!"},
+  {"who": "omar", "text": "Yes. And now Earth has rings."},
+  {"who": "mustafa", "text": "No house. No Moon. Great video."},
+  {"who": "omar", "text": "So, what do we pull closer next?"}
+ ],
+ "places": ["town_night", "town_night", "sky", "beach", "beach", "wall", "street_cracks", "mountain", "mountain", "space", "space", "mountain", "sky_rings", "mountain", "sky_rings"],
+ "chain": ["Луна закрывает полнеба, но пролетает за 5 минут", "она тянет за собой океан", "стена от воды не спасает: трескается сама земля", "Мустафа бежит в горы, но теперь рушится Луна", "Луны больше нет, зато у Земли кольца"],
+ "gag": "Мустафа всё снимает на телефон и не останавливается, даже когда уносит дом. Финал: «No house. No Moon. Great video.»",
+ "twist": "хотели Луну поближе, а получили Землю с кольцами, как у Сатурна",
+ "title_check": "один предмет: Луна; одно изменение: высота космической станции",
+ "sources": ["Phil Plait, Bad Astronomy (syfy.com): Луна на высоте МКС занимает больше 100° неба, пролетает примерно за 5 минут", "theweek.com со ссылкой на Плейта: приливы в 100 000 раз сильнее, землетрясения, Луна разорвётся в кольца", "skyatnightmagazine.com, Roche limit: по NASA около 19 900 км, ближе Луна начнёт разрушаться"]
+}
