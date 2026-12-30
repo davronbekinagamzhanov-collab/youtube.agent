@@ -43,6 +43,6 @@ jobs:
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; ls /tmp/f | wc -l
-          ffmpeg -y -loglevel error -framerate 30 -i /tmp/f/%04d.png -c:v libx264 -preset slow -crf 13 -pix_fmt yuv420p /tmp/raw.mp4; ls -la /tmp/raw.mp4
+          ffmpeg -y -loglevel error -framerate 30 -i /tmp/f/%04d.png -c:v libx264 -preset medium -crf 15 -maxrate 17M -bufsize 34M -pix_fmt yuv420p /tmp/raw.mp4; ls -la /tmp/raw.mp4
           for n in 1 2 3; do rm -rf /tmp/rb; git clone -q --depth 1 --branch renders "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" /tmp/rb; mkdir -p /tmp/rb/renders/raw; cp /tmp/raw.mp4 /tmp/rb/renders/raw/$EP.mp4
           cd /tmp/rb; git config user.name omarwhy-factory; git config user.email factory@users.noreply.github.com; git add renders/raw; git commit -qm "raw $EP" || exit 0; git push -q origin renders && exit 0; cd /; sleep 5; done; exit 1
