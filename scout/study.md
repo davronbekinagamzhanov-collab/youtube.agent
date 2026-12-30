@@ -1,22 +1,22 @@
 # Лидеры ниши изнутри
 
 ## What If the Space Station Gets a Hole?
-https://youtube.com/shorts/LJWd6OGrAdM  ·  10,492,235 просмотров · 40 сек · FiveSigma: 1,710 подп., 18 роликов, создан 2026-10-17
+https://youtube.com/shorts/LJWd6OGrAdM  ·  10,492,236 просмотров · 40 сек · FiveSigma: 1,710 подп., 18 роликов, создан 2026-10-17
 описание: In 2018, a tiny two-millimeter hole opened in a Soyuz spacecraft docked to the International Space Station — and an astronaut briefly plugged outer space with his bare finger. Here is the surprising p
-- (2468👍) Wait — do you actually think an astronaut secretly drilled that hole on the Space Station, or was it a factory mistake covered up on Earth?
-- (3621👍) So someone tried to kill everyone up there and they were just like "idk who did it but don't let it happen again" that's insane
-- (7775👍) Serena Auñón-Chancellor made the hole. She was diagnosed with jugular vein thrombosis, the first case in the history of space medicine. It i
-- (3741👍) Anything is a glory hole if you're brave enough
-- (1415👍) It was me. I was trying to hang a picture
-- (66👍) It was Serena Auñón-Chancellor, who was accused by Russian state media in 2021 of drilling a hole near the toilet of a Russian Soyuz spacecr
+- (2477👍) Wait — do you actually think an astronaut secretly drilled that hole on the Space Station, or was it a factory mistake covered up on Earth?
+- (3675👍) So someone tried to kill everyone up there and they were just like "idk who did it but don't let it happen again" that's insane
+- (7782👍) Serena Auñón-Chancellor made the hole. She was diagnosed with jugular vein thrombosis, the first case in the history of space medicine. It i
+- (3749👍) Anything is a glory hole if you're brave enough
+- (1417👍) It was me. I was trying to hang a picture
+- (69👍) It was Serena Auñón-Chancellor, who was accused by Russian state media in 2021 of drilling a hole near the toilet of a Russian Soyuz spacecr
 
 ## 🤔 What If A Baby Shrinks Instead Of Growing？ ❓ #shorts #movierecap
-https://youtube.com/shorts/ItsLVPMiWz4  ·  3,148,302 просмотров · 121 сек · Zanda Couture: 703 подп., 16 роликов, создан 2026-12-04
+https://youtube.com/shorts/ItsLVPMiWz4  ·  3,148,479 просмотров · 121 сек · Zanda Couture: 703 подп., 16 роликов, создан 2026-12-04
 описание: In this emotional scene, a baby's health crisis reveals the importance of proper nutrition. Dr. House and his team race to diagnose a mysterious condition that causes a baby to lose weight dangerously
-- (22700👍) They saw the kid was having a problem, immediately went to the hospital, agreed to treatment immediately, and agreed to a diet change when t
-- (8448👍) Social services saying “we are taking responsibility” is the funniest thing I’ve heard in a week
+- (22702👍) They saw the kid was having a problem, immediately went to the hospital, agreed to treatment immediately, and agreed to a diet change when t
+- (8449👍) Social services saying “we are taking responsibility” is the funniest thing I’ve heard in a week
 - (367👍) I love how Dr. house is always soft with parents who protect their kids but are intellectually behind. They didn't do bad. They just didn't 
-- (2091👍) Lmao at doing this scene with the chubbiest, healthiest-looking baby everrrrrr
+- (2092👍) Lmao at doing this scene with the chubbiest, healthiest-looking baby everrrrrr
 - (2142👍) The one time I actually respect this character. For once he sounded reasonable despite being smug, at least he gives them the facts, the rea
 - (1004👍) this is such a tv moment.  i've seen parents shove barbed wire down their own kids throats and not get charged with child endangerment
 
@@ -31,10 +31,10 @@ https://youtube.com/shorts/Xw6Cy1MOSgA  ·  3,078,850 просмотров · 31
 - (0👍) 5
 
 ## What If Magnus Carlsen Woke Up In 1912?
-https://youtube.com/shorts/2CMV19Xn2mc  ·  4,594,814 просмотров · 51 сек · Checkmate Theory: 1,580 подп., 20 роликов, создан 2024-08-04
+https://youtube.com/shorts/2CMV19Xn2mc  ·  4,595,733 просмотров · 51 сек · Checkmate Theory: 1,580 подп., 20 роликов, создан 2024-08-04
 описание: Magnus wakes up in a London chess club where nobody knows his name. What could go wrong?  #shorts #magnuscarlsen #chess
 - (599👍) Magnus had it easy 😳 In my new video, you can't go home until you beat the best player of every century. Tap the video link on this Short to
-- (8423👍) White king:
+- (8424👍) White king:
 - (9527👍) Castling would be more tuff but in a real game this did happen and they chose to move the king instead of castle in that as well
 - (2068👍) Ts was a real game btw, different people tho
 - (658👍) Jonathan is politest man in england
@@ -44,7 +44,7 @@ https://youtube.com/shorts/2CMV19Xn2mc  ·  4,594,814 просмотров · 51
 https://youtube.com/shorts/jPm4ES1i3Hw  ·  6,254,457 просмотров · 35 сек · iGhrit: 2,190 подп., 10 роликов, создан 2026-12-17
 описание: We take the human body apart, stack every piece into one tower, and keep going up. Bones first. Then organs, muscles, blood vessels... and it gets out of hand fast. Guess where it stops before the end
 - (2667👍) Yes, we forgot the skin. What else is missing? 👇
-- (14104👍) "how tall are you"  "5.9 trillion meters"
+- (14109👍) "how tall are you"  "5.9 trillion meters"
 - (595👍) "yo bro wanna go to the moon?" "Bet." "WHAT THE FUCK IS THAT."
 - (3389👍) "One piece left"
 - (51👍) and they called me short 😒
@@ -64,9 +64,9 @@ https://youtube.com/shorts/_27d_OaiUJs  ·  6,737,907 просмотров · 34
 https://youtube.com/shorts/gMULv31NAC4  ·  5,276,362 просмотров · 83 сек · Snag'n'Fix: 3,050 подп., 8 роликов, создан 2026-12-19
 описание: A giant earthworm the size of a train has one big problem: it can't breathe. So you fix it with parts from real animals... and every fix creates the next problem.  The monster we built out of them is 
 - (744👍) What creature should we build next?
-- (3785👍) 
-- (11179👍) The amount of oxygen it would need makes this almost impossible with our planets current atmosphere
-- (2437👍) I'd call it an "Alaskan bull warm"
+- (3786👍) 
+- (11180👍) The amount of oxygen it would need makes this almost impossible with our planets current atmosphere
+- (2438👍) I'd call it an "Alaskan bull warm"
 - (1228👍) ALASKAN BULL WORM
 - (207👍) spice comes from the birth of a new sand worm
 
@@ -91,7 +91,7 @@ https://youtube.com/shorts/sbLAZzhqHaI  ·  9,074,806 просмотров · 11
 - (47👍) Uhhh just make it carry Su-33s at this point
 
 ## What If Earth Lost These Things? 🌍
-https://youtube.com/shorts/T256fMkPZp8  ·  11,164,284 просмотров · 24 сек · Matrix Facts: 7,200 подп., 37 роликов, создан 2026-11-24
+https://youtube.com/shorts/T256fMkPZp8  ·  11,164,403 просмотров · 24 сек · Matrix Facts: 7,200 подп., 37 роликов, создан 2026-11-24
 описание: What If Earth Lost These Things? 🌍  What would Earth look like without water, an atmosphere, trees, sunlight, or humans?  Imagine a planet without oceans, a world without breathable air, a lifeless la
 - (1793👍) Ahhh...but you are also human bro
 - (884👍) Bro roasted 8 billion people in one short 😂
@@ -111,13 +111,13 @@ https://youtube.com/shorts/WH3ogPbPT4E  ·  11,911,013 просмотров · 5
 - (40👍) 😮
 
 ## 🤔 What If the Doctor Lied to Save Him？ 🩺 #shorts #movierecap
-https://youtube.com/shorts/Q4q2eZDYFw8  ·  1,492,576 просмотров · 121 сек · Zanda Couture: 703 подп., 16 роликов, создан 2026-12-04
+https://youtube.com/shorts/Q4q2eZDYFw8  ·  1,492,609 просмотров · 121 сек · Zanda Couture: 703 подп., 16 роликов, создан 2026-12-04
 описание: The scene portrays a patient's deep distrust of the medical system due to historical racism. Dr. Foreman faces a dilemma when a patient refuses medicine because of racial bias. 🩺 The story highlights 
 - (15503👍) He didnt lie because he couldnt understand it, house lied to him because he refused to take the stuff you wanted to give him.
 - (10591👍) Foreman is a hypocrite, regardless of which option house took foreman would still have criticized him, he gave him no way out.
-- (2468👍) With foreman it’s damned if you do damned if you don’t.😂
+- (2469👍) With foreman it’s damned if you do damned if you don’t.😂
 - (4748👍) House isn't prejudiced against blacks, he's prejudiced against ignorance and/or stupidity.
-- (1691👍) "Just a white lie" is a masterstroke of scriptwriting.
+- (1692👍) "Just a white lie" is a masterstroke of scriptwriting.
 - (396👍) Bro, switching sides at the end pissed me off. He helped him with the medicine that foreman suggested to take bc his hard head ass refused t
 
 ## What Happens If Jason Stays in the Bunker in GTA 6?
