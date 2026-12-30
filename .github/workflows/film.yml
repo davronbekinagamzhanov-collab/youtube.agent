@@ -3,7 +3,7 @@ name: Film (Blender, 20 machines)
 on:
   push: { branches: [moon-test], paths: ["cinema/moon/RENDER"] }
   workflow_dispatch: {}
-permissions: { contents: write }
+permissions: { contents: write, actions: read }
 env: { W: "1080", S: "14", N: "20", EP: ep049 }
 jobs:
   frames:
@@ -19,8 +19,10 @@ jobs:
           set -o pipefail
           mkdir -p /tmp/m /tmp/d /tmp/o; python cinema/moon/moonmap.py cinema/moon/moon.jpg /tmp/m; cp cinema/moon/earth_* /tmp/m/
           clang++ -std=c++20 -O2 -march=native -ffast-math -Icinema/moon cinema/moon/film.cpp -o /tmp/film 2>/dev/null; NF=$(/tmp/film); K=${{ matrix.k }}
-          DUMP=/tmp/d /tmp/film 540 960 $K $(( (NF-K+N-1)/N )) $N
-          python -I cinema/moon/film.py /tmp/d /tmp/m /tmp/o $W $S $K $NF $N 2>&1 | grep -E "FRAME|Error|line "
+          # cinema/moon/PATCH: list of frames to redo over run BASE; empty = whole film
+          if [ -s cinema/moon/PATCH ]; then i=0; for f in $(cat cinema/moon/PATCH); do [ $((i%N)) = $K ] && DUMP=/tmp/d /tmp/film 540 960 $f 1; i=$((i+1)); done
+          else DUMP=/tmp/d /tmp/film 540 960 $K $(( (NF-K+N-1)/N )) $N; fi
+          python -I cinema/moon/film.py /tmp/d /tmp/m /tmp/o $W $S 0 $NF 1 2>&1 | grep -E "FRAME|Error|line "
           test $(ls /tmp/o | wc -l) -eq $(ls /tmp/d | wc -l)
       - uses: actions/upload-artifact@v4
         with: { name: "f-${{ matrix.k }}", path: /tmp/o, retention-days: 3, compression-level: 0 }
@@ -28,6 +30,14 @@ jobs:
     needs: frames
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - id: base
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ -s cinema/moon/PATCH ]; then B=$(cat cinema/moon/BASE); for i in $(seq 1 120); do [ "$(gh run view $B -R ${{ github.repository }} --json status -q .status)" = completed ] && break; sleep 60; done; echo "id=$B" >> $GITHUB_OUTPUT; fi
+      - if: steps.base.outputs.id != ''
+        uses: actions/download-artifact@v4
+        with: { pattern: "f-*", path: /tmp/f, merge-multiple: true, run-id: "${{ steps.base.outputs.id }}", github-token: "${{ github.token }}" }
       - uses: actions/download-artifact@v4
         with: { pattern: "f-*", path: /tmp/f, merge-multiple: true }
       - env: { GH_TOKEN: "${{ github.token }}" }

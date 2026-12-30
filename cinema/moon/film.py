@@ -198,7 +198,7 @@ rl=lamp('AREA','rim',0,(.75,.88,1.),size=2.5);lv=[]
 for z in(4,1.5,-1,-4,-8):l=lamp('AREA','lava',0,(1,.30,.06),size=1.2);l.location=(.1,-z,-.95);l.rotation_euler=(math.pi,0,0);l.visible_camera=False;lv.append(l)
 sc.render.engine='CYCLES';cy=sc.cycles;cy.samples=SMP;cy.use_denoising=True;cy.use_adaptive_sampling=True;cy.max_bounces=4;cy.sample_clamp_indirect=4;sc.render.resolution_x=WID;sc.render.resolution_y=WID*16//9;sc.render.use_persistent_data=False
 sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Punchy';sc.view_settings.exposure=.5;sc.render.image_settings.file_format='PNG'
-for f in range(F0,F1,ST):
+for f in [x for x in range(F0,F1,ST) if os.path.exists(f'{D}/{x:04d}.bin')]:
     t0=time.time();n,m,V,F,C=load(f);me=mesh(n,m,V,F)
     if ob is None:
         ob=bpy.data.objects.new('s',me);sc.collection.objects.link(ob);w=ob.modifiers.new('w','WELD');w.merge_threshold=.0005;es=ob.modifiers.new('e','EDGE_SPLIT');es.split_angle=math.radians(38)

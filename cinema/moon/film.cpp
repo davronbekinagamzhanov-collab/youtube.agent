@@ -106,16 +106,16 @@ void Stage::run(int fi){
  case 4:{ // Omar has tea while a mountain of water grows behind him
   G.dir=sky3(-.05f,.72f);G.rad=.40f;G.spin=-.8f;mdl=G.dir*50;Sea S{mix(6.5f,10.5f,p),mix(-4.4f,-2.9f,p),mix(-.40f,.10f,p),.3f};sea(*this,S,t);beach(*this,t);float bz=-13;boat(*this,{-1.7f,seaY(S,-1.7f,bz,t)+.15f,bz},ry(-.7f)*rz(.15f*sinf(t*2.2f))*rx(-.3f));
   o.hip={.50f,.99f,.6f};o.yaw=-.18f;o.look={0,1.9f,6};o.hand[0]=mix(V{-.42f,.72f,.5f},V{-.90f,.98f,-.15f},s(.12f,.3f,p));o.brow=.4f;
-  m.hip={-.72f,.95f,-.4f};m.yaw=.35f;m.hy=0;m.look=p<.55f?V{-1,9,-12}:V{0,2,6};m.worry=1;m.smile=0;m.brow=1;m.eyes=1.05f;m.hand[0]={-.42f,1.10f,.12f};m.hand[1]={.42f,1.10f,.12f};if(p<.55f)m.yaw=2.6f,m.hp=-.3f;
+  m.hip={-.72f,.95f,-.4f};m.yaw=.35f;m.hy=0;m.look=p<.55f?V{-1,9,-12}:V{0,2,6};m.worry=1;m.smile=0;m.brow=1;m.eyes=1.05f;m.hand[0]={-.42f,1.10f,.12f};m.hand[1]={.42f,1.10f,.12f};{float k=s(.46f,.62f,p);m.yaw=mix(2.6f,.35f,k);m.hp=-.3f*(1-k);}
   tg=V{0,3.0f,0};ey=mix(V{.1f,1.0f,5.2f},V{-.1f,.85f,4.6f},p);kf=.95f;fo={.4f,2,.6f};G.front=230;G.mid={.030f,.072f,.19f};quake=.12f;}break;
  case 5:{ // bricks fly into a wall, water already looks over it
   G.dir=sky3(.15f,.80f);G.rad=.40f;G.spin=-.8f;mdl=G.dir*50;Sea S{mix(6.f,7.6f,p),mix(-3.0f,-2.35f,p),-.2f,0};sea(*this,S,t);beach(*this,t);wall(*this,-1.5f,mix(1.5f,8.4f,s(0,.72f,p)),0,t);O_=false;
-  float hit=abs(sinf(t*11));m.hip={-.35f,.99f,.1f};bool turn=p>.58f;m.yaw=turn?.15f:pi-.7f;m.look=turn?V{0,2,6}:V{.4f,1.8f,-1.5f};m.hy=turn?0:-.55f;m.smile=turn?1.f:.4f;m.brow=.6f;m.hand[0]=turn?V{-.55f,.12f,.12f}:V{-.42f,.75f+.35f*hit,.62f};m.hand[1]=turn?V{.72f,.85f,-.15f}:V{.42f,.55f,.60f};
+  float hit=abs(sinf(t*11));m.hip={-.35f,.99f,.1f};bool turn=p>.58f;float tk=s(.50f,.68f,p);m.yaw=mix(pi-.7f,.15f,tk);m.look=turn?V{0,2,6}:V{.4f,1.8f,-1.5f};m.hy=-.55f*(1-tk);m.smile=mix(.4f,1.f,tk);m.brow=.6f;m.hand[0]=mix(V{-.42f,.75f+.35f*hit*(1-tk),.62f},V{-.55f,.12f,.12f},tk);m.hand[1]=mix(V{.42f,.55f,.60f},V{.72f,.85f,-.15f},tk);
   if(p>.70f)for(int k=0;k<5;k++){float x=(k<2?-2.05f+.55f*k:.55f+.55f*(k-2)),g=sat((p-.64f-.05f*k)*5);float yy=1.35f+.5f*((k*2)%3);for(int n=0;n<150;n++){float q=frac(rnd(n+k*97)+t*2.1f)*g;V r{bipolar(n*3+k),bipolar(n*5+k),bipolar(n*7+k)};ell(WATER,V{x,yy+.18f*q-1.5f*q*q,-1.28f+1.9f*q}+r*(.03f+.15f*q),V{.038f,.040f+.05f*q,.038f}*(.4f+.8f*rnd(n+9)),rgb(0x9fdcec),{},8);}}
   tg={0,2.05f,-.3f};ey={.35f,1.35f,4.4f};kf=.92f;fo=m.hip+Y;G.front=230;}break;
  case 6:{ // the street tears open
   G.dir=sky3(-.12f,.60f);G.rad=.46f;G.spin=-.8f;lampsOn(1);mdl=G.dir*50;float g=.10f+.90f*s(.05f,.72f,p);quake=.9f*(1-.5f*p);splitTown(*this,g,t);G.lava=g;
-  float w=.52f*g;o.hip={.98f+w,1.0f+.22f*g,.5f};o.yaw=-.3f;o.look={0,1.6f,6};o.hand[0]=p>.62f?V{-.62f,1.05f+.16f*sinf(t*14),.35f}:V{-.40f,.35f,.45f};o.brow=.3f;o.roll=.03f*wob(t,5,1);
+  float w=.52f*g;o.hip={.98f+w,1.0f+.22f*g,.5f};o.yaw=-.3f;o.look={0,1.6f,6};o.hand[0]=mix(V{-.40f,.35f,.45f},V{-.62f,1.05f+.12f*sinf(t*11),.35f},s(.55f,.68f,p));o.brow=.3f;o.roll=.03f*wob(t,5,1);
   m.hip={-.82f-w,.99f-.30f*g,.3f};m.yaw=.5f;m.look={.2f,-.6f,1.2f};m.worry=1;m.smile=0;m.brow=1;m.mouth=.45f;m.roll=.10f*wob(t,2.6f,2);for(int k=0;k<2;k++){float j=k?1:-1;m.hand[k]={j*.80f,.75f+.25f*sinf(t*13+k*2),.2f};}
   tg={0,1.75f,0};ey=mix(V{.15f,1.75f,6.0f},V{0,2.25f,5.4f},p);kf=.90f;fo={.8f,2,.4f};G.front=230;}break;
  case 7:{ // up the mountain with a suitcase, still filming
@@ -124,8 +124,8 @@ void Stage::run(int fi){
   tg={-.10f,m.hip.y+.95f,z-.4f};ey={.35f,m.hip.y+.35f,z+3.9f};kf=.88f;fo=m.hip+Y;c.shake=.7f;G.front=210;}break;
  case 8:{ // summit: Omar shows the first cracks
   G.dir=sky3(-.10f,.52f);G.rad=.46f;G.spin=-.35f;mdl=G.dir*50;G.zen={.02f,.022f,.085f};G.mid={.085f,.060f,.19f};G.hor={.42f,.20f,.24f};mountain(*this,t,0,true);G.crack=.42f*s(.35f,1.f,p);
-  o.hip={.72f,.99f,.5f};bool up=p>.52f;o.yaw=up?-.75f:-.2f;o.look=up?mdl:V{0,2,6};o.hy=up?-.55f:0;o.hand[0]=mix(V{-.42f,.60f,.5f},V{-.70f,1.32f,-.12f},s(.44f,.60f,p));
-  m.hip={-.80f,.99f,.0f};m.yaw=up?2.75f:.3f;m.look=up?mdl:V{.8f,2,1};m.hp=up?-.28f:0;m.brow=.8f;ph=true;m.hand[0]=up?V{-.40f,1.38f,.45f}:V{-.5f,.2f,.35f};
+  o.hip={.72f,.99f,.5f};bool up=p>.52f;float uk=s(.44f,.62f,p);o.yaw=mix(-.2f,-.75f,uk);o.look=up?mdl:V{0,2,6};o.hy=-.55f*uk;o.hand[0]=mix(V{-.42f,.60f,.5f},V{-.70f,1.32f,-.12f},s(.44f,.60f,p));
+  m.hip={-.80f,.99f,.0f};m.yaw=mix(.3f,2.75f,uk);m.look=up?mdl:V{.8f,2,1};m.hp=-.28f*uk;m.brow=.8f;ph=true;m.hand[0]=mix(V{-.5f,.2f,.35f},V{-.40f,1.38f,.45f},uk);
   tg={0,2.75f,0};ey={.12f-.2f*p,.95f,5.0f};kf=.95f;fo={0,2,.4f};G.front=210;quake=.25f*s(.5f,.7f,p);}break;
  case 9:{ // his phone zooms in on the cracking Moon
   G.dir=sky3(-.10f,.52f);G.rad=.50f;G.spin=-.35f;G.crack=mix(.45f,1.f,s(0,.9f,p));G.zen={.02f,.022f,.085f};G.mid={.085f,.060f,.19f};G.hor={.42f,.20f,.24f};mountain(*this,t,0,true);M_=O_=false;
@@ -141,13 +141,13 @@ void Stage::run(int fi){
   G.moon=0;G.rings=1;G.pole={0,.374f,.927f};G.zen={.045f,.075f,.22f};G.mid={.26f,.20f,.36f};G.hor={.95f,.44f,.22f};G.stars=.35f;G.keyC={1,.70f,.45f};G.keyD=norm(V{-.75f,.38f,-.35f});G.key=6.5f;G.haze=0;mountain(*this,t,0,true,-2.3f);
   floatHouse(*this,{mix(-3.6f,.2f,(t-START[13])/4.9f),-.9f,-9.5f},t);
   if(i==13){m.hip={-.42f,.99f,.75f};m.yaw=.12f;m.look={.25f,2.2f,6};m.smile=p>.6f?1.f:.1f;m.worry=p>.6f?0.f:.35f;m.hr=.08f;m.hand[0]={-.62f,.62f+.03f*wob(t,2,0),1.0f};m.hand[1]=mix(V{.5f,.1f,.3f},V{.66f,.92f,.42f},s(.60f,.72f,p));o.hip={1.05f,.99f,-.55f};o.yaw=-.12f;o.look={.1f,2.1f,6};kf=1.05f;c.roll=-.09f+.02f*wob(t,.8f,1);c.shake=.4f;G.front=130;}
-  else{o.hip={.62f,.99f,.6f};o.yaw=-.2f;o.look=p<.72f?V{0,1.9f,6}:V{-2,9,-9};o.brow=.3f+.8f*s(.6f,.8f,p);o.smile=.8f;o.hand[0]=mix(V{-.42f,.60f,.5f},V{-.62f,1.36f,.05f},s(.45f,.65f,p));m.hip={-.72f,.99f,.25f};m.yaw=.45f;m.look=p<.6f?V{.5f,2.05f,.8f}:V{0,1.9f,6};m.hy=p<.6f?.4f:0;m.worry=.8f;m.smile=.1f;m.brow=.9f;m.hand[0]={-.35f,.45f,.45f};ph=true;
+  else{o.hip={.62f,.99f,.6f};o.yaw=-.2f;o.look=p<.72f?V{0,1.9f,6}:V{-2,9,-9};o.brow=.3f+.8f*s(.6f,.8f,p);o.smile=.8f;o.hand[0]=mix(V{-.42f,.60f,.5f},V{-.62f,1.36f,.05f},s(.45f,.65f,p));m.hip={-.72f,.99f,.25f};m.yaw=.45f;m.look=p<.6f?V{.5f,2.05f,.8f}:V{0,1.9f,6};m.hy=.4f*(1-s(.54f,.68f,p));m.worry=.8f;m.smile=.1f;m.brow=.9f;m.hand[0]={-.35f,.45f,.45f};ph=true;
    tg={0,2.55f,0};ey=mix(V{.1f,1.35f,4.9f},V{0,1.25f,4.5f},p);kf=.95f;fo={.5f,2,.6f};G.front=170;}}break;
  }
  if(len2(mdl)==0)mdl=G.dir*50;
  talk(m,0,t,fi);talk(o,1,t,fi);m.eyes*=blink(t,.9f);o.eyes*=blink(t,1.7f);
  if(quake>0){V q=V{noise(V{t*17,0,1}),noise(V{t*19,4,2}),0}*.05f*quake;m.hip+=q;o.hip+=q*-.6f;c.shake+=quake;}
- Out om,oo;if(M_){om=actor(*this,MUSTAFA,m);if(ph){M R=orient(om.body.z+Y*.35f);if(i==7||i==3&&!pov(t)||i==14)R=orient(om.body.z*-.2f+Y*.5f+Z);if(i==7)R=orient(Z*-1.f+Y*.2f);phone(*this,om.hand[phh]+Y*.15f+om.body.z*.05f,R);}if(i==7)suitcase(*this,om.hand[1],om.body);if(i==5&&p<=.58f){M B=om.palm[0];bar(WOOD,om.hand[0]-B.z*.02f,om.hand[0]+B.z*.16f,.025f,rgb(0x8d5533));box(METAL,om.hand[0]+B.z*.30f,{.085f,.008f,.14f},rgb(0xc9ccd8),B);}}
+ Out om,oo;if(M_){om=actor(*this,MUSTAFA,m);if(ph){M R=orient(om.body.z+Y*.35f);if(i==7||i==3&&!pov(t)||i==14)R=orient(om.body.z*-.2f+Y*.5f+Z);if(i==7)R=orient(Z*-1.f+Y*.2f);phone(*this,om.hand[phh]+Y*.15f+om.body.z*.05f,R);}if(i==7)suitcase(*this,om.hand[1],om.body);if(i==5){M B=om.palm[0];bar(WOOD,om.hand[0]-B.z*.02f,om.hand[0]+B.z*.16f,.025f,rgb(0x8d5533));box(METAL,om.hand[0]+B.z*.30f,{.085f,.008f,.14f},rgb(0xc9ccd8),B);}}
  if(O_){oo=actor(*this,OMAR,o);if(tea)mug(*this,oo.hand[1]+oo.body*V{-.02f,.05f,.10f},oo.body,rgb(0xffb63d));}
  if(i==1){tg=om.face+V{.36f,.42f,0};ey=om.face+V{-.12f+.05f*wob(t,.7f,0),-.42f+.05f*wob(t,.6f,2),2.55f};fo=om.face;}
  if(i==13){tg=om.face+V{.38f,.36f,0};ey=om.face+V{-.10f+.05f*wob(t,.7f,0),.05f+.04f*wob(t,.6f,2),2.55f};fo=om.face;}
