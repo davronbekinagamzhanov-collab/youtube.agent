@@ -4,7 +4,7 @@
  "engine": "show",
  "gap": 3,
  "music": "m2",
- "tail": 0.7,
+ "tail": 1.8,
  "lines": [
   {
    "who": "omar",
@@ -492,5 +492,10 @@
    "dur": 0.5
   }
  ],
- "pin": "When did you notice the phone? Be honest 👀"
+ "pin": "When did you notice the phone? Be honest 👀",
+ "pause": {
+  "12": 0.45,
+  "13": 0.2,
+  "15": 0.35
+ }
 }
