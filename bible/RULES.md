@@ -35,13 +35,13 @@
 
 ## 5. Очередь тем (тема одна: наука «What if», сюжеты разные)
 Наши данные: физика (медиана 1139) и космос (678) сильнее, деньги и находки (70) убраны. Перед сценарием каждую проверить: tools/critic.py, tools/forecast.py и нет ли такой в episodes/.
-1. What if a teaspoon of neutron star fell in your kitchen?
+1. (снимается, ep051) What if a teaspoon of neutron star fell in your kitchen?
 2. What if a whale-sized lightning rod caught every storm on Earth?
 3. What if Jupiter replaced our Moon?
 4. What if all the rain fell as one giant drop?
 5. What if the elevator to space snapped?
 6. What if one river started flowing uphill?
-7. What if one lightning bolt never stopped?
+7. (снимается, ep050) What if one lightning bolt never stopped?
 8. What if Mount Everest never stopped growing?
 9. What if the ocean had a drain plug?
 10. What if your house was at the bottom of the ocean?
