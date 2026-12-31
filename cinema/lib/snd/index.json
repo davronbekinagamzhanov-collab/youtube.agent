@@ -183,5 +183,521 @@
 "hit": 0.0,
 "len": 0.52,
 "loop": false
+},
+"metal1": {
+"hit": 0.001,
+"len": 0.29,
+"loop": false,
+"real": true
+},
+"metal2": {
+"hit": 0.005,
+"len": 0.36,
+"loop": false,
+"real": true
+},
+"metal3": {
+"hit": 0.005,
+"len": 0.2,
+"loop": false,
+"real": true
+},
+"metal4": {
+"hit": 0.075,
+"len": 0.49,
+"loop": false,
+"real": true
+},
+"metal5": {
+"hit": 0.13,
+"len": 0.26,
+"loop": false,
+"real": true
+},
+"metaltap": {
+"hit": 0.006,
+"len": 0.55,
+"loop": false,
+"real": true
+},
+"stone1": {
+"hit": 0.002,
+"len": 0.24,
+"loop": false,
+"real": true
+},
+"stone2": {
+"hit": 0.005,
+"len": 0.36,
+"loop": false,
+"real": true
+},
+"stone3": {
+"hit": 0.016,
+"len": 0.39,
+"loop": false,
+"real": true
+},
+"wood1": {
+"hit": 0.001,
+"len": 0.31,
+"loop": false,
+"real": true
+},
+"wood2": {
+"hit": 0.01,
+"len": 0.34,
+"loop": false,
+"real": true
+},
+"wood3": {
+"hit": 0.007,
+"len": 0.38,
+"loop": false,
+"real": true
+},
+"woodtap": {
+"hit": 0.079,
+"len": 0.22,
+"loop": false,
+"real": true
+},
+"punch1": {
+"hit": 0.157,
+"len": 0.45,
+"loop": false,
+"real": true
+},
+"punch2": {
+"hit": 0.003,
+"len": 0.45,
+"loop": false,
+"real": true
+},
+"glass1": {
+"hit": 0.081,
+"len": 0.33,
+"loop": false,
+"real": true
+},
+"glass2": {
+"hit": 0.005,
+"len": 0.47,
+"loop": false,
+"real": true
+},
+"glass3": {
+"hit": 0.211,
+"len": 0.37,
+"loop": false,
+"real": true
+},
+"dooropen": {
+"hit": 0.106,
+"len": 0.64,
+"loop": false,
+"real": true
+},
+"doorclose": {
+"hit": 0.196,
+"len": 0.79,
+"loop": false,
+"real": true
+},
+"doorslam": {
+"hit": 0.05,
+"len": 0.36,
+"loop": false,
+"real": true
+},
+"slam1": {
+"hit": 0.042,
+"len": 0.49,
+"loop": false,
+"real": true
+},
+"slam2": {
+"hit": 0.024,
+"len": 0.25,
+"loop": false,
+"real": true
+},
+"slam3": {
+"hit": 0.028,
+"len": 0.43,
+"loop": false,
+"real": true
+},
+"knock": {
+"hit": 0.005,
+"len": 0.19,
+"loop": false,
+"real": true
+},
+"lock": {
+"hit": 0.154,
+"len": 0.26,
+"loop": false,
+"real": true
+},
+"unlock": {
+"hit": 0.079,
+"len": 0.35,
+"loop": false,
+"real": true
+},
+"key": {
+"hit": 0.063,
+"len": 0.57,
+"loop": false,
+"real": true
+},
+"rattle": {
+"hit": 0.035,
+"len": 0.74,
+"loop": false,
+"real": true
+},
+"page": {
+"hit": 0.259,
+"len": 0.93,
+"loop": false,
+"real": true
+},
+"crumple": {
+"hit": 0.05,
+"len": 1.12,
+"loop": false,
+"real": true
+},
+"tear": {
+"hit": 0.354,
+"len": 0.5,
+"loop": false,
+"real": true
+},
+"camera": {
+"hit": 0.211,
+"len": 0.35,
+"loop": false,
+"real": true
+},
+"cloth": {
+"hit": 1.18,
+"len": 1.56,
+"loop": false,
+"real": true
+},
+"coins1": {
+"hit": 0.489,
+"len": 0.72,
+"loop": false,
+"real": true
+},
+"coins2": {
+"hit": 0.248,
+"len": 0.51,
+"loop": false,
+"real": true
+},
+"dishes": {
+"hit": 0.271,
+"len": 0.71,
+"loop": false,
+"real": true
+},
+"cookware": {
+"hit": 0.104,
+"len": 0.23,
+"loop": false,
+"real": true
+},
+"utensils": {
+"hit": 0.146,
+"len": 0.59,
+"loop": false,
+"real": true
+},
+"phonering": {
+"hit": 0.291,
+"len": 1.1,
+"loop": false,
+"real": true
+},
+"bell": {
+"hit": 0.025,
+"len": 1.09,
+"loop": false,
+"real": true
+},
+"plop": {
+"hit": 0.004,
+"len": 0.09,
+"loop": false,
+"real": true
+},
+"splash2": {
+"hit": 0.116,
+"len": 0.57,
+"loop": false,
+"real": true
+},
+"spring1": {
+"hit": 0.005,
+"len": 0.9,
+"loop": false,
+"real": true
+},
+"spring2": {
+"hit": 0.007,
+"len": 0.71,
+"loop": false,
+"real": true
+},
+"squeak": {
+"hit": 0.575,
+"len": 1.12,
+"loop": false,
+"real": true
+},
+"rubsqueak": {
+"hit": 0,
+"len": 6.65,
+"loop": true,
+"real": true
+},
+"footstep": {
+"hit": 0.123,
+"len": 0.27,
+"loop": false,
+"real": true
+},
+"footwet": {
+"hit": 0.154,
+"len": 0.34,
+"loop": false,
+"real": true
+},
+"footwood": {
+"hit": 0.102,
+"len": 0.19,
+"loop": false,
+"real": true
+},
+"swish1": {
+"hit": 0.097,
+"len": 0.41,
+"loop": false,
+"real": true
+},
+"swish2": {
+"hit": 0.075,
+"len": 0.3,
+"loop": false,
+"real": true
+},
+"swish3": {
+"hit": 0.024,
+"len": 0.08,
+"loop": false,
+"real": true
+},
+"airrush": {
+"hit": 0,
+"len": 2.61,
+"loop": true,
+"real": true
+},
+"bubble1": {
+"hit": 0.006,
+"len": 0.2,
+"loop": false,
+"real": true
+},
+"pop1": {
+"hit": 0.005,
+"len": 0.06,
+"loop": false,
+"real": true
+},
+"thunder2": {
+"hit": 0.765,
+"len": 4.2,
+"loop": false,
+"real": true
+},
+"alarm": {
+"hit": 0.851,
+"len": 1.98,
+"loop": false,
+"real": true
+},
+"motor": {
+"hit": 0,
+"len": 7.56,
+"loop": true,
+"real": true
+},
+"pump": {
+"hit": 0,
+"len": 2.11,
+"loop": true,
+"real": true
+},
+"saw": {
+"hit": 0,
+"len": 2.34,
+"loop": true,
+"real": true
+},
+"water": {
+"hit": 0,
+"len": 6.37,
+"loop": true,
+"real": true
+},
+"water2": {
+"hit": 0,
+"len": 1.88,
+"loop": true,
+"real": true
+},
+"rolling": {
+"hit": 0.512,
+"len": 1.06,
+"loop": false,
+"real": true
+},
+"traffic": {
+"hit": 0,
+"len": 8.0,
+"loop": true,
+"real": true
+},
+"crate": {
+"hit": 0.006,
+"len": 0.34,
+"loop": false,
+"real": true
+},
+"drink": {
+"hit": 0.216,
+"len": 0.42,
+"loop": false,
+"real": true
+},
+"velcro": {
+"hit": 0.497,
+"len": 0.94,
+"loop": false,
+"real": true
+},
+"typing": {
+"hit": 0,
+"len": 5.29,
+"loop": true,
+"real": true
+},
+"hammer": {
+"hit": 0.004,
+"len": 0.99,
+"loop": false,
+"real": true
+},
+"grate": {
+"hit": 0.0,
+"len": 1.77,
+"loop": false,
+"real": true
+},
+"badum": {
+"hit": 0.228,
+"len": 2.64,
+"loop": false,
+"real": true
+},
+"wahwah": {
+"hit": 2.022,
+"len": 3.82,
+"loop": false,
+"real": true
+},
+"scratch": {
+"hit": 0.146,
+"len": 0.8,
+"loop": false,
+"real": true
+},
+"drumroll": {
+"hit": 0.005,
+"len": 6.23,
+"loop": false,
+"real": true
+},
+"applause": {
+"hit": 0,
+"len": 5.83,
+"loop": true,
+"real": true
+},
+"claps": {
+"hit": 0,
+"len": 4.64,
+"loop": true,
+"real": true
+},
+"register": {
+"hit": 0.971,
+"len": 1.88,
+"loop": false,
+"real": true
+},
+"cork": {
+"hit": 0.005,
+"len": 0.42,
+"loop": false,
+"real": true
+},
+"wrong": {
+"hit": 0.002,
+"len": 0.28,
+"loop": false,
+"real": true
+},
+"snap": {
+"hit": 0.039,
+"len": 0.09,
+"loop": false,
+"real": true
+},
+"cymbal": {
+"hit": 0.003,
+"len": 2.2,
+"loop": false,
+"real": true
+},
+"sparkle": {
+"hit": 1.369,
+"len": 2.47,
+"loop": false,
+"real": true
+},
+"shutter": {
+"hit": 0.16,
+"len": 0.24,
+"loop": false,
+"real": true
+},
+"cartoonpop": {
+"hit": 0.707,
+"len": 3.02,
+"loop": false,
+"real": true
+},
+"ding2": {
+"hit": 1.304,
+"len": 2.49,
+"loop": false,
+"real": true
 }
 }

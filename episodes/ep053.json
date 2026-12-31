@@ -1,0 +1,492 @@
+{
+ "title": "What if the ocean had a plug? 🌊",
+ "search": "what if the ocean had a drain plug pulled",
+ "engine": "show",
+ "gap": 3,
+ "music": "m2",
+ "tail": 0.7,
+ "lines": [
+  {
+   "who": "omar",
+   "text": "What if the ocean had a plug?"
+  },
+  {
+   "who": "mustafa",
+   "text": "My phone fell in! Pull it!"
+  },
+  {
+   "who": "omar",
+   "text": "The ocean is over two miles deep. So the water drops... and drops."
+  },
+  {
+   "who": "mustafa",
+   "text": "The beach is gone! No, wait. It's EVERYWHERE!"
+  },
+  {
+   "who": "omar",
+   "text": "Every ship on Earth lies down for a nap."
+  },
+  {
+   "who": "mustafa",
+   "text": "Focus! Phone!"
+  },
+  {
+   "who": "omar",
+   "text": "The longest mountains on the planet were hiding down here."
+  },
+  {
+   "who": "mustafa",
+   "text": "It's ringing! I hear it!"
+  },
+  {
+   "who": "omar",
+   "text": "The last puddle sits in the deepest trench. Almost seven miles down."
+  },
+  {
+   "who": "mustafa",
+   "text": "Got it! It still works!"
+  },
+  {
+   "who": "omar",
+   "text": "But no ocean, no rain. The clouds just run out."
+  },
+  {
+   "who": "mustafa",
+   "text": "Okay! Put the plug back!"
+  },
+  {
+   "who": "omar",
+   "text": "The plug is fine. The water's gone."
+  },
+  {
+   "who": "mustafa",
+   "text": "So who's calling me?"
+  },
+  {
+   "who": "omar",
+   "text": "Me. It's in your hand. You've been filming the whole time."
+  },
+  {
+   "who": "mustafa",
+   "text": "Oh. Oh no."
+  },
+  {
+   "who": "omar",
+   "text": "So... who's under the drain?"
+  }
+ ],
+ "places": [
+  "sea_surface",
+  "sea_surface",
+  "cliff_shelf",
+  "endless_beach",
+  "ship_graveyard",
+  "ship_graveyard",
+  "mid_ridge",
+  "trench_edge",
+  "trench_down",
+  "trench_puddle",
+  "dry_planet",
+  "trench_plug",
+  "trench_plug",
+  "face_close",
+  "reveal",
+  "reveal",
+  "under_drain"
+ ],
+ "board": [
+  {
+   "line": 0,
+   "show": "Кадр 0: Мустафа в лодке уже тянет огромную цепь от пробки, вода встала горбом. ВЕСЬ ролик идёт через экран телефона (REC), на это никто не обращает внимания."
+  },
+  {
+   "line": 1,
+   "show": "Рывок. Пробка вылетает, лодку закручивает в воронку. Камера в центре воронки."
+  },
+  {
+   "line": 2,
+   "show": "Лодка едет вниз вдоль мокрой стены, мимо проносятся рыбы, якорь, дорожный знак. Шкала глубины бежит."
+  },
+  {
+   "line": 3,
+   "show": "Песок до горизонта. Старик-отдыхающий с шезлонгом идёт к воде и всё не дойдёт (мем в глубине кадра)."
+  },
+  {
+   "line": 4,
+   "show": "Огромные корабли по очереди ложатся на бок, как домино. Последний прихлопывает указатель «HARBOR»."
+  },
+  {
+   "line": 5,
+   "show": "Он бежит между кораблями, отодвигает осьминога, роется. Осьминог роется вместе с ним."
+  },
+  {
+   "line": 6,
+   "show": "Камера взлетает над хребтом, он тянется за край Земли, солнце впервые светит на него."
+  },
+  {
+   "line": 7,
+   "show": "Звонок эхом из чёрной щели. Мустафа прижимает ухо к камню."
+  },
+  {
+   "line": 8,
+   "show": "Он съезжает в темноту, фонарь ловит глаза рыбы. Внизу одна лужа и что-то светится."
+  },
+  {
+   "line": 9,
+   "show": "Ложная победа: он поднимает светящееся над головой. Зритель видит: это удильщик, рыба с фонариком. Она тоже удивлена."
+  },
+  {
+   "line": 10,
+   "show": "Последнее облачко хлопает, как пузырь. Зелёные холмы желтеют волной до горизонта."
+  },
+  {
+   "line": 11,
+   "show": "Он втыкает пробку, она пищит. Из дыры доносится плеск, далеко."
+  },
+  {
+   "line": 12,
+   "show": "Оба смотрят в дыру. Долгая пауза. Снова звонок, очень близко."
+  },
+  {
+   "line": 13,
+   "show": "Крупно лицо, смотрит прямо в камеру. На экране вылезает входящий вызов: OMAR."
+  },
+  {
+   "line": 14,
+   "show": "Камера впервые отрывается от руки: он всю дорогу держал телефон и снимал. Экран REC виден со стороны."
+  },
+  {
+   "line": 15,
+   "show": "Он смотрит на телефон. На телефон смотрит рыба."
+  },
+  {
+   "line": 16,
+   "show": "Самое большое зрелище: с другой стороны весь океан падает с неба в чью-то ванну. Человек в ванне держит крошечную пробку. Склейка на первый кадр: рука тянет цепь."
+  }
+ ],
+ "sfx": [
+  {
+   "s": "lib:waves",
+   "line": 0,
+   "plus": 0,
+   "v": 0.25,
+   "dur": 2.2
+  },
+  {
+   "s": "lib:metal4",
+   "line": 0,
+   "plus": 0.3,
+   "v": 0.4
+  },
+  {
+   "s": "lib:drag",
+   "line": 0,
+   "plus": 0.9,
+   "v": 0.35
+  },
+  {
+   "s": "lib:cork",
+   "line": 1,
+   "plus": 0.9,
+   "v": 0.6
+  },
+  {
+   "s": "lib:splash",
+   "line": 1,
+   "plus": 1.0,
+   "v": 0.4
+  },
+  {
+   "s": "lib:water",
+   "line": 1,
+   "plus": 1.0,
+   "v": 0.3,
+   "dur": 1.6
+  },
+  {
+   "s": "lib:water2",
+   "line": 2,
+   "plus": 0.1,
+   "v": 0.3,
+   "dur": 2.8
+  },
+  {
+   "s": "lib:whoosh",
+   "line": 2,
+   "plus": 1.6,
+   "v": 0.3
+  },
+  {
+   "s": "lib:metal2",
+   "line": 2,
+   "plus": 2.3,
+   "v": 0.3
+  },
+  {
+   "s": "lib:scratch",
+   "line": 3,
+   "plus": 0.3,
+   "v": 0.3
+  },
+  {
+   "s": "lib:wind",
+   "line": 3,
+   "plus": 0.4,
+   "v": 0.2,
+   "dur": 2.0
+  },
+  {
+   "s": "lib:metal1",
+   "line": 4,
+   "plus": 0.4,
+   "v": 0.45
+  },
+  {
+   "s": "lib:boom",
+   "line": 4,
+   "plus": 0.8,
+   "v": 0.45
+  },
+  {
+   "s": "lib:metal5",
+   "line": 4,
+   "plus": 1.3,
+   "v": 0.45
+  },
+  {
+   "s": "lib:boom",
+   "line": 4,
+   "plus": 1.8,
+   "v": 0.5
+  },
+  {
+   "s": "lib:run",
+   "line": 5,
+   "plus": 0.1,
+   "v": 0.35
+  },
+  {
+   "s": "lib:footwet",
+   "line": 5,
+   "plus": 0.6,
+   "v": 0.35
+  },
+  {
+   "s": "lib:squeak",
+   "line": 5,
+   "plus": 0.9,
+   "v": 0.2
+  },
+  {
+   "s": "lib:whoosh",
+   "line": 6,
+   "plus": 0.1,
+   "v": 0.35
+  },
+  {
+   "s": "lib:shimmer",
+   "line": 6,
+   "plus": 1.2,
+   "v": 0.25
+  },
+  {
+   "s": "lib:phonering",
+   "line": 7,
+   "plus": 0.2,
+   "v": 0.5
+  },
+  {
+   "s": "lib:phonering",
+   "line": 7,
+   "plus": 1.3,
+   "v": 0.35
+  },
+  {
+   "s": "lib:drone",
+   "line": 8,
+   "plus": 0,
+   "v": 0.25,
+   "dur": 3.4
+  },
+  {
+   "s": "lib:stone2",
+   "line": 8,
+   "plus": 0.8,
+   "v": 0.3
+  },
+  {
+   "s": "lib:plop",
+   "line": 8,
+   "plus": 2.6,
+   "v": 0.4
+  },
+  {
+   "s": "lib:riser",
+   "line": 9,
+   "plus": 0,
+   "v": 0.3
+  },
+  {
+   "s": "lib:sparkle",
+   "line": 9,
+   "plus": 0.5,
+   "v": 0.3
+  },
+  {
+   "s": "lib:pop1",
+   "line": 10,
+   "plus": 1.2,
+   "v": 0.5
+  },
+  {
+   "s": "lib:gust",
+   "line": 10,
+   "plus": 1.4,
+   "v": 0.4
+  },
+  {
+   "s": "lib:squeak",
+   "line": 11,
+   "plus": 0.4,
+   "v": 0.35
+  },
+  {
+   "s": "lib:thump",
+   "line": 11,
+   "plus": 0.9,
+   "v": 0.5
+  },
+  {
+   "s": "lib:water",
+   "line": 12,
+   "plus": 0.2,
+   "v": 0.12,
+   "dur": 1.5
+  },
+  {
+   "s": "lib:phonering",
+   "line": 12,
+   "plus": 1.9,
+   "v": 0.55
+  },
+  {
+   "s": "lib:phonering",
+   "line": 13,
+   "plus": 0.3,
+   "v": 0.55
+  },
+  {
+   "s": "lib:heart",
+   "line": 13,
+   "plus": 0.8,
+   "v": 0.35
+  },
+  {
+   "s": "lib:scratch",
+   "line": 14,
+   "plus": 0.1,
+   "v": 0.45
+  },
+  {
+   "s": "lib:snap",
+   "line": 14,
+   "plus": 1.3,
+   "v": 0.4
+  },
+  {
+   "s": "lib:badum",
+   "line": 14,
+   "plus": 2.6,
+   "v": 0.35
+  },
+  {
+   "s": "lib:wahwah",
+   "line": 15,
+   "plus": 0.2,
+   "v": 0.3
+  },
+  {
+   "s": "lib:bigboom",
+   "line": 16,
+   "plus": 0.6,
+   "v": 0.6
+  },
+  {
+   "s": "lib:splash",
+   "line": 16,
+   "plus": 0.9,
+   "v": 0.5
+  },
+  {
+   "s": "lib:water",
+   "line": 16,
+   "plus": 0.9,
+   "v": 0.4,
+   "dur": 1.8
+  },
+  {
+   "s": "lib:cork",
+   "line": 16,
+   "plus": 2.0,
+   "v": 0.4
+  }
+ ],
+ "chain": [
+  "телефон упал: выдернуть пробку",
+  "вода ушла, корабли легли",
+  "звонит из самой глубокой впадины",
+  "достал, но это рыба",
+  "без океана нет дождя",
+  "пробка на месте, а воды уже нет",
+  "телефон был в руке"
+ ],
+ "story": {
+  "goal": "достать телефон со дна океана",
+  "rival": "океан: чем меньше воды, тем хуже; рыба с фонариком",
+  "fake_win": "поднимает светящийся «телефон» над головой",
+  "fall": "облака кончились, вода не возвращается",
+  "biggest": "весь океан падает в чужую ванну",
+  "callback": "последний кадр: рука тянет цепь пробки, как в первом"
+ },
+ "twists": [
+  "светится не телефон, а рыба",
+  "телефон всё время был в руке, им и снимали",
+  "океан вылился кому-то в ванну"
+ ],
+ "twist": "весь ролик снят на тот самый «утонувший» телефон",
+ "gag": "зритель видит экран REC с первой секунды и может догадаться раньше Мустафы: повод для комментариев и пересмотра",
+ "title_check": "один предмет: океан; одно изменение: у него есть пробка",
+ "phone": [
+  {
+   "line": 0,
+   "clock": 0,
+   "batt": 61
+  }
+ ],
+ "sources": [
+  "oceanexplorer.noaa.gov/facts/ocean-depth.html: средняя глубина 3 682 м (12 080 футов), Challenger Deep 10 935 м (35 876 футов)",
+  "what-if.xkcd.com/53: срединно-океанический хребет самая длинная горная цепь; корабли на дне",
+  "worldatlas.com/oceans what-would-we-find-if-we-drained-the-oceans: без океана почти нет дождя",
+  "science.howstuffworks.com what-if-oceans-disappeared: без океана суша становится пустыней"
+ ],
+ "honest": "Правда: глубины, хребет, дождь. Выдумка: пробка, скорость, рыба-телефон",
+ "overlays": [
+  {
+   "line": 2,
+   "at": 0.15,
+   "to": 1,
+   "x": 540,
+   "y": 360,
+   "style": "N",
+   "text": "12,080 ft"
+  }
+ ],
+ "silence": [
+  {
+   "line": 12,
+   "plus": 1.35,
+   "dur": 0.5
+  }
+ ],
+ "pin": "When did you notice the phone? Be honest 👀"
+}

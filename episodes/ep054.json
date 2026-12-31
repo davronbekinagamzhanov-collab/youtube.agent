@@ -1,0 +1,470 @@
+{
+ "title": "What if a whole storm fell as one drop? ☔",
+ "search": "what if storm fell as one giant raindrop",
+ "engine": "show",
+ "gap": 3,
+ "music": "m2",
+ "tail": 0.7,
+ "lines": [
+  {
+   "who": "omar",
+   "text": "What if a whole storm fell as one drop?"
+  },
+  {
+   "who": "mustafa",
+   "text": "Storm's coming! I spent everything on umbrellas!"
+  },
+  {
+   "who": "omar",
+   "text": "But not one drop falls. It's all going into one."
+  },
+  {
+   "who": "mustafa",
+   "text": "Umbrellas! Half price!"
+  },
+  {
+   "who": "omar",
+   "text": "By noon, it's more than half a mile wide."
+  },
+  {
+   "who": "mustafa",
+   "text": "Big drop? Big umbrella!"
+  },
+  {
+   "who": "omar",
+   "text": "The whole town pays to stand under it."
+  },
+  {
+   "who": "mustafa",
+   "text": "I'm rich!"
+  },
+  {
+   "who": "omar",
+   "text": "Then it lets go. Hundreds of millions of tons."
+  },
+  {
+   "who": "omar",
+   "text": "It hits at four hundred and fifty miles an hour."
+  },
+  {
+   "who": "mustafa",
+   "text": "My umbrella says WATERPROOF!"
+  },
+  {
+   "who": "omar",
+   "text": "Waterproof. Not ocean-proof."
+  },
+  {
+   "who": "mustafa",
+   "text": "We're... floating?"
+  },
+  {
+   "who": "omar",
+   "text": "An upside-down umbrella is a boat."
+  },
+  {
+   "who": "mustafa",
+   "text": "Boat rides! Double price!"
+  },
+  {
+   "who": "omar",
+   "text": "Then the sun comes out. Now everybody wants an umbrella."
+  },
+  {
+   "who": "mustafa",
+   "text": "I only have ONE!"
+  }
+ ],
+ "places": [
+  "town_square",
+  "umbrella_shop",
+  "sky_drop",
+  "umbrella_shop",
+  "town_shadow",
+  "sewing_roof",
+  "under_umbrella",
+  "under_umbrella",
+  "sky_drop_fall",
+  "impact",
+  "under_umbrella_close",
+  "impact_wide",
+  "flood",
+  "flood_wide",
+  "flood_close",
+  "flood_sun",
+  "flood_sun_wide"
+ ],
+ "board": [
+  {
+   "line": 0,
+   "show": "Кадр 0: шар воды размером с гору висит над городом, внутри молния. Камера летит вниз сквозь него к лавке с зонтами."
+  },
+  {
+   "line": 1,
+   "show": "Лавка завалена зонтами до крыши, Мустафа выворачивает пустые карманы. Моль вылетает."
+  },
+  {
+   "line": 2,
+   "show": "Капли с крыш, луж и даже из стакана Омара летят ВВЕРХ и сливаются в шар."
+  },
+  {
+   "line": 3,
+   "show": "Сухая площадь, покупателей нет. Голубь смотрит на ценник и уходит."
+  },
+  {
+   "line": 4,
+   "show": "Тень шара ползёт по городу, гаснут окна, люди поднимают головы. Мэр роняет мороженое."
+  },
+  {
+   "line": 5,
+   "show": "Быстрый монтаж в одном полёте: тысяча зонтов сшита в один над всей площадью. Он хлопает рукояткой."
+  },
+  {
+   "line": 6,
+   "show": "Толпа под куполом, монеты сыплются в шапку. Омар в стороне молча надевает спасательный жилет."
+  },
+  {
+   "line": 7,
+   "show": "Ложная победа: он купается в монетах. Одна монета повисает в воздухе. Все смотрят вверх."
+  },
+  {
+   "line": 8,
+   "show": "Полная тишина. Шар отрывается. Камера на его нижней кромке падает вместе с ним."
+  },
+  {
+   "line": 9,
+   "show": "Шкала скорости. Воздух под каплей светится, крыши прижимает."
+  },
+  {
+   "line": 10,
+   "show": "Крупно: он показывает на бирку. Бирка отклеивается."
+  },
+  {
+   "line": 11,
+   "show": "Самое большое зрелище: удар, стена воды выше башен, гигантский зонт выворачивается наизнанку с хлопком."
+  },
+  {
+   "line": 12,
+   "show": "Тишина. Вывернутый зонт качается на воде, внутри весь город, мокрый и целый. Голубь за рулём."
+  },
+  {
+   "line": 13,
+   "show": "Облёт: ручка зонта как мачта, вокруг торчат верхушки крыш."
+  },
+  {
+   "line": 14,
+   "show": "Он тут же переворачивает ценник. Все молча на него смотрят."
+  },
+  {
+   "line": 15,
+   "show": "Жара, все щурятся и тянут к нему деньги. Очередь до горизонта."
+  },
+  {
+   "line": 16,
+   "show": "Отъезд: единственный зонт под ногами у всего города. Он тянет его, и все падают в воду. Одна капля взлетает вверх к новому шару: первый кадр."
+  }
+ ],
+ "sfx": [
+  {
+   "s": "lib:thunder2",
+   "line": 0,
+   "plus": 0,
+   "v": 0.45
+  },
+  {
+   "s": "lib:drone",
+   "line": 0,
+   "plus": 0,
+   "v": 0.25,
+   "dur": 2.4
+  },
+  {
+   "s": "lib:bell",
+   "line": 1,
+   "plus": 0.1,
+   "v": 0.35
+  },
+  {
+   "s": "lib:cloth",
+   "line": 1,
+   "plus": 1.2,
+   "v": 0.4
+  },
+  {
+   "s": "lib:coins2",
+   "line": 1,
+   "plus": 1.9,
+   "v": 0.3
+  },
+  {
+   "s": "lib:bubble1",
+   "line": 2,
+   "plus": 0.3,
+   "v": 0.4
+  },
+  {
+   "s": "lib:bubble1",
+   "line": 2,
+   "plus": 0.9,
+   "v": 0.4
+  },
+  {
+   "s": "lib:plop",
+   "line": 2,
+   "plus": 1.5,
+   "v": 0.45
+  },
+  {
+   "s": "lib:wind",
+   "line": 3,
+   "plus": 0,
+   "v": 0.2,
+   "dur": 1.8
+  },
+  {
+   "s": "lib:footstep",
+   "line": 3,
+   "plus": 1.2,
+   "v": 0.35
+  },
+  {
+   "s": "lib:hum",
+   "line": 4,
+   "plus": 0.1,
+   "v": 0.3,
+   "dur": 2.6
+  },
+  {
+   "s": "lib:plop",
+   "line": 4,
+   "plus": 2.0,
+   "v": 0.4
+  },
+  {
+   "s": "lib:swish1",
+   "line": 5,
+   "plus": 0.1,
+   "v": 0.4
+  },
+  {
+   "s": "lib:swish2",
+   "line": 5,
+   "plus": 0.4,
+   "v": 0.4
+  },
+  {
+   "s": "lib:cloth",
+   "line": 5,
+   "plus": 0.7,
+   "v": 0.4
+  },
+  {
+   "s": "lib:hammer",
+   "line": 5,
+   "plus": 1.3,
+   "v": 0.45
+  },
+  {
+   "s": "lib:coins1",
+   "line": 6,
+   "plus": 0.4,
+   "v": 0.45
+  },
+  {
+   "s": "lib:register",
+   "line": 6,
+   "plus": 1.1,
+   "v": 0.45
+  },
+  {
+   "s": "lib:claps",
+   "line": 6,
+   "plus": 0.3,
+   "v": 0.18,
+   "dur": 2.0
+  },
+  {
+   "s": "lib:coins2",
+   "line": 7,
+   "plus": 0.2,
+   "v": 0.45
+  },
+  {
+   "s": "lib:riser",
+   "line": 7,
+   "plus": 0.4,
+   "v": 0.35
+  },
+  {
+   "s": "lib:snap",
+   "line": 8,
+   "plus": 0.5,
+   "v": 0.5
+  },
+  {
+   "s": "lib:wind",
+   "line": 8,
+   "plus": 1.1,
+   "v": 0.45,
+   "dur": 2.4
+  },
+  {
+   "s": "lib:fire",
+   "line": 9,
+   "plus": 1.0,
+   "v": 0.3,
+   "dur": 1.6
+  },
+  {
+   "s": "lib:riser",
+   "line": 9,
+   "plus": 0.8,
+   "v": 0.4
+  },
+  {
+   "s": "lib:velcro",
+   "line": 10,
+   "plus": 1.1,
+   "v": 0.4
+  },
+  {
+   "s": "lib:bigboom",
+   "line": 11,
+   "plus": 0.9,
+   "v": 0.65
+  },
+  {
+   "s": "lib:splash",
+   "line": 11,
+   "plus": 1.0,
+   "v": 0.55
+  },
+  {
+   "s": "lib:cloth",
+   "line": 11,
+   "plus": 1.3,
+   "v": 0.5
+  },
+  {
+   "s": "lib:waves",
+   "line": 12,
+   "plus": 0,
+   "v": 0.3,
+   "dur": 1.8
+  },
+  {
+   "s": "lib:wood2",
+   "line": 12,
+   "plus": 0.9,
+   "v": 0.35
+  },
+  {
+   "s": "lib:whoosh",
+   "line": 13,
+   "plus": 0.1,
+   "v": 0.3
+  },
+  {
+   "s": "lib:bell",
+   "line": 13,
+   "plus": 1.3,
+   "v": 0.35
+  },
+  {
+   "s": "lib:register",
+   "line": 14,
+   "plus": 0.6,
+   "v": 0.45
+  },
+  {
+   "s": "lib:scratch",
+   "line": 14,
+   "plus": 1.3,
+   "v": 0.3
+  },
+  {
+   "s": "lib:sparkle",
+   "line": 15,
+   "plus": 0.3,
+   "v": 0.3
+  },
+  {
+   "s": "lib:coins1",
+   "line": 15,
+   "plus": 1.7,
+   "v": 0.4
+  },
+  {
+   "s": "lib:cork",
+   "line": 16,
+   "plus": 0.6,
+   "v": 0.45
+  },
+  {
+   "s": "lib:splash2",
+   "line": 16,
+   "plus": 0.9,
+   "v": 0.5
+  },
+  {
+   "s": "lib:wahwah",
+   "line": 16,
+   "plus": 1.2,
+   "v": 0.3
+  }
+ ],
+ "chain": [
+  "купил тысячу зонтов, а дождь не идёт",
+  "вся вода собралась в один шар",
+  "сшил один огромный зонт и собрал деньги",
+  "шар отпустило",
+  "зонт вывернуло, он стал лодкой",
+  "вышло солнце, зонты нужны всем, а зонт один"
+ ],
+ "story": {
+  "goal": "продать тысячу зонтов, в них все его деньги",
+  "rival": "погода; Омар молча готовит спасательный жилет",
+  "fake_win": "весь город платит, чтобы стоять под зонтом",
+  "fall": "капля срывается вниз",
+  "biggest": "удар: стена воды и вывернутый зонт",
+  "callback": "капля летит вверх, над городом снова растёт шар"
+ },
+ "twists": [
+  "вывернутый зонт спасает весь город",
+  "теперь зонты нужны от солнца",
+  "продавать нечего: все зонты сшиты в один, на котором они стоят"
+ ],
+ "twist": "он разорился на зонтах, хотя они понадобились всем",
+ "gag": "ценник: половина цены, двойная цена, продавать нечего. Второй слой: голубь",
+ "title_check": "один предмет: дождь; одно изменение: вся вода в одной капле",
+ "sources": [
+  "what-if.xkcd.com/12: вода одной бури собирается в шар больше километра, образуется в паре километров над землёй",
+  "kottke.org/12/09 (пересказ xkcd): у земли более 200 м/с, 450 миль в час; воздух под каплей раскаляется",
+  "sciencefocus.com, thought experiment: одна капля вместо дождя, скорость и удар"
+ ],
+ "honest": "Правда: размер, скорость, горячий воздух. Выдумка: зонт выдержал. В жизни не выдержал бы никто, поэтому это мультфильм",
+ "overlays": [
+  {
+   "line": 9,
+   "at": 0.15,
+   "to": 1,
+   "x": 540,
+   "y": 360,
+   "style": "N",
+   "text": "450 mph"
+  }
+ ],
+ "silence": [
+  {
+   "line": 8,
+   "plus": 0.1,
+   "dur": 0.45
+  },
+  {
+   "line": 11,
+   "plus": 0.5,
+   "dur": 0.35
+  }
+ ],
+ "pin": "Umbrella or boat: what would YOU sell him? ☔🚤"
+}

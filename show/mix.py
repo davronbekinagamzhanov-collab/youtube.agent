@@ -55,9 +55,9 @@ def put(b,x,t,g):
 at=lambda o:S[o["line"]]+o.get("at",0)*D[o["line"]]+o.get("plus",0)
 voice=np.zeros(N)
 for i in range(len(D)): put(voice,load(f"{aud}/{i}.wav"),S[i],1.0)
-fx=np.zeros(N)
+fx=np.zeros(N);bed=np.zeros(N)   # fx = blows, bed = long background sounds (dur)
 for o in E["sfx"]:
-    if o["s"].startswith("lib:"):x,h=lib(o);put(fx,x,at(o)-h,o.get("v",.3))
+    if o["s"].startswith("lib:"):x,h=lib(o);put(bed if o.get("dur") else fx,x,at(o)-h,o.get("v",.3))
     else:put(fx,SFX[o["s"]](),at(o),o.get("v",.3))
 m=load(f"{root}/music/{E.get('music','m2')}.mp3");m=np.resize(m[int(E.get('music_from',0)*SR):],N)
 z=E.get("zone")   # part of the film where the world is "switched off": music goes under water
@@ -69,9 +69,21 @@ else: hum=np.zeros(N)
 room=lp(noise(N/SR+.01)[:N],500)*.012
 env=np.sqrt(np.convolve(voice**2,np.ones(4800)/4800,"same"));duck=1/(1+7*env/(env.max()+1e-9)*1.3)
 for o in E.get("silence",[]): # everything stops before the blow: {"line":11,"at":1,"dur":.5}
-    a=int(at(o)*SR);b=min(N,a+int(o["dur"]*SR));w=np.ones(N);k=int(.06*SR);w[a:b]=.02;w[max(0,a-k):a]=np.linspace(1,.02,a-max(0,a-k));m=m*w;room=room*w;hum=hum*w;fx[:b]*=w[:b]
-mix=voice*.95+m/(np.sqrt((m**2).mean())+1e-9)*.065*duck+hum+room+fx
-mix=np.tanh(mix*1.05)
+    a=int(at(o)*SR);b=min(N,a+int(o["dur"]*SR));w=np.ones(N);k=int(.06*SR);w[a:b]=.02;w[max(0,a-k):a]=np.linspace(1,.02,a-max(0,a-k));m=m*w;room=room*w;hum=hum*w;bed=bed*w;fx[:b]*=w[:b]
+# speech stays on top (leaders: background 14-19 dB under the voice). Beds and music go down under words, blows only half as much, pauses stay loud
+soft=m/(np.sqrt((m**2).mean())+1e-9)*.065*duck+hum+room+bed;TG=E.get("under",15)
+talk=np.clip(np.convolve((env>.12*env.max()).astype(float),np.ones(9600)/9600,"same")*1.6,0,1);W=talk>.9
+rms=lambda x:np.sqrt((x[W]**2).mean())+1e-9
+gap=20*np.log10(rms(voice*.95)/rms(soft+fx));lo=.02;hi=1.0
+g=1.0
+for _ in range(24):
+    g=(hi+lo)/2 if _ else 1.0
+    r=20*np.log10(rms(voice*.95)/rms(soft*g+fx*np.sqrt(g)))
+    if _==0 and r>=TG:break
+    if _:lo,hi=(g,hi) if r>TG else (lo,g)
+g=max(g,.1);soft=soft*(1-talk+talk*g);fx=fx*(1-talk+talk*np.sqrt(g))
+print(f"voice over background: was {gap:.1f} dB, now {20*np.log10(rms(voice*.95)/rms(soft+fx)):.1f} dB (target {TG})")
+mix=np.tanh((voice*.95+soft+fx)*1.05)
 open("/tmp/mix.f32","wb").write(mix.astype(np.float32).tobytes())
 subprocess.run(["ffmpeg","-y","-loglevel","error","-f","f32le","-ar",str(SR),"-ac","1","-i","/tmp/mix.f32","-af","loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000","-ac","2",out],check=True)
 print("sound ok")

@@ -1,0 +1,87 @@
+Real recordings, CC0 1.0 (free for monetised video, no credit needed). Packs: SoundBook (krillinai), SoundKit (soundza).
+metal1: qubodup, https://opengameart.org/content/impact, CC0
+metal2: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+metal3: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+metal4: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+metal5: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+metaltap: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+stone1: qubodup, https://opengameart.org/content/impact, CC0
+stone2: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+stone3: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+wood1: qubodup, https://opengameart.org/content/impact, CC0
+wood2: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+wood3: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+woodtap: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+punch1: qubodup, https://opengameart.org/content/impact, CC0
+punch2: qubodup, https://opengameart.org/content/impact, CC0
+glass1: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+glass2: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+glass3: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+dooropen: qubodup, https://opengameart.org/content/door-open-door-close-set, CC0
+doorclose: qubodup, https://opengameart.org/content/door-open-door-close-set, CC0
+doorslam: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+slam1: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+slam2: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+slam3: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+knock: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+lock: Cough-E, https://opengameart.org/content/door-lock-sounds, CC0
+unlock: Cough-E, https://opengameart.org/content/door-lock-sounds, CC0
+key: OwlishMedia, https://opengameart.org/content/202-more-sound-effects, CC0
+rattle: Cough-E, https://opengameart.org/content/door-lock-sounds, CC0
+page: StarNinjas, https://opengameart.org/content/10-book-page-flips, CC0
+crumple: Luckius, https://opengameart.org/content/various-paper-sound-effects, CC0
+tear: Luckius, https://opengameart.org/content/various-paper-sound-effects, CC0
+camera: OwlishMedia, https://opengameart.org/content/202-more-sound-effects, CC0
+cloth: OwlishMedia, https://opengameart.org/content/202-more-sound-effects, CC0
+coins1: OwlishMedia, https://opengameart.org/content/202-more-sound-effects, CC0
+coins2: OwlishMedia, https://opengameart.org/content/202-more-sound-effects, CC0
+dishes: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+cookware: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+utensils: OwlishMedia, https://opengameart.org/content/202-more-sound-effects, CC0
+phonering: OwlishMedia, https://opengameart.org/content/202-more-sound-effects, CC0
+bell: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+plop: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+splash2: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+spring1: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+spring2: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+squeak: OwlishMedia, https://opengameart.org/content/202-more-sound-effects, CC0
+rubsqueak: OwlishMedia, https://opengameart.org/content/202-more-sound-effects, CC0
+footstep: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+footwet: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+footwood: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+swish1: qubodup, https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes, CC0
+swish2: qubodup, https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes, CC0
+swish3: artisticdude, https://opengameart.org/content/swishes-sound-pack, CC0
+airrush: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+bubble1: wubitog, https://opengameart.org/content/3-pop-sounds, CC0
+pop1: cogitollc, https://opengameart.org/content/pop-sounds, CC0
+thunder2: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+alarm: rubberduck, https://opengameart.org/content/30-cc0-sfx-loops, CC0
+motor: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+pump: rubberduck, https://opengameart.org/content/30-cc0-sfx-loops, CC0
+saw: rubberduck, https://opengameart.org/content/30-cc0-sfx-loops, CC0
+water: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+water2: rubberduck, https://opengameart.org/content/30-cc0-sfx-loops, CC0
+rolling: rubberduck, https://opengameart.org/content/30-cc0-sfx-loops, CC0
+traffic: rubberduck, https://opengameart.org/content/100-cc0-sfx-2, CC0
+crate: rubberduck, https://opengameart.org/content/100-cc0-sfx, CC0
+drink: OwlishMedia, https://opengameart.org/content/202-more-sound-effects, CC0
+velcro: OwlishMedia, https://opengameart.org/content/202-more-sound-effects, CC0
+typing: unicaegames, https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes, CC0
+hammer: SoundKit by Soundza, metal-hammer-hit-1, CC0
+grate: SoundKit by Soundza, metallic-grate-hit, CC0
+badum: SoundKit by Soundza, bah-dum-tss-sting, CC0
+wahwah: SoundKit by Soundza, horn-fail-wah-wah-low, CC0
+scratch: SoundKit by Soundza, vinyl-scratch, CC0
+drumroll: SoundKit by Soundza, snare-drumroll, CC0
+applause: SoundKit by Soundza, stadium-crowd-applause, CC0
+claps: SoundKit by Soundza, crowd-clapping, CC0
+register: SoundKit by Soundza, cash-register-closing, CC0
+cork: SoundKit by Soundza, champagne-cork-pop, CC0
+wrong: SoundKit by Soundza, wrong-answer-buzzer, CC0
+snap: SoundKit by Soundza, finger-snap, CC0
+cymbal: SoundKit by Soundza, long-crash-cymbal, CC0
+sparkle: SoundKit by Soundza, big-sparkle-26, CC0
+shutter: SoundKit by Soundza, camera-shutter-snap, CC0
+cartoonpop: SoundKit by Soundza, cartoon-pop, CC0
+ding2: SoundKit by Soundza, microwave-ding, CC0

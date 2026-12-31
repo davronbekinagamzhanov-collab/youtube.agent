@@ -12,12 +12,15 @@ for f in glob.glob("scout/20*.json"):
         if isinstance(r, dict) and "ratio" in r: S[r["id"]] = r
 near = sorted(((len(W(title) & W(r["title"])), r["ratio"], r) for r in S.values()), key=lambda x: (-x[0], -x[1])); near = [r for n, _, r in near if n][:3]
 T = " ".join(L).lower()
+try: FR = json.load(open(f"scout/fresh/{ep}.json"))
+except FileNotFoundError: FR = {}
 P = [("название начинается с What if / How", 10, bool(re.match(r"\W*(what if|how )", title))),
      ("один понятный предмет, название до 9 слов", 10, len(re.findall(r"\w+", title)) <= 9),
-     ("спрос: похожая тема уже залетала у маленьких каналов", 20, bool(near) and near[0]["ratio"] >= 100),
-     ("цепочка: 4 или больше проблем подряд", 20, len(E.get("chain", [])) >= 4),
+     ("спрос есть, но тему не заездили (сторож fresh.py)", 20, FR.get("verdict") in ("свободно", "спрос есть") if FR else bool(near) and near[0]["ratio"] >= 100),
+     ("цепочка: 4 или больше проблем подряд", 10, len(E.get("chain", [])) >= 4),
      ("в тексте есть числа для сравнения", 10, bool(re.search(r"\d|hundred|thousand|million|billion|miles|degrees|times", T))),
-     ("неожиданный финал", 15, bool(E.get("twist"))),
+     ("неожиданный финал и 3 поворота", 15, bool(E.get("twist")) and (ep < "ep052" or len(E.get("twists", [])) >= 3)),
+     ("цель, соперник и ложная победа", 10, ep < "ep052" or all(E.get("story", {}).get(k) for k in ("goal", "rival", "fake_win"))),
      ("шутка, которую захочется написать в комментарии", 10, bool(E.get("gag"))),
      ("проверенный факт", 5, bool(E.get("sources")))]
 s = sum(p for _, p, ok in P if ok)

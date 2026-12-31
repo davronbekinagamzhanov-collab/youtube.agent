@@ -5,7 +5,7 @@ ep = sys.argv[1]; E = json.load(open(f"episodes/{ep}.json")); L = [l["text"] for
 words = lambda s: re.findall(r"[a-z']+", s.lower()); n = sum(len(words(x)) for x in L)
 if len(words(L[0])) > 12: bad.append(f"хук длинный: {len(words(L[0]))} слов, нужно до 12")
 if re.match(r"\W*(hi|hello|hey|welcome|today|in this video)\b", L[0].lower()): bad.append("начало с приветствия или вступления")
-if not 45 <= n <= 110: bad.append(f"слов {n}, нужно 45–110 (около 20–40 секунд)")
+if not 45 <= n <= 170: bad.append(f"слов {n}, нужно 45–170 (около 20–65 секунд)")
 if not E.get("sources"): bad.append("нет источника факта")
 if re.search(r"\bpart\s*\d", E["title"].lower()): bad.append("«Part» в названии: у нас такие ролики проваливаются")
 P = E.get("places", []); 
@@ -16,6 +16,21 @@ if not E.get("twist"): bad.append("нет поворота (поле twist)")
 if not re.match(r"\W*(what if|how )", E["title"].lower()): bad.append("название должно начинаться с What if или How: ниша одна")
 if len(E.get("chain", [])) < 4: bad.append("chain: минимум 4 проблемы, каждая рождается из прошлого решения")
 if re.search(r"\b(marvel|roblox|gta|minecraft|fortnite|disney|pixar|spider-?man|batman|goku|naruto|religio\w*|sex\w*|suicid\w*|president)\b", " ".join(L + [E["title"]]).lower()): bad.append("чужой бренд или запретная тема")
+ST = E.get("story", {})   # с 31.12.2026: история, а не урок
+for k, why in {"goal": "чего герой хочет и что поставил на кон", "rival": "кто мешает или смеётся", "fake_win": "момент, когда кажется, что всё получилось", "fall": "как всё рушится", "biggest": "самое большое зрелище, ближе к концу", "callback": "чем последняя сцена возвращает к первой"}.items():
+    if ep >= "ep052" and not ST.get(k): bad.append(f"story.{k}: нет ({why})")
+if ep >= "ep052" and len(E.get("twists", [])) < 3: bad.append("twists: нужно 3 поворота подряд, каждый удивляет")
+if ep >= "ep052" and len(E.get("sfx", [])) < len(L): bad.append(f"звуков {len(E.get('sfx', []))}: нужно хотя бы по одному на реплику, на само действие")
+snd = json.load(open("cinema/lib/snd/index.json"))
+for o in E.get("sfx", []):
+    if o["s"].startswith("lib:") and o["s"][4:] not in snd: bad.append(f"нет такого звука: {o['s']}")
+    if not 0 <= o["line"] < len(L): bad.append(f"звук на несуществующей реплике: {o}")
+if re.search(r"^\W*(how .* (work|works|made)|the science|the truth|everything about)", E["title"].lower()): bad.append("название-урок: такие у лидеров собирают в 30–100 раз меньше")
+try:
+    F = json.load(open(f"scout/fresh/{ep}.json"))
+    if F["verdict"] == "заезжено": bad.append(f"тему уже сняли многие: {F['same']} похожих, середина {F['median']:.0f} просмотров")
+except FileNotFoundError:
+    if ep >= "ep052": warn.append(f"запусти сторожа тем: fresh.yml, eps={ep}")
 prev = [f for f in sorted(glob.glob("episodes/ep*.json")) if ep not in f]
 for f in prev:
     O = json.load(open(f)); 

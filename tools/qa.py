@@ -5,7 +5,7 @@ sh=lambda c:subprocess.run(c,capture_output=True)
 i=json.loads(sh(['ffprobe','-v','error','-show_streams','-show_format','-of','json',F]).stdout);v=[s for s in i['streams'] if s['codec_type']=='video'];a=[s for s in i['streams'] if s['codec_type']=='audio'];D=float(i['format']['duration'])
 if not v or (v[0]['width'],v[0]['height'])!=(1080,1920):bad.append('размер не 1080x1920')
 if not a:bad.append('нет звука')
-if not 20<=D<=60:bad.append(f'длина {D:.1f} с, нужно 20–60')
+if not 20<=D<=75:bad.append(f'длина {D:.1f} с, нужно 20–75')
 r=sh(['ffmpeg','-hide_banner','-i',F,'-af','ebur128=peak=true,silencedetect=n=-45dB:d=1.5','-f','null','-']).stderr.decode()
 q=re.findall(r'I:\s+(-?[\d.]+) LUFS',r);L=float(q[-1]) if q else -99
 if a and not -16.5<=L<=-12:bad.append(f'громкость {L} LUFS, нужно около -14')
@@ -19,4 +19,7 @@ if mx>45:bad.append(f'картинка стоит {mx/30:.1f} с')
 cuts=[int(s*30) for s in P.get('start',[])];j=[(int(k+1),round(float(d[k]),1)) for k in np.argsort(-d)[:40] if d[k]>28 and not any(abs(k+1-c)<4 for c in cuts)]
 if j:warn.append(f'резкие смены не на репликах, посмотреть глазами: {j}')
 if x[:3].mean()<18:warn.append('первый кадр тёмный')
+import os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from pace import pace,notes
+pr=pace(F);warn+=notes(pr);print('живость',{k:round(v,1) for k,v in pr.items()})
 print('КОНТРОЛЁР:',f'{D:.1f} с, {L} LUFS, кадров {len(x)}');[print('БРАК',b) for b in bad];[print('смотреть',w) for w in warn];sys.exit(bool(bad))

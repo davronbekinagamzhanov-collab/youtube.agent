@@ -1,0 +1,441 @@
+{
+ "title": "What if Mount Everest never stopped growing? 🏔️",
+ "search": "what if everest never stopped growing",
+ "engine": "show",
+ "gap": 3,
+ "music": "m2",
+ "tail": 0.7,
+ "lines": [
+  {
+   "who": "omar",
+   "text": "What if Mount Everest never stopped growing?"
+  },
+  {
+   "who": "mustafa",
+   "text": "Race you to the top! Loser washes the dishes. Forever!"
+  },
+  {
+   "who": "omar",
+   "text": "He runs. I sit down and make tea."
+  },
+  {
+   "who": "mustafa",
+   "text": "Ha! He already quit!"
+  },
+  {
+   "who": "omar",
+   "text": "He climbs all day. But the top is farther away than this morning."
+  },
+  {
+   "who": "mustafa",
+   "text": "Stop growing! I can see the flag!"
+  },
+  {
+   "who": "omar",
+   "text": "Above twenty-six thousand feet, there isn't enough air to survive."
+  },
+  {
+   "who": "mustafa",
+   "text": "One... more... step!"
+  },
+  {
+   "who": "omar",
+   "text": "One step from the flag, the mountain groans."
+  },
+  {
+   "who": "mustafa",
+   "text": "That was my stomach."
+  },
+  {
+   "who": "omar",
+   "text": "No. Rock is only so strong. Pile it too high, and the bottom goes soft."
+  },
+  {
+   "who": "mustafa",
+   "text": "Why is the sky going UP?!"
+  },
+  {
+   "who": "omar",
+   "text": "The top of the world sinks for miles, and stops right next to my chair."
+  },
+  {
+   "who": "omar",
+   "text": "One step. I win."
+  },
+  {
+   "who": "mustafa",
+   "text": "I climbed for a week!"
+  },
+  {
+   "who": "omar",
+   "text": "And the dishes? They never stopped growing either."
+  }
+ ],
+ "places": [
+  "valley_day",
+  "base_camp",
+  "base_camp",
+  "cliff_low",
+  "cliff_high",
+  "ridge_storm",
+  "death_zone",
+  "summit",
+  "summit",
+  "summit_close",
+  "inside_mountain",
+  "summit_fall",
+  "base_camp_flat",
+  "base_camp_flat",
+  "base_camp_flat",
+  "dish_mountain"
+ ],
+ "board": [
+  {
+   "line": 0,
+   "show": "Кадр 0: вершина уже рвётся вверх сквозь облака, камни летят на зрителя. Камера падает с вершины вниз к двум крошечным героям у подножия (один полёт)."
+  },
+  {
+   "line": 1,
+   "show": "Мустафа тычет ледорубом в гору, за ним стол с башней грязных тарелок. Тарелка сползает и разбивается."
+  },
+  {
+   "line": 2,
+   "show": "Мустафа срывается, снег из-под ног в камеру. Омар спокойно раскладывает стул, ставит чайник. Камера облетает стул."
+  },
+  {
+   "line": 3,
+   "show": "Мустафа висит на стене, оглядывается вниз и смеётся. Внизу крошечный стул и пар от чая."
+  },
+  {
+   "line": 4,
+   "show": "Солнце пролетает по небу за 2 секунды, тени бегут. Мустафа лезет, а скала едет вверх мимо него, как эскалатор."
+  },
+  {
+   "line": 5,
+   "show": "Он кричит на гору и грозит ей кулаком. Флаг на вершине уезжает вверх, маленький мемный кадр: гора «пожимает» снежным плечом (лавина с плеча)."
+  },
+  {
+   "line": 6,
+   "show": "Наезд на маску: дыхание, иней на очках. Шкала высоты бежит вверх. Небо темнеет до синего."
+  },
+  {
+   "line": 7,
+   "show": "Ложная победа: рука в варежке в сантиметре от флага. Время замедляется, музыка замирает."
+  },
+  {
+   "line": 8,
+   "show": "Полная тишина, потом низкий стон. Снег на вершине дрожит, флаг наклоняется."
+  },
+  {
+   "line": 9,
+   "show": "Крупно лицо: виноватая улыбка, смотрит на живот. За спиной по скале ползёт трещина."
+  },
+  {
+   "line": 10,
+   "show": "Камера ныряет в трещину сквозь гору до корня: камень внизу светится и течёт, как мёд. Рядом тесто на столе Омара оседает так же."
+  },
+  {
+   "line": 11,
+   "show": "Вершина проваливается вниз вместе с ним, облака летят вверх, шапка взлетает. Камера падает рядом."
+  },
+  {
+   "line": 12,
+   "show": "Самое большое зрелище: Эверест расплывается, волна снега катится на Омара и замирает у носка его ботинка. Чай даже не дрогнул. Одна снежинка падает в чашку."
+  },
+  {
+   "line": 13,
+   "show": "Омар с чашкой делает один шаг и встаёт на вершину. Флаг падает ему в руку."
+  },
+  {
+   "line": 14,
+   "show": "Мустафа высовывается из сугроба вверх ногами, маска набекрень."
+  },
+  {
+   "line": 15,
+   "show": "Камера отъезжает: за Мустафой гора посуды выше облаков, на вершине флажок. Кадр точь-в-точь как первый. Верхняя тарелка срывается на зрителя, склейка в начало."
+  }
+ ],
+ "sfx": [
+  {
+   "s": "lib:quake",
+   "line": 0,
+   "plus": 0,
+   "v": 0.45
+  },
+  {
+   "s": "lib:rubble",
+   "line": 0,
+   "plus": 0.3,
+   "v": 0.3
+  },
+  {
+   "s": "lib:whoosh",
+   "line": 0,
+   "plus": 0.8,
+   "v": 0.3
+  },
+  {
+   "s": "lib:dishes",
+   "line": 1,
+   "plus": 0.4,
+   "v": 0.35
+  },
+  {
+   "s": "lib:plates",
+   "line": 1,
+   "plus": 1.9,
+   "v": 0.3
+  },
+  {
+   "s": "lib:run",
+   "line": 2,
+   "plus": 0.1,
+   "v": 0.35
+  },
+  {
+   "s": "lib:wood2",
+   "line": 2,
+   "plus": 1.0,
+   "v": 0.3
+  },
+  {
+   "s": "lib:pour",
+   "line": 2,
+   "plus": 1.5,
+   "v": 0.3
+  },
+  {
+   "s": "lib:hammer",
+   "line": 3,
+   "plus": 0.1,
+   "v": 0.35
+  },
+  {
+   "s": "lib:hammer",
+   "line": 3,
+   "plus": 0.7,
+   "v": 0.3
+  },
+  {
+   "s": "lib:wind",
+   "line": 4,
+   "plus": 0,
+   "v": 0.22,
+   "dur": 3.4
+  },
+  {
+   "s": "lib:stone2",
+   "line": 4,
+   "plus": 0.6,
+   "v": 0.3
+  },
+  {
+   "s": "lib:stone3",
+   "line": 4,
+   "plus": 1.3,
+   "v": 0.3
+  },
+  {
+   "s": "lib:stone2",
+   "line": 4,
+   "plus": 2.0,
+   "v": 0.3
+  },
+  {
+   "s": "lib:gust",
+   "line": 5,
+   "plus": 0.1,
+   "v": 0.35
+  },
+  {
+   "s": "lib:rubble",
+   "line": 5,
+   "plus": 0.8,
+   "v": 0.3
+  },
+  {
+   "s": "lib:heart",
+   "line": 6,
+   "plus": 0.2,
+   "v": 0.35
+  },
+  {
+   "s": "lib:heart",
+   "line": 6,
+   "plus": 1.2,
+   "v": 0.35
+  },
+  {
+   "s": "lib:steam",
+   "line": 6,
+   "plus": 0.7,
+   "v": 0.25
+  },
+  {
+   "s": "lib:riser",
+   "line": 7,
+   "plus": 0.2,
+   "v": 0.35
+  },
+  {
+   "s": "lib:footstep",
+   "line": 7,
+   "plus": 0.9,
+   "v": 0.3
+  },
+  {
+   "s": "lib:quake",
+   "line": 8,
+   "plus": 1.2,
+   "v": 0.55
+  },
+  {
+   "s": "lib:crack",
+   "line": 9,
+   "plus": 0.7,
+   "v": 0.45
+  },
+  {
+   "s": "lib:whoosh",
+   "line": 10,
+   "plus": 0,
+   "v": 0.35
+  },
+  {
+   "s": "lib:drone",
+   "line": 10,
+   "plus": 0.5,
+   "v": 0.25,
+   "dur": 3.0
+  },
+  {
+   "s": "lib:bubbles",
+   "line": 10,
+   "plus": 1.8,
+   "v": 0.3
+  },
+  {
+   "s": "lib:rubble",
+   "line": 11,
+   "plus": 0,
+   "v": 0.45
+  },
+  {
+   "s": "lib:wind",
+   "line": 11,
+   "plus": 0,
+   "v": 0.35,
+   "dur": 1.6
+  },
+  {
+   "s": "lib:spring1",
+   "line": 11,
+   "plus": 0.6,
+   "v": 0.25
+  },
+  {
+   "s": "lib:bigboom",
+   "line": 12,
+   "plus": 0.2,
+   "v": 0.6
+  },
+  {
+   "s": "lib:quake",
+   "line": 12,
+   "plus": 0.3,
+   "v": 0.4
+  },
+  {
+   "s": "lib:plop",
+   "line": 12,
+   "plus": 3.3,
+   "v": 0.4
+  },
+  {
+   "s": "lib:footstep",
+   "line": 13,
+   "plus": 0.2,
+   "v": 0.45
+  },
+  {
+   "s": "lib:badum",
+   "line": 13,
+   "plus": 0.9,
+   "v": 0.35
+  },
+  {
+   "s": "lib:cork",
+   "line": 14,
+   "plus": 0.1,
+   "v": 0.35
+  },
+  {
+   "s": "lib:dishes",
+   "line": 15,
+   "plus": 0.8,
+   "v": 0.4
+  },
+  {
+   "s": "lib:plates",
+   "line": 15,
+   "plus": 1.6,
+   "v": 0.4
+  },
+  {
+   "s": "lib:wahwah",
+   "line": 15,
+   "plus": 2.1,
+   "v": 0.25
+  }
+ ],
+ "chain": [
+  "гонка: кто первый наверху",
+  "гора растёт быстрее, чем он лезет",
+  "наверху нет воздуха",
+  "у самого флага гора не держит свой вес",
+  "вершина тонет и приезжает к Омару",
+  "проигравшему досталась гора посуды"
+ ],
+ "story": {
+  "goal": "первым взять флаг, проигравший вечно моет посуду",
+  "rival": "Омар: садится пить чай, будто сдался",
+  "fake_win": "рука Мустафы в сантиметре от флага",
+  "fall": "низ горы размяк, вершина поехала вниз",
+  "biggest": "Эверест расплывается и останавливается у стула Омара",
+  "callback": "последняя гора в кадре такая же, как первая, только из тарелок"
+ },
+ "twists": [
+  "верх убегает от того, кто лезет",
+  "гора сама привозит вершину тому, кто сидел",
+  "посуда тоже «никогда не перестаёт расти»"
+ ],
+ "twist": "выиграл тот, кто не сделал ни шага вверх",
+ "gag": "посуда: с первой угрозы до горы из тарелок. Второй слой: Омар ни разу не ставит чашку",
+ "title_check": "один предмет: Эверест; одно изменение: не перестаёт расти",
+ "sources": [
+  "livescience.com/whats-the-highest-a-mountain-can-grow-on-earth: гора оседает под своим весом, как тесто; выше Эвереста примерно на милю ещё возможно",
+  "sciencenorway.no 2095509: под тяжёлой горой кора нагревается, размягчается и растекается",
+  "pressreader The Post 30.06.2014 (J. Campbell): высоту ограничивает прочность камня внизу",
+  "en.wikipedia.org/wiki/Death_zone и sciencealert.com: выше 26 000 футов кислорода не хватает, чтобы долго жить"
+ ],
+ "honest": "Правда: предел высоты и размягчение корня, нехватка воздуха. Преувеличение: скорость. В жизни это миллионы лет",
+ "overlays": [
+  {
+   "line": 6,
+   "at": 0.15,
+   "to": 1,
+   "x": 540,
+   "y": 360,
+   "style": "N",
+   "text": "26,000 ft"
+  }
+ ],
+ "silence": [
+  {
+   "line": 8,
+   "plus": 0.7,
+   "dur": 0.45
+  }
+ ],
+ "pin": "What should never stop growing next? Best idea becomes the next video 👇"
+}
