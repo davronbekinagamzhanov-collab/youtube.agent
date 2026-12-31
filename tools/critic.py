@@ -30,6 +30,7 @@ if re.search(r"^\W*(how .* (work|works|made)|the science|the truth|everything ab
 try:
     F = json.load(open(f"scout/fresh/{ep}.json"))
     if F["verdict"] == "заезжено": bad.append(f"тему уже сняли многие: {F['same']} похожих, середина {F['median']:.0f} просмотров")
+    elif F.get("idea", 0) >= 12: warn.append(f"саму идею снимали многие ({F['idea']} шт., середина {F['idea_median']:.0f}): держись на своём сюжете, в первом кадре герой и его цель")
 except FileNotFoundError:
     if ep >= "ep052": warn.append(f"запусти сторожа тем: fresh.yml, eps={ep}")
 prev = [f for f in sorted(glob.glob("episodes/ep*.json")) if ep not in f]

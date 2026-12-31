@@ -438,7 +438,7 @@
  "gag": "ценник: половина цены, двойная цена, продавать нечего. Второй слой: голубь",
  "object": [
   "umbrella",
-  "raindrop|one drop|giant drop"
+  "one .{0,8}drop|giant .{0,6}drop|raindrop"
  ],
  "title_check": "один предмет: дождь; одно изменение: вся вода в одной капле",
  "sources": [
