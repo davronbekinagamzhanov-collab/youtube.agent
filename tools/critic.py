@@ -13,7 +13,8 @@ if len(set(P)) < 3: bad.append("нужно минимум 3 разных мес�
 if len(P) != len(L): bad.append(f"places должно быть по одному на реплику: {len(P)} из {len(L)}")
 if not E.get("gag"): bad.append("нет шутки серии (поле gag)")
 if not E.get("twist"): bad.append("нет поворота (поле twist)")
-if not re.match(r"\W*(what if|how )", E["title"].lower()): bad.append("название должно начинаться с What if или How: ниша одна")
+if not re.match(r"\W*(what if|how |why |he |she |they |my friend |mustafa |omar )", E["title"].lower()): bad.append("название: герой и его безумный поступок (He Drained the Ocean to Find His Phone), либо What if / Why")
+if ep >= "ep052" and not E.get("object"): bad.append("object: слова-предметы для сторожа тем, например [\"ocean|sea\",\"phone\"]")
 if len(E.get("chain", [])) < 4: bad.append("chain: минимум 4 проблемы, каждая рождается из прошлого решения")
 if re.search(r"\b(marvel|roblox|gta|minecraft|fortnite|disney|pixar|spider-?man|batman|goku|naruto|religio\w*|sex\w*|suicid\w*|president)\b", " ".join(L + [E["title"]]).lower()): bad.append("чужой бренд или запретная тема")
 ST = E.get("story", {})   # с 31.12.2026: история, а не урок
