@@ -1,0 +1,127 @@
+{
+ "title": "What if one lightning bolt never stopped? ⚡",
+ "engine": "show",
+ "gap": 3,
+ "music": "m2",
+ "tail": 0.6,
+ "lines": [
+  {
+   "who": "omar",
+   "text": "What if one lightning bolt never stopped?"
+  },
+  {
+   "who": "mustafa",
+   "text": "Free power! I'm plugging in the farm!"
+  },
+  {
+   "who": "omar",
+   "text": "It's five times hotter than the Sun's surface."
+  },
+  {
+   "who": "mustafa",
+   "text": "My plug is soup."
+  },
+  {
+   "who": "omar",
+   "text": "And under it, sand is melting into glass."
+  },
+  {
+   "who": "mustafa",
+   "text": "Uh, why is it snowing?"
+  },
+  {
+   "who": "omar",
+   "text": "That's not snow. That's your cornfield."
+  },
+  {
+   "who": "mustafa",
+   "text": "Free popcorn! I love this bolt!"
+  },
+  {
+   "who": "omar",
+   "text": "But the thunder never stops either!"
+  },
+  {
+   "who": "mustafa",
+   "text": "What? I can't hear you!"
+  },
+  {
+   "who": "omar",
+   "text": "It's turning the air into fertilizer!"
+  },
+  {
+   "who": "mustafa",
+   "text": "A furry lizard?!"
+  },
+  {
+   "who": "omar",
+   "text": "Fertilizer! And the rain brings it down."
+  },
+  {
+   "who": "mustafa",
+   "text": "Where's my house?"
+  },
+  {
+   "who": "omar",
+   "text": "Somewhere in your free jungle."
+  },
+  {
+   "who": "mustafa",
+   "text": "Furry lizard!"
+  },
+  {
+   "who": "omar",
+   "text": "So, what should never stop next?"
+  }
+ ],
+ "places": [
+  "farm",
+  "farm",
+  "bolt_close",
+  "farm",
+  "underground",
+  "porch",
+  "cornfield",
+  "porch",
+  "farmhouse",
+  "porch",
+  "cloud",
+  "porch",
+  "rain_field",
+  "jungle",
+  "jungle_top",
+  "jungle",
+  "jungle"
+ ],
+ "chain": [
+  "Мустафа хочет бесплатный ток, но вилка плавится",
+  "жар уходит в землю: песок становится стеклом",
+  "жар доходит до поля: кукуруза превращается в попкорн, он падает как снег",
+  "попкорн радует, но гром не смолкает: стёкла вылетают, Мустафа ничего не слышит",
+  "молния делает из воздуха удобрение, дождь приносит его вниз",
+  "ферма зарастает джунглями и дом пропадает"
+ ],
+ "gag": "Мустафа оглох от грома и вместо «fertilizer» слышит «furry lizard». В финале мохнатая ящерица (в кукурузных волосах) правда выходит из джунглей. Второй слой: всё «free»: ток, попкорн, джунгли",
+ "twist": "хотел бесплатное электричество, получил бесплатные джунгли, а мохнатая ящерица оказалась настоящей",
+ "title_check": "один предмет: молния; одно изменение: не гаснет",
+ "sources": [
+  "weather.gov/safety/lightning-temperature (NWS): воздух в канале молнии до 50 000 °F, в 5 раз горячее поверхности Солнца",
+  "geology.utah.gov, Fulgurites: молния плавит песок в стеклянные трубки",
+  "nature.com/articles/srep30586: образование фульгуритов, энергия удара",
+  "walkingmountains.org, How Lightning Feeds Plants: молния связывает азот воздуха, дождь приносит нитраты в почву",
+  "weather.gov/safety/lightning-science-thunder (NWS): гром это ударная волна от резко нагретого воздуха"
+ ],
+ "honest": "Факты: температура, стекло, гром, азот. Преувеличение ради шутки: скорость роста джунглей и ящерица",
+ "sfx": [],
+ "overlays": [
+  {
+   "line": 2,
+   "at": 0.18,
+   "to": 1,
+   "x": 540,
+   "y": 360,
+   "style": "N",
+   "text": "50,000°F"
+  }
+ ]
+}
