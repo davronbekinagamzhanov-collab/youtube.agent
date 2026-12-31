@@ -1,0 +1,121 @@
+{
+ "title": "What if a teaspoon of neutron star fell in your kitchen? 🥄",
+ "engine": "show",
+ "gap": 3,
+ "music": "m2",
+ "tail": 0.6,
+ "pause": {
+  "11": 0.62,
+  "6": 0.2
+ },
+ "lines": [
+  {
+   "who": "omar",
+   "text": "What if a teaspoon of neutron star fell in your kitchen?"
+  },
+  {
+   "who": "mustafa",
+   "text": "Ooh, sugar! I'm making tea."
+  },
+  {
+   "who": "omar",
+   "text": "That sugar weighs as much as Mount Everest."
+  },
+  {
+   "who": "mustafa",
+   "text": "Nonsense! I'll just... lift it!"
+  },
+  {
+   "who": "omar",
+   "text": "And up close, it pulls harder than Earth."
+  },
+  {
+   "who": "mustafa",
+   "text": "My fridge is attacking me!"
+  },
+  {
+   "who": "omar",
+   "text": "But your floor gives up first."
+  },
+  {
+   "who": "mustafa",
+   "text": "It's gone! We're safe!"
+  },
+  {
+   "who": "omar",
+   "text": "No. It's falling through solid rock."
+  },
+  {
+   "who": "mustafa",
+   "text": "Then I'll plug the hole!"
+  },
+  {
+   "who": "omar",
+   "text": "But nothing is squeezing it anymore. So it explodes."
+  },
+  {
+   "who": "mustafa",
+   "text": "Explodes how much?"
+  },
+  {
+   "who": "omar",
+   "text": "Like three thousand dinosaur asteroids. At once."
+  },
+  {
+   "who": "mustafa",
+   "text": "I only wanted sugar."
+  },
+  {
+   "who": "omar",
+   "text": "One spoon or two? What falls in your kitchen next?"
+  }
+ ],
+ "places": [
+  "kitchen_night",
+  "kitchen_table",
+  "scale_everest",
+  "kitchen_table",
+  "kitchen_pull",
+  "kitchen_fridge",
+  "kitchen_floor",
+  "hole_view",
+  "underground",
+  "kitchen_hole",
+  "deep_cave",
+  "kitchen_quiet",
+  "space_earth",
+  "space_kitchen",
+  "space_kitchen"
+ ],
+ "chain": [
+  "Мустафа думает, что это сахар для чая, но ложка весит как Эверест",
+  "поднять нельзя, зато она сама тянет к себе всю кухню и холодильник",
+  "пол не выдерживает: ложка проваливается сквозь дом и камень",
+  "Мустафа затыкает дыру крышкой, но без тяжести звезды вещество больше ничто не сжимает",
+  "оно взрывается, и кухня пьёт чай в космосе"
+ ],
+ "gag": "Мустафа всё время думает, что это сахар к чаю. Финал: «I only wanted sugar», а Омар спрашивает: «One spoon or two?»",
+ "twist": "дыру заткнули крышкой от кастрюли, а через секунду кухня уже летит в космосе, и сверху падает вторая ложка",
+ "title_check": "один предмет: чайная ложка нейтронной звезды; одно изменение: она на обычной кухне",
+ "sources": [
+  "science.nasa.gov, What's Inside a Dead Star: чайная ложка нейтронной звезды весит как Эверест",
+  "science.nasa.gov, Neutron Stars Are Weird: кубик сахара такого вещества около 1 млрд тонн",
+  "astronomy.com, Ask Astro 08.2018: без тяжести звезды вещество резко расширится, гигантский взрыв, испарит заметный кусок планеты",
+  "gizmodo.com 5805244: распад нейтронов даёт около 10^27 Дж",
+  "pubs.aip.org Physics Today 77(8) 54: удар Чикшулуб 3×10^23 Дж. 10^27 / 3×10^23 ≈ 3300",
+  "наш расчёт: масса 2×10^12 кг, на расстоянии 1 м притяжение G·m/r² ≈ 133 м/с², в 13 раз сильнее земного"
+ ],
+ "honest": "Допущение ради сюжета: настоящее вещество взорвалось бы сразу, у нас оно сначала держится вместе несколько секунд",
+ "sfx": [],
+ "overlays": [
+  {
+   "line": 2,
+   "at": 0.42,
+   "to": 1,
+   "x": 540,
+   "y": 330,
+   "style": "N",
+   "text": "1,000,000,000 t"
+  }
+ ]
+}
