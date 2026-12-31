@@ -11,6 +11,8 @@
 **Места:** `nightTown` `splitTown` `beach`+`sea` `mountain` `kitchenRoom` `island` (космос). **Вещи:** table plate lidPot fridge kettle scales peak umbrella boat floatHouse suitcase phone mug pan egg tomato spoon remote blob.
 **Герои (внешность не менять):** `feel(поза,"happy|proud|calm|fear|shock|sad|angry|think")`, `walk run jump panic hold point shrug tumble lie`, прохожие `crew`. Поворот головы и тела только плавно: `mix` и `s(a,b,p)`.
 **Звуки в JSON:** `{"s":"lib:имя","line":0,"plus":0.5,"v":0.3}`, удар звука сам попадает в нужный момент; `dur` для фоновых. Имена: snd/index.json. Тишина перед ударом: `"silence":[{"line":11,"plus":1,"dur":0.5}]`.
+**Настоящие записи (86, CC0, источники snd/SOURCES.txt), брать первыми:** металл metal1–5 metaltap hammer grate, дерево wood1–3 woodtap crate, камень stone1–3, стекло glass1–3, дверь dooropen doorclose doorslam knock lock unlock key rattle, удары slam1–3 punch1–2, посуда dishes cookware utensils, шаги footstep footwet footwood, вода splash2 plop water water2 pump bubble1 drink, бумага и ткань page crumple tear cloth velcro, монеты coins1–2 register, разное camera shutter phonering bell alarm spring1–2 squeak swish1–3 airrush rolling saw motor traffic typing thunder2 cork pop1 snap ding2 sparkle cymbal, мемы wahwah badum scratch drumroll applause claps wrong cartoonpop.
+**Громкость фона** mix.py держит сам на 15 дБ ниже голоса, поле `under` меняет.
 **Экран телефона:** `"phone":[{"line":1,"clock":1,"batt":84}]` в JSON.
 **12 приёмов картинки:** небо с облаками, вода, отражения, рельеф, мягкие тени, частицы, свет в воздухе, цвет (из разборов), и ещё четыре, которые выбрал режиссёр: дымка вдали, размытие по глубине, свечение, просвет материала (кожа, лёд, стекло).
 
