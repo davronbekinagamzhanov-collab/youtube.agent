@@ -1,0 +1,187 @@
+{
+"bass": {
+"hit": 0.0,
+"len": 1.69,
+"loop": false
+},
+"beam": {
+"hit": 0.0,
+"len": 3.0,
+"loop": true
+},
+"bigboom": {
+"hit": 0.0,
+"len": 4.0,
+"loop": false
+},
+"boom": {
+"hit": 0.0,
+"len": 2.88,
+"loop": false
+},
+"bubbles": {
+"hit": 0.0,
+"len": 0.89,
+"loop": true
+},
+"crack": {
+"hit": 0.0,
+"len": 0.49,
+"loop": false
+},
+"drag": {
+"hit": 0.363,
+"len": 0.63,
+"loop": false
+},
+"drone": {
+"hit": 0.0,
+"len": 6.0,
+"loop": true
+},
+"fire": {
+"hit": 0.0,
+"len": 5.0,
+"loop": true
+},
+"floor": {
+"hit": 0.0,
+"len": 0.54,
+"loop": false
+},
+"glass": {
+"hit": 0.043,
+"len": 0.78,
+"loop": false
+},
+"gust": {
+"hit": 0.0,
+"len": 6.0,
+"loop": true
+},
+"heart": {
+"hit": 0.0,
+"len": 3.06,
+"loop": true
+},
+"hit": {
+"hit": 0.027,
+"len": 0.24,
+"loop": false
+},
+"hum": {
+"hit": 0.0,
+"len": 1.28,
+"loop": true
+},
+"ice": {
+"hit": 0.229,
+"len": 0.82,
+"loop": false
+},
+"lid": {
+"hit": 0.3,
+"len": 1.39,
+"loop": false
+},
+"night": {
+"hit": 0.0,
+"len": 5.0,
+"loop": true
+},
+"pans": {
+"hit": 0.027,
+"len": 1.05,
+"loop": false
+},
+"plates": {
+"hit": 0.069,
+"len": 1.36,
+"loop": false
+},
+"pour": {
+"hit": 0,
+"len": 4.86,
+"loop": false
+},
+"quake": {
+"hit": 0.0,
+"len": 4.0,
+"loop": true
+},
+"rain": {
+"hit": 0.0,
+"len": 5.0,
+"loop": true
+},
+"riser": {
+"hit": 2.859,
+"len": 3.9,
+"loop": false
+},
+"rubble": {
+"hit": 0.8,
+"len": 3.59,
+"loop": false
+},
+"run": {
+"hit": 0.0,
+"len": 0.53,
+"loop": false
+},
+"shimmer": {
+"hit": 0,
+"len": 6.0,
+"loop": false
+},
+"slam": {
+"hit": 0.096,
+"len": 0.29,
+"loop": false
+},
+"splash": {
+"hit": 0.0,
+"len": 1.54,
+"loop": false
+},
+"spoon": {
+"hit": 0,
+"len": 2.07,
+"loop": false
+},
+"steam": {
+"hit": 0,
+"len": 4.5,
+"loop": false
+},
+"thump": {
+"hit": 0.0,
+"len": 0.09,
+"loop": false
+},
+"thunder": {
+"hit": 0.45,
+"len": 4.5,
+"loop": false
+},
+"waves": {
+"hit": 0.0,
+"len": 5.0,
+"loop": true
+},
+"whoosh": {
+"hit": 0.016,
+"len": 0.31,
+"loop": false
+},
+"wind": {
+"hit": 0.0,
+"len": 5.0,
+"loop": true
+},
+"zap": {
+"hit": 0.0,
+"len": 0.52,
+"loop": false
+}
+}

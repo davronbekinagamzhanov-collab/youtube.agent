@@ -1,0 +1,1 @@
+Sounds rendered in code by earshot (github.com/Leonxlnx/earshot, MIT). Models learned from public domain recordings, no recording is copied. hit = second of the blow, found with librosa.

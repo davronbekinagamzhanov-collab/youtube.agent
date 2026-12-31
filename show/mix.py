@@ -41,6 +41,13 @@ def beep(): t=T(.10);return nrm(np.sin(2*np.pi*1760*t)*np.minimum(1,t*300)*np.mi
 def rumble(): t=T(2.6);return nrm(lp(noise(2.6),70)*(1+.5*np.sin(2*np.pi*7*t))*np.minimum(1,t*6)*np.minimum(1,(2.6-t)*1.6)+.25*lp(noise(2.6),260)*np.exp(-t*1.4))
 def swoop(): return whoosh(2.2,420)
 SFX=dict(beep=beep,rumble=rumble,swoop=swoop,bell=bell,rush=rush,buckle=buckle,click=click,powerdown=powerdown,powerup=powerup,whoosh=whoosh,flip=flip,boing=boing,floaty=floaty,fwump=fwump,thud=thud,clang=clang,crack=crack,splat=splat,crash=crash,ding=ding,pop=pop,swim=swim,riser=riser)
+LB=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../cinema/lib/snd");LI=json.load(open(f"{LB}/index.json")) if os.path.exists(f"{LB}/index.json") else {}
+def lib(o): # "lib:name": library sound, its blow lands exactly on the moment. dur = length for loops, fade in/out
+    n=o["s"][4:];x=load(f"{LB}/{n}.ogg");h=LI[n]["hit"];d=o.get("dur")
+    if d:
+        L=int(d*SR);x=np.resize(x,L) if len(x)<L else x[:L];k=min(L//3,int(.25*SR));x=x.copy();x[:k]*=np.linspace(0,1,k);x[-k:]*=np.linspace(1,0,k);h=0
+    if o.get("pitch"):q=o["pitch"];x=np.interp(np.arange(0,len(x),q),np.arange(len(x)),x);h/=q
+    return x,h
 def put(b,x,t,g):
     i=int(t*SR)
     if i<0:x=x[-i:];i=0
@@ -49,7 +56,9 @@ at=lambda o:S[o["line"]]+o.get("at",0)*D[o["line"]]+o.get("plus",0)
 voice=np.zeros(N)
 for i in range(len(D)): put(voice,load(f"{aud}/{i}.wav"),S[i],1.0)
 fx=np.zeros(N)
-for o in E["sfx"]: put(fx,SFX[o["s"]](),at(o),o.get("v",.3))
+for o in E["sfx"]:
+    if o["s"].startswith("lib:"):x,h=lib(o);put(fx,x,at(o)-h,o.get("v",.3))
+    else:put(fx,SFX[o["s"]](),at(o),o.get("v",.3))
 m=load(f"{root}/music/{E.get('music','m2')}.mp3");m=np.resize(m[int(E.get('music_from',0)*SR):],N)
 z=E.get("zone")   # part of the film where the world is "switched off": music goes under water
 if z:
@@ -59,6 +68,8 @@ if z:
 else: hum=np.zeros(N)
 room=lp(noise(N/SR+.01)[:N],500)*.012
 env=np.sqrt(np.convolve(voice**2,np.ones(4800)/4800,"same"));duck=1/(1+7*env/(env.max()+1e-9)*1.3)
+for o in E.get("silence",[]): # everything stops before the blow: {"line":11,"at":1,"dur":.5}
+    a=int(at(o)*SR);b=min(N,a+int(o["dur"]*SR));w=np.ones(N);k=int(.06*SR);w[a:b]=.02;w[max(0,a-k):a]=np.linspace(1,.02,a-max(0,a-k));m=m*w;room=room*w;hum=hum*w;fx[:b]*=w[:b]
 mix=voice*.95+m/(np.sqrt((m**2).mean())+1e-9)*.065*duck+hum+room+fx
 mix=np.tanh(mix*1.05)
 open("/tmp/mix.f32","wb").write(mix.astype(np.float32).tobytes())
