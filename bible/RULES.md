@@ -11,6 +11,7 @@
 - Когда герой снимает на телефон, показываем экран его камеры: REC, бегущее время, батарея, зум, кнопка. Код: cinema/ep049/camui.py.
 - Финал неожиданный, последняя реплика задаёт вопрос для комментариев.
 - Смотрим в YouTube Studio: сколько выбрали смотреть, а не смахнули, и сколько досмотрели. Меняем по одной вещи за раз.
+- Наши цифры на 31.12.2026: 19 роликов, 11 158 просмотров, 9 подписчиков. Лучшие ролики досматривают в среднем на 56–70%, один дошёл до 134% (гравитация выключилась на 5 секунд: короткий, его пересматривали). Цель нового стиля: 75% и выше. Подписывается 1–2 человека с тысячи просмотров: в ролике должна быть причина ждать следующий.
 
 ## 2. Подписчики и лайки
 - Одни и те же герои, голоса и мир. Одна ниша.
@@ -35,13 +36,14 @@
 ## 5. Очередь тем (тема одна: наука «What if», сюжеты разные)
 Наши данные: физика (медиана 1139) и космос (678) сильнее, деньги и находки (70) убраны. Перед сценарием каждую проверить: tools/critic.py, tools/forecast.py и нет ли такой в episodes/.
 1. What if a teaspoon of neutron star fell in your kitchen?
-2. What if you jumped into a hole through the whole Earth?
+2. What if a whale-sized lightning rod caught every storm on Earth?
 3. What if Jupiter replaced our Moon?
 4. What if all the rain fell as one giant drop?
 5. What if the elevator to space snapped?
-6. What if the Sun switched off like a lamp?
+6. What if one river started flowing uphill?
 7. What if one lightning bolt never stopped?
 8. What if Mount Everest never stopped growing?
 9. What if the ocean had a drain plug?
 10. What if your house was at the bottom of the ocean?
+Уже выходили, не повторять: Луна исчезла, Солнце исчезло, Земля остановилась, дыра сквозь Землю, чёрная дыра на столе, гравитация и трение выключились, время остановилось, лифт, лес −20°F.
 Не повторять подряд космос и космос: чередовать космос, силы природы, глубину, скорость.
