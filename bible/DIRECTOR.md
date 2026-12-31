@@ -21,7 +21,7 @@
 3. Есть ошибка: исправить `film.cpp`, список кадров дать в `inputs[patch]`, прошлый номер запуска в `inputs[base]`. Кадры хранятся 7 дней.
 4. Хорошо: vidIQ. `vidiq_social_account_list`: публиковать только в UCaRfoqQl1L-xg8sAgCLEg4w (@omarwhyy). `vidiq_video_upload` по ссылке `https://raw.githubusercontent.com/davronbekinagamzhanov-collab/youtube.agent/renders/renders/epNNN.mp4`, `vidiq_social_post_draft_create` (public, publishAt, categoryId 28, теги, описание с вопросом зрителям и источниками), `vidiq_social_post_publish`, `vidiq_social_post_status` до completed. Перед этим `vidiq_social_post_list`: слот свободен и ролик ещё не загружен. Дважды один ролик не загружать.
 5. Слот один: суббота 06:00, Asia/Almaty. Пока Давронбек не скажет, что качество доказано, 1 ролик в неделю. Очередь по номеру ep, неготовый пропускаем. Бесплатно до 3 загрузок в день, больше одной не нужно.
-5а. Обложка: `cinema/tools/cover.py raw.mp4 кадр "BIG|WORDS" "small line" covers/epNNN.jpg` (кадр с лицами и ударом, 2–4 слова, без повтора названия), push, потом `vidiq_update_video_thumbnail` по raw-ссылке. Не принял YouTube: сказать честно. В ленте Shorts обложку не видно, там решает первый кадр.
+5а. Обложка: `cinema/tools/cover.py raw.mp4 кадр "BIG|WORDS" "small line" covers/epNNN.jpg` (кадр с лицами и ударом, 2–4 слова, без повтора названия), push и прислать файл Давронбеку: он ставит обложку в YouTube Studio сам, бесплатно. Через vidIQ это 5 кредитов, не тратить. В ленте Shorts обложку не видно, там решает первый кадр.
 6. QUEUE.md: статус «в расписании», ссылка, слот. Push. Давронбеку 3–5 строк: название, когда выйдет, ссылка на файл.
 7. Не вышло: честно одной строкой, что случилось и что будет дальше. «Готово» только о проверенном.
 
