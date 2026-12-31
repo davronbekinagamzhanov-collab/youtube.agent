@@ -5,7 +5,7 @@
 
 **Свет, одно слово, ПЕРВОЙ строкой сцены (сбрасывает настройки):** `light("night|sunset|storm|fire|day|room|deep|space", сила)`. Потом можно `G.front`, `G.clouds`, `G.fog`, `G.key`. Луна: `G.moon=1` и `MOON=1` в assets.sh. Земля: `G.earth=1`, `EARTH=1`. Космос с освещёнными героями: `G.sunlit=1`.
 **Объёмы:** `smoke(p,высота,ширина,t)` `steam(...)` `fire(...)` `dust(p,V размер,t)` `mist(p,V размер,t)` `explosion(p,радиус,возраст 0..1)` `beam(откуда,куда,ширина,t)` `rays(p,сколько,длина,ширина,t)` `lamp(p,цвет,ватт)` `flash(...)`. Огонь и взрыв снимаются в 2–3 раза дольше обычного кадра: не ставить во все сцены.
-**Твёрдое:** `sparks(d,p,возраст)` `embers` `debris` (камни) `shards` (осколки) `splash` `rain` `snowfall` `lightning(d,a,b,номер)` `cracks(d,p,радиус,рост 0..1)` `ground(d,материал,цвет)` `sheet` (вода) `holeIn` (дыра в полу) `tunnel` `island`.
+**Твёрдое:** `sparks(d,p,возраст)` `embers` `debris` (камни) `shards` (осколки) `splash` `rain` `snowfall` `lightning(d,a,b,номер)` `cracks(d,p,радиус,рост 0..1)` `ground(d,материал,цвет)` `sheet` (вода) `holeIn` (дыра в полу) `tunnel` `island` `crater` (рана на планете).
 **Камера:** `camPush` наезд, `camOrbit` облёт, `camPull` отъезд, `camPunch` удар (не больше 3 за ролик), `camFly` пролёт по точкам, `camClose` крупно лицо, `camSelfie`, `camPov` глазами, `camShake`.
 **Материалы:** GLASS WET STONE ICE LEATHER SNOW SAND RUST OCEAN FOAM LAVAROCK STAR STEEL SOIL + старые CLOTH WOOD METAL GOLD GLAZE SKIN LEAF LAVA WATER.
 **Места:** `nightTown` `splitTown` `beach`+`sea` `mountain` `kitchenRoom` `island` (космос). **Вещи:** table plate lidPot fridge kettle scales peak umbrella boat floatHouse suitcase phone mug pan egg tomato spoon remote blob.
