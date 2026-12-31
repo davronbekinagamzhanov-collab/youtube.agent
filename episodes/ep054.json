@@ -1,6 +1,6 @@
 {
- "title": "What if a whole storm fell as one drop? ☔",
- "search": "what if storm fell as one giant raindrop",
+ "title": "He Bought 1,000 Umbrellas for One Raindrop ☔",
+ "search": "bought umbrellas giant raindrop",
  "engine": "show",
  "gap": 3,
  "music": "m2",
@@ -8,15 +8,15 @@
  "lines": [
   {
    "who": "omar",
-   "text": "What if a whole storm fell as one drop?"
+   "text": "My friend bought a thousand umbrellas. For one raindrop."
   },
   {
    "who": "mustafa",
-   "text": "Storm's coming! I spent everything on umbrellas!"
+   "text": "A storm's coming! I spent everything!"
   },
   {
    "who": "omar",
-   "text": "But not one drop falls. It's all going into one."
+   "text": "But not one drop falls. The whole storm is turning into one."
   },
   {
    "who": "mustafa",
@@ -436,6 +436,10 @@
  ],
  "twist": "он разорился на зонтах, хотя они понадобились всем",
  "gag": "ценник: половина цены, двойная цена, продавать нечего. Второй слой: голубь",
+ "object": [
+  "umbrella",
+  "raindrop|drop|storm"
+ ],
  "title_check": "один предмет: дождь; одно изменение: вся вода в одной капле",
  "sources": [
   "what-if.xkcd.com/12: вода одной бури собирается в шар больше километра, образуется в паре километров над землёй",

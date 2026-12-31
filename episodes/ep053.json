@@ -1,6 +1,6 @@
 {
- "title": "What if the ocean had a plug? 🌊",
- "search": "what if the ocean had a drain plug pulled",
+ "title": "He Drained the Ocean to Find His Phone 🌊📱",
+ "search": "drained the ocean to find his phone",
  "engine": "show",
  "gap": 3,
  "music": "m2",
@@ -8,11 +8,11 @@
  "lines": [
   {
    "who": "omar",
-   "text": "What if the ocean had a plug?"
+   "text": "My friend just drained the ocean. To find his phone."
   },
   {
    "who": "mustafa",
-   "text": "My phone fell in! Pull it!"
+   "text": "It fell in! I'm pulling the plug!"
   },
   {
    "who": "omar",
@@ -455,6 +455,10 @@
  ],
  "twist": "весь ролик снят на тот самый «утонувший» телефон",
  "gag": "зритель видит экран REC с первой секунды и может догадаться раньше Мустафы: повод для комментариев и пересмотра",
+ "object": [
+  "ocean|sea",
+  "phone"
+ ],
  "title_check": "один предмет: океан; одно изменение: у него есть пробка",
  "phone": [
   {

@@ -1,6 +1,6 @@
 {
- "title": "What if Mount Everest never stopped growing? 🏔️",
- "search": "what if everest never stopped growing",
+ "title": "He Raced a Mountain That Never Stops Growing 🏔️",
+ "search": "raced a mountain that never stops growing everest",
  "engine": "show",
  "gap": 3,
  "music": "m2",
@@ -8,15 +8,15 @@
  "lines": [
   {
    "who": "omar",
-   "text": "What if Mount Everest never stopped growing?"
+   "text": "My friend is racing a mountain. And the mountain is winning."
   },
   {
    "who": "mustafa",
-   "text": "Race you to the top! Loser washes the dishes. Forever!"
+   "text": "To the top! Loser washes the dishes. Forever!"
   },
   {
    "who": "omar",
-   "text": "He runs. I sit down and make tea."
+   "text": "Everest won't stop growing. So he runs. I make tea."
   },
   {
    "who": "mustafa",
@@ -411,6 +411,10 @@
  ],
  "twist": "выиграл тот, кто не сделал ни шага вверх",
  "gag": "посуда: с первой угрозы до горы из тарелок. Второй слой: Омар ни разу не ставит чашку",
+ "object": [
+  "mountain|everest",
+  "rac|climb"
+ ],
  "title_check": "один предмет: Эверест; одно изменение: не перестаёт расти",
  "sources": [
   "livescience.com/whats-the-highest-a-mountain-can-grow-on-earth: гора оседает под своим весом, как тесто; выше Эвереста примерно на милю ещё возможно",
