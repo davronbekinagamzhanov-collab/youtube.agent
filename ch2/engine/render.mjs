@@ -7,6 +7,7 @@ const br=await chromium.launch({executablePath:find(),args:['--use-gl=angle','--
 const pg=await br.newPage({viewport:{width:800,height:600}});let err=0;pg.on('pageerror',e=>{console.log('ОШИБКА',e.message);err=1});pg.on('console',m=>{const t=m.text();if(m.type()=='error'&&!/404/.test(t))console.log(t.slice(0,600))});
 await pg.goto(`http://localhost:${port}/page.html${process.env.VERT?'?v':''}`);await pg.addScriptTag({type:'module',url:`/${ep}.js`});await pg.waitForFunction('window.ready',{timeout:120000});
 const D=path.join(HERE,'../episodes',ep);await pg.evaluate(([s,t])=>init(s,t),[JSON.parse(fs.readFileSync(`${D}/${ST}.json`)),JSON.parse(fs.readFileSync(D+(ST=='story'?'/timing.json':`/${ST}-timing.json`)))]);
+const bc=await pg.evaluate(()=>window.badCams?badCams():[]);if(bc.length){console.log('НЕТ ТАКИХ ВИДОВ:',bc.join(', '));process.exit(1)}
 const shot=(t,cam,q=.93,ov=null)=>pg.evaluate(([t,cam,q,ov])=>{draw(t,cam,ov);return document.getElementById('out').toDataURL('image/jpeg',q)},[t,cam||null,q,ov]).then(d=>Buffer.from(d.split(',')[1],'base64'));
 if(mode=='stills'){fs.mkdirSync(b,{recursive:true});let n=0;for(const x of a.split(',')){const[t,cam,face,pose]=x.split(':');fs.writeFileSync(`${b}/${String(n++).padStart(3,'0')}.jpg`,await shot(+t,cam,.97,face?{face,pose}:null))}}
 else if(mode=='poster'){const L=JSON.parse(a);fs.mkdirSync(b,{recursive:true});let n=0;for(const x of L){await pg.evaluate(v=>setCam('poster',v),x.cam);fs.writeFileSync(`${b}/${n++}.jpg`,await shot(x.t,'poster',.97,x.ov||{}))}}
