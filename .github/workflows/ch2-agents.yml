@@ -1,0 +1,17 @@
+name: Samsa agents (niche, stats)
+on:
+  schedule: [{ cron: "41 3 * * 0" }]   # воскресенье 08:41 Алматы
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  agents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env: { YT_API_KEY: "${{ secrets.YT_API_KEY }}" }
+        run: python tools/ch2_niches.py; python ch2/tools/stats.py || true
+      - run: |
+          git config user.name omarwhy-factory; git config user.email factory@users.noreply.github.com; git add ch2/reports; git commit -qm "ch2 agents $(date +%F)" || exit 0
+          for n in 1 2 3; do git push -q && exit 0; git pull -q --rebase; done; exit 1
