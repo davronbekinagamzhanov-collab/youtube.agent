@@ -1,7 +1,7 @@
 """Агент «Хуки и тренды»: берёт залетевшие Shorts из scout/*.json, находит, какие начала и фразы сейчас работают
 и что появилось нового по сравнению с прошлой разведкой. Пишет bible/HOOKS.md. Токены Claude не тратит."""
 import glob, json, re, collections, statistics as st
-F = [f for f in sorted(glob.glob("scout/*.json"))]
+F = [f for f in sorted(glob.glob("scout/20*.json"))]
 now = json.load(open(F[-1])); old = json.load(open(F[-2])) if len(F) > 1 else []
 PAT = {"What if you / your …": r"\bwhat if you", "… for N seconds / minutes": r"for \d+ (second|minute|hour|day)", "… disappeared / vanished": r"disappear|vanish|gone",
        "… stopped / turned off": r"stopped|turned off|stops", "How would … survive": r"surviv", "Why …": r"^\W*why\b", "How … (long / much / fast)": r"how (long|much|many|fast|big|deep)",

@@ -18,29 +18,29 @@ def mat(k):
     if k in('BRIGHT','SPECK'):link(N,a.outputs['Color'],p.inputs['Emission Color']);p.inputs['Emission Strength'].default_value=2.2
     if k in('CLOTH','DECOR','WOOD','LEAF','SKIN'):
         nz=N.nodes.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value={'CLOTH':70,'DECOR':9,'WOOD':20,'LEAF':25,'SKIN':160}[k];nz.inputs['Detail'].default_value=5
-        g=N.nodes.new('ShaderNodeNewGeometry');link(N,g.outputs['Position'],nz.inputs['Vector'])
+        g=N.nodes.new('ShaderNodeAttribute');g.attribute_name='Loc';link(N,g.outputs['Vector'],nz.inputs['Vector'])
         bp=N.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value={'CLOTH':.25,'DECOR':.45,'WOOD':.4,'LEAF':.6,'SKIN':.04}[k];bp.inputs['Distance'].default_value=.02;link(N,nz.outputs[0],bp.inputs['Height']);link(N,bp.outputs[0],p.inputs['Normal'])
     if k=='PANE': # sea water: dark body, sharp reflections, small ripples
         p.inputs['Roughness'].default_value=.10;p.inputs['Specular IOR Level'].default_value=.6
-        nz=N.nodes.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=1.7;nz.inputs['Detail'].default_value=7;nz.inputs['Roughness'].default_value=.62;g=N.nodes.new('ShaderNodeNewGeometry');link(N,g.outputs['Position'],nz.inputs['Vector'])
+        nz=N.nodes.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=1.7;nz.inputs['Detail'].default_value=7;nz.inputs['Roughness'].default_value=.62;g=N.nodes.new('ShaderNodeAttribute');g.attribute_name='Loc';link(N,g.outputs['Vector'],nz.inputs['Vector'])
         bp=N.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.55;bp.inputs['Distance'].default_value=.16;link(N,nz.outputs[0],bp.inputs['Height']);link(N,bp.outputs[0],p.inputs['Normal'])
     if k=='PITCH':link(N,a.outputs['Color'],p.inputs['Emission Color']);p.inputs['Emission Strength'].default_value=9
     if k=='MATTE': # rock and snow
-        nz=N.nodes.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=2.6;nz.inputs['Detail'].default_value=8;g=N.nodes.new('ShaderNodeNewGeometry');link(N,g.outputs['Position'],nz.inputs['Vector'])
+        nz=N.nodes.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=2.6;nz.inputs['Detail'].default_value=8;g=N.nodes.new('ShaderNodeAttribute');g.attribute_name='Loc';link(N,g.outputs['Vector'],nz.inputs['Vector'])
         bp=N.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.35;bp.inputs['Distance'].default_value=.10;link(N,nz.outputs[0],bp.inputs['Height']);link(N,bp.outputs[0],p.inputs['Normal'])
     MT.fog(M)
     return M
-MATS={}
+MATS={};SOFT=[NM.index(k) for k in('SNOW','CLOUD','CLIFF','OCEAN','FOAM')]
 def load(f):
-    b=open(f'{D}/{f:04d}.bin','rb').read();n,m=struct.unpack('2i',b[:8]);o=8
-    V=np.frombuffer(b,np.float32,n*6,o).reshape(n,6);o+=n*24;F=np.frombuffer(b,np.int32,m*4,o).reshape(m,4);o+=m*16;C=np.frombuffer(b,np.float32,80,o);o+=320;k=struct.unpack('i',b[o:o+4])[0] if len(b)>o else 0;return n,m,V,F,C,np.frombuffer(b,np.float32,k*20,o+4).reshape(k,20)
+    b=open(f'{D}/{f:04d}.bin','rb').read();n,m=struct.unpack('2i',b[:8]);o=8;w=9 if n<0 else 6;n=abs(n) # 9 floats: place, colour, place on the thing itself
+    V=np.frombuffer(b,np.float32,n*w,o).reshape(n,w);o+=n*w*4;F=np.frombuffer(b,np.int32,m*4,o).reshape(m,4);o+=m*16;C=np.frombuffer(b,np.float32,80,o);o+=320;k=struct.unpack('i',b[o:o+4])[0] if len(b)>o else 0;return n,m,V,F,C,np.frombuffer(b,np.float32,k*20,o+4).reshape(k,20)
 def mesh(n,m,V,F):
     me=bpy.data.meshes.new('s');me.vertices.add(n);me.vertices.foreach_set('co',T(V[:,:3]).astype(np.float32).ravel());me.loops.add(m*3);me.loops.foreach_set('vertex_index',F[:,:3].ravel().astype(np.int32));me.polygons.add(m)
     me.polygons.foreach_set('loop_start',np.arange(0,m*3,3,dtype=np.int32));us=sorted(set(F[:,3].tolist()))
     for u in us:me.materials.append(MATS.setdefault(u,mat(NM[u])) if u not in MATS else MATS[u])
     ix=np.zeros(96,np.int32);ix[us]=np.arange(len(us));me.polygons.foreach_set('material_index',ix[F[:,3]]);me.polygons.foreach_set('use_smooth',np.ones(m,bool))
-    col=(np.clip(V[:,3:],0,300)/255.)**2.2;at=me.color_attributes.new('Col','FLOAT_COLOR','POINT');at.data.foreach_set('color',np.concatenate([col,np.ones((n,1))],1).astype(np.float32).ravel());me.update();me.validate();return me
-ob=None;cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co;cam.sensor_fit='HORIZONTAL';cam.sensor_width=36;cam.clip_end=9000;cam.dof.use_dof=True
+    col=(np.clip(V[:,3:6],0,300)/255.)**2.2;lo=me.attributes.new('Loc','FLOAT_VECTOR','POINT');lo.data.foreach_set('vector',T(V[:,6:9] if V.shape[1]>6 else V[:,:3]).astype(np.float32).ravel());at=me.color_attributes.new('Col','FLOAT_COLOR','POINT');at.data.foreach_set('color',np.concatenate([col,np.ones((n,1))],1).astype(np.float32).ravel());me.update();me.validate();return me
+ob=ob2=None;cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co;cam.sensor_fit='HORIZONTAL';cam.sensor_width=36;cam.clip_end=9000;cam.dof.use_dof=True
 # --- the Moon: only light it gives itself, shaded by its own far Sun, craters from the height map
 DM=600.;bpy.ops.mesh.primitive_uv_sphere_add(segments=256,ring_count=128,radius=1);mo=bpy.context.object;bpy.ops.object.shade_smooth();mo.visible_shadow=False;mo.visible_diffuse=False
 M=bpy.data.materials.new('moon');M.use_nodes=True;N=M.node_tree;N.nodes.clear();new=N.nodes.new
@@ -204,10 +204,11 @@ for z in(4,1.5,-1,-4,-8):l=lamp('AREA','lava',0,(1,.30,.06),size=1.2);l.location
 sc.render.engine='CYCLES';cy=sc.cycles;cy.samples=SMP;cy.use_denoising=True;cy.use_adaptive_sampling=True;cy.max_bounces=5;cy.transparent_max_bounces=16;cy.volume_bounces=1;cy.volume_biased=False;cy.sample_clamp_indirect=4;sc.render.resolution_x=WID;sc.render.resolution_y=WID*16//9;sc.render.use_persistent_data=False
 sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Punchy';sc.view_settings.exposure=.5;sc.render.image_settings.file_format='PNG'
 for f in [x for x in range(F0,F1,ST) if os.path.exists(f'{D}/{x:04d}.bin')]:
-    t0=time.time();n,m,V,F,C,XR=load(f);me=mesh(n,m,V,F)
+    t0=time.time();n,m,V,F,C,XR=load(f);so=np.isin(F[:,3],SOFT);me=mesh(n,int((~so).sum()),V,F[~so]);me2=mesh(n,int(so.sum()),V,F[so])
     if ob is None:
         ob=bpy.data.objects.new('s',me);sc.collection.objects.link(ob);w=ob.modifiers.new('w','WELD');w.merge_threshold=.0005;es=ob.modifiers.new('e','EDGE_SPLIT');es.split_angle=math.radians(38)
-    else:old=ob.data;ob.data=me;bpy.data.meshes.remove(old)
+        ob2=bpy.data.objects.new('soft',me2);sc.collection.objects.link(ob2);w=ob2.modifiers.new('w','WELD');w.merge_threshold=.0005
+    else:old=ob.data;ob.data=me;bpy.data.meshes.remove(old);old=ob2.data;ob2.data=me2;bpy.data.meshes.remove(old)
     ax=T(C[3:12].reshape(3,3));e=T(C[None,:3])[0];co.matrix_world=Matrix([[ax[0][i],ax[1][i],ax[2][i],e[i]] for i in range(3)]+[[0,0,0,1]]);cam.lens=36*float(C[12]);cam.dof.focus_distance=float(C[18]);cam.dof.aperture_fstop=2.8 if C[18]<4 else 8.
     cam.dof.aperture_fstop=float(C[50])
     d=Vector(T(C[None,13:16])[0]).normalized();r=float(C[16]);ey=Vector(e);sp_=C[49]>0;rad=DM*math.sin(r);rot=float(C[17])

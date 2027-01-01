@@ -22,4 +22,4 @@ jobs:
           git config user.name "omarwhy-factory"
           git config user.email "factory@users.noreply.github.com"
           git add scout weeks ch2 && git commit -m "niches $(date +%F)" || exit 0
-          for n in 1 2 3; do git push && exit 0; git pull --rebase; done
+          for n in 1 2 3; do git push && exit 0; git pull --rebase; done; exit 1

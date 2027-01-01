@@ -1,0 +1,27 @@
+#pragma once
+// ocean.hpp: the sea with a plug, its floor, lying ships, the deepest crack. Made for ep053 and kept for everybody.
+// water that turns into a funnel. c = surface centre, k 0..1 how deep the funnel is, r = its width
+float whirlY(float q,float k,float r){return -k*r*1.5f*powf(r*.30f/(r*.30f+q),1.35f);}
+void whirl(Stage& d,V c,float r,float t,float k=1,float wave=.10f,float w=70){d.grid(OCEAN,340,190,[&](float u,float v){V deep;float a=u*tau,q=.10f+w*powf(v,2.6f),sw=a+2.6f*k*r/(q+.5f*r)-t*(.5f+2.6f*k);V l{q*cosf(a),0,q*sinf(a)};float near=sat(1.6f-q/(r*1.6f))*k;
+  float arm=sinf(sw*4+1.5f*noise(V{q*.8f,1,2})),e=noise(V{cosf(sw)*q*1.6f,sinf(sw)*q*1.6f,t*.4f})+.5f*noise(V{cosf(sw)*q*4.5f,sinf(sw)*q*4.5f,t*.7f});l.y=whirlY(q,k,r)+wave*(sinf(l.x*.9f+t*1.9f)+.7f*sinf(l.z*1.3f-t*1.5f+l.x*.4f)+.5f*noise(V{l.x*.8f,t*.5f,l.z*.8f}))*(1-near)+.13f*arm*near*min(1.f,q);
+  float fo=sat(near*1.15f*(s(.25f,.95f,arm+.9f*e)))*(1-.7f*s(.35f,.05f,q/r))+.40f*(1-near)*s(.62f,.9f,noise(V{l.x*.9f,t*.3f,l.z*.9f})+.25f);deep=mix(rgb(0x0f5f78),rgb(0x05222e),s(.55f,.05f,q/r)*k);return Vertex{c+l,mix(deep,rgb(0xf2fdff),sat(fo)),V{cosf(sw)*q,l.y,sinf(sw)*q}};},true);}
+// open wooden rowing boat, L = half length. Stand in it at p
+void rowBoat(Stage& d,V p,M B,float L=1.5f,V c=rgb(0xe2532f)){auto sh=[&](float a,float g,float k){float w=.56f*powf(max(0.f,1-powf(abs(a),2.6f)),.7f)*k;return V{g*w,-.36f*(1-powf(abs(g),2.4f))*(1-.35f*a*a)*k+.20f*a*a+.02f,a*L*(k>.99f?1.f:.965f)};};
+ for(float k:{1.f,.90f})d.grid(WOOD,60,24,[&](float u,float v){V l=sh(u*2-1,v*2-1,k);return Vertex{p+B*l,k>.99f?(abs(v*2-1)>.80f?rgb(0xfff2dc):c):rgb(0xb9773f),l};});for(int j:{-1,1})d.tube(WOOD,40,8,[&](float u){return p+B*(sh(u*1.96f-.98f,j*1.f,.96f)+Y*.01f);},rgb(0x8d5533),.035f);for(float z:{-.55f,.45f})d.box(WOOD,p+B*V{0,-.06f,z*L},{.50f,.022f,.12f},rgb(0xc98448),B);}
+// a chain of real links from a to b. r = half width of a link
+void chain(Stage& d,V a,V b,float r=.14f,V c=rgb(0x8b919c),float sag=0){float L=len(b-a),st=r*2.25f;int n=max(2,int(L/st));for(int k=0;k<n;k++){float u=(k+.5f)/n;V q=mix(a,b,u)-Y*(sag*4*u*(1-u));M B=orient(b-a)*rz(k%2?pi*.5f:0);d.grid(RUST,26,8,[&](float s1,float s2){float x=s1*tau;V e{cosf(x)*.62f*r,0,sinf(x)*r*1.35f},m=norm(V{cosf(x),0,sinf(x)*.7f});V l=e+m*(r*.24f*cosf(s2*tau))+Y*(r*.24f*sinf(s2*tau));return Vertex{q+B*l,c,l*3};},true,true);}}
+// the plug: rubber disk with a ring, lies or flies
+void plug(Stage& d,V p,M B,float r=.6f){d.solid(LEATHER,p-B.y*(.22f*r),p+B.y*(.22f*r),r*.86f,rgb(0x1f2228),r,48);d.solid(STEEL,p+B.y*(.22f*r),p+B.y*(.30f*r),r*.34f,rgb(0xd0d4dc),r*.30f,30);d.ring(STEEL,p+B.y*(.46f*r),B,r*.20f,r*.05f,rgb(0xd0d4dc),30,9);}
+// empty sea floor: sand in waves, wet low places, light haze
+float bedY(float x,float z){return .55f*noise(V{x*.10f,2,z*.10f})+.16f*noise(V{x*.45f,5,z*.45f})+.045f*sinf(x*2.1f+z*3.4f+2*noise(V{x*.3f,1,z*.3f}));}
+void seabed(Stage& d,float w=90,V c=rgb(0xd9b98a)){d.grid(SAND,200,200,[&](float u,float v){float x=(u-.5f)*w*(.5f+v),z=9-(w*1.3f)*v*v-6*v,f=sat(len(V{x,0,z})*.4f-.9f);V q{x,bedY(x,z)*f,z};return Vertex{q,mix(c,rgb(0x9c8468),sat(.5f-1.1f*noise(V{x*.25f,3,z*.25f}))*.8f),q};});}
+// cargo ship, L = length, keel at p, bow looks along B.z. Lean it with B
+void ship(Stage& d,V p,M B,float L=26,V hull=rgb(0x27455e),bool boxes=true,int seed=1){float W=L*.085f,H=L*.125f;auto hw=[&](float a){return W*powf(max(0.f,1-powf(abs(a),a>0?3.2f:9.f)),.62f);};
+ d.grid(RUST,110,40,[&](float u,float v){float a=u*2-1,g=v*2-1,y=1-powf(1-abs(g),1.5f),ww=hw(a)*powf(y,.28f+.5f*max(0.f,a));float sh=H*(1+.22f*max(0.f,a)*a);V l{(g<0?-1:1)*ww,y*sh,a*L*.5f+(a>.7f?(a-.7f)*y*L*.10f:0)};V col=y<.42f?rgb(0xa8402c):y<.455f?rgb(0xf0e6d4):hull;return Vertex{p+B*l,col,l*.35f};});
+ d.grid(STEEL,60,2,[&](float u,float v){float a=u*2-1;V l{(v-.5f)*2*hw(a),H*(.90f+.20f*max(0.f,a)*a),a*L*.5f};return Vertex{p+B*l,rgb(0x5c6a70),l};});
+ V q{0,H*.9f,-L*.37f};d.box(GLAZE,p+B*(q+Y*(H*.55f)),{W*.80f,H*.55f,L*.055f},rgb(0xf3efe6),B);d.box(GLAZE,p+B*(q+Y*(H*1.25f)+Z*(L*.01f)),{W*.95f,H*.16f,L*.05f},rgb(0xf3efe6),B);d.box(INK,p+B*(q+Y*(H*1.27f)+Z*(L*.061f)),{W*.86f,H*.09f,L*.001f},rgb(0x1a2430),B);d.solid(GLAZE,p+B*(q+V{0,H*1.4f,-L*.02f}),p+B*(q+V{0,H*2.0f,-L*.03f}),W*.26f,rgb(0xe2532f),-1,26);
+ if(boxes){V cs[]={rgb(0xd8502f),rgb(0x2f8f9f),rgb(0xe9a93a),rgb(0x5f7f4a),rgb(0xe8e2d4)};for(int i=0;i<7;i++)for(int j=-1;j<2;j++)for(int k=0;k<2+(rnd(seed*7+i*3+j)>.4f);k++){if(rnd(seed*11+i*5+j*3+k)>.93f)continue;d.box(RUST,p+B*V{j*W*.56f,H*(1.10f+.36f*k),-L*.24f+i*L*.088f},{W*.26f,H*.170f,L*.0415f},cs[int(rnd(seed*13+i*7+j*5+k*3)*4.99f)],B);}}
+ for(int j:{-1,1})d.stroke(STEEL,p+B*V{j*W*.35f,H*.95f,L*.43f},p+B*V{j*W*.52f,H*.75f,L*.455f},p+B*V{j*W*.45f,H*.6f,L*.45f},p+B*V{j*W*.42f,H*.48f,L*.445f},rgb(0x3a424c),L*.004f);}
+// the deepest crack: two rock walls, the viewer stands on the edge. gap = width, glow far below
+void trench(Stage& d,float gap=3.4f,float depth=34,V c=rgb(0x8d7f7a)){for(int j:{-1,1})d.grid(STONE,130,110,[&](float u,float v){float z=8-46*u,y=-depth*powf(v,1.35f),x=gap*.5f+.55f*ridge(y*.7f,z,.30f)-.35f+.03f*y*.6f;V q{j*max(.25f,x+(1.1f*noise(V{z*.25f,y*.12f,float(j)}))),y,z};return Vertex{q,mix(c,rgb(0x3a4254),sat(v*1.5f)),q};});
+ for(int j:{-1,1})d.grid(SAND,90,130,[&](float u,float v){float z=8-46*v,x0=gap*.5f+.55f*ridge(0,z,.30f)-.35f+1.1f*noise(V{z*.25f,0,float(j)});float x=max(.25f,x0)+40*u*u;V q{j*x,bedY(x,z)*min(1.f,u*6)+ .02f,z};return Vertex{q,mix(c,rgb(0xd9b98a),s(0,.14f,u)),q};});}

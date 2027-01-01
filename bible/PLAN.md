@@ -27,6 +27,7 @@
 Настоящий свет, тени, вода, пыль, крупные планы и разрезы (показать, что внутри). Подписи небольшие, цветом одно слово. На экране может быть одна шкала: температура, глубина, вес. Проба: свет и материалы Blender, папка cinema/.
 
 ## Сценарий
+- Перед идеями прочитать scout/HOOKS_WEEK.md (какие начала выстрелили за 7 и 30 дней). Брать приём, не сюжет.
 - Поля JSON: title, search, object (слова-предметы для сторожа тем), engine:"show", lines, places и board (по одному на реплику: место и что видно), sfx (минимум один на реплику), chain, story {goal, rival, fake_win, fall, biggest, callback}, twists (3), gag, twist, sources, honest, pin, gap, music. Образец: episodes/ep053.json.
 - Сторож тем: `fresh.yml` с `inputs[eps]`. «Заезжено»: другой сюжет, а не другие слова в object.
 - `python3 tools/critic.py epNNN` должен сказать «пускаю».

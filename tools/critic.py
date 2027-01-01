@@ -24,6 +24,13 @@ if ep >= "ep052" and len(E.get("twists", [])) < 3: bad.append("twists: нужн�
 if ep >= "ep052" and len(E.get("sfx", [])) < len(L): bad.append(f"звуков {len(E.get('sfx', []))}: нужно хотя бы по одному на реплику, на само действие")
 B0 = (E.get("board") or [{}])[0].get("show", "")   # 01.01.2027: в ep052 герой появился только на третьей секунде
 if ep >= "ep052" and not re.search(r"мустаф|омар|геро|лиц[оа]|рук[аи]", B0.lower()): bad.append("board[0]: в нулевом кадре нет героя. Кто это делает, видно сразу: лицо или руки и поступок вместе")
+if ep >= "ep053": # 01.01.2027, «каша»: зритель должен понять кадр за секунду без звука
+    BB=E.get("board", [])
+    if len(BB) != len(L): bad.append(f"board: по одному кадру на реплику, есть {len(BB)} из {len(L)}")
+    for i, b in enumerate(BB):
+        n1=len(re.findall(r"\w+", b.get("one", "")))
+        if not 1 <= n1 <= 6: bad.append(f"board[{i}].one: одна мысль кадра, 1–6 слов («корабли легли»)")
+        if len(b.get("show", "")) > 260: bad.append(f"board[{i}].show длинный ({len(b['show'])}): в кадре слишком много, оставь одно действие")
 if ep >= "ep055":
     H = E.get("hook", {})
     for k, why in {"context": "о чём ролик, с первых слов", "lean": "деталь, из-за которой хочется дальше", "snap": "слово, которое ломает ожидание, до 4-й секунды"}.items():

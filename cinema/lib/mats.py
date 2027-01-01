@@ -1,11 +1,11 @@
 # mats.py: extra materials, haze, clouds. Colour always comes from the mesh ("Col"), so C++ picks the tint.
 import bpy,os
 from fx import Nodes
-NAMES="GLASS,WET,STONE,ICE,LEATHER,SNOW,SAND,RUST,OCEAN,FOAM,LAVAROCK,STAR,STEEL,EARTHSOIL"
+NAMES="GLASS,WET,STONE,ICE,LEATHER,SNOW,SAND,RUST,OCEAN,FOAM,LAVAROCK,STAR,STEEL,EARTHSOIL,CLOUD,CLIFF"
 FOG=[];ENVS=['apartment','lobby','sunset','night','city']
 def base(k,rough=.5,metal=0.):
     M=bpy.data.materials.new(k);M.use_nodes=True;N=Nodes(M);p=N.new('BsdfPrincipled');o=N.new('OutputMaterial');N.put(p.outputs[0],o.inputs[0]);a=N.new('Attribute');a.attribute_name='Col'
-    N.put(a.outputs['Color'],p.inputs['Base Color']);p.inputs['Roughness'].default_value=rough;p.inputs['Metallic'].default_value=metal;pos=N.new('NewGeometry').outputs['Position'];return M,N,p,a.outputs['Color'],pos
+    N.put(a.outputs['Color'],p.inputs['Base Color']);p.inputs['Roughness'].default_value=rough;p.inputs['Metallic'].default_value=metal;l=N.new('Attribute');l.attribute_name='Loc';pos=l.outputs['Vector'];return M,N,p,a.outputs['Color'],pos
 def bump(N,p,h,st,di):
     b=N.new('Bump');b.inputs['Strength'].default_value=st;b.inputs['Distance'].default_value=di;N.put(h,b.inputs['Height']);N.put(b.outputs[0],p.inputs['Normal'])
 def tint(N,c,f,lo,hi): # colour * (lo..hi) by f
@@ -28,8 +28,19 @@ def ice():
     N.put(mixc(N,N.m('MULTIPLY',cr,.7),c,(1,1,1,1)),p.inputs['Base Color']);bump(N,p,N.m('ADD',N.noise(pos,3,6),N.m('MULTIPLY',cr,.3)),.35,.05);return M
 def leather():
     M,N,p,c,pos=base('LEATHER',.36);v=voro(N,pos,75).outputs['Distance'];n=N.noise(pos,14,5);N.put(tint(N,c,n,.6,1.35),p.inputs['Base Color']);bump(N,p,N.m('ADD',N.m('MULTIPLY',v,-1.),N.m('MULTIPLY',n,.6)),.4,.012);p.inputs['Coat Weight'].default_value=.25;p.inputs['Coat Roughness'].default_value=.3;return M
-def snow():
-    M,N,p,c,pos=base('SNOW',.55);p.inputs['Subsurface Weight'].default_value=.35;p.inputs['Subsurface Radius'].default_value=(.06,.09,.14);bump(N,p,N.m('ADD',N.noise(pos,1.6,5),N.m('MULTIPLY',N.noise(pos,60,3),.12)),.45,.12);return M
+def snow(): # packed snow: soft light inside, fine grain, a few tiny glints
+    M,N,p,c,pos=base('SNOW',.62);p.inputs['Subsurface Weight'].default_value=.45;p.inputs['Subsurface Radius'].default_value=(.05,.09,.15);p.inputs['Subsurface Scale'].default_value=.6
+    big=N.noise(pos,1.5,6,.6);mid=N.noise(pos,9,5,.62);fin=N.noise(pos,85,3,.7);N.put(tint(N,c,N.m('ADD',N.m('MULTIPLY',big,.6),N.m('MULTIPLY',mid,.4)),.86,1.10),p.inputs['Base Color'])
+    bump(N,p,N.m('ADD',N.m('ADD',big,N.m('MULTIPLY',mid,.30)),N.m('MULTIPLY',fin,.07)),.55,.13);g=voro(N,pos,150);sc=N.new('SeparateColor');N.put(g.outputs['Color'],sc.inputs[0]);N.put(N.m('MULTIPLY_ADD',N.m('GREATER_THAN',sc.outputs[0],.93),-.45,.62),p.inputs['Roughness']);return M
+def cloud(): # white body, edge dissolves into air, light goes through it
+    M,N,p,c,pos=base('CLOUD',1.);p.inputs['Specular IOR Level'].default_value=0;p.inputs['Subsurface Weight'].default_value=.6;p.inputs['Subsurface Radius'].default_value=(.35,.38,.42);n=N.noise(pos,1.7,8,.62);bump(N,p,N.m('ADD',n,N.m('MULTIPLY',N.noise(pos,6,6,.65),.4)),.55,.16)
+    N.put(c,p.inputs['Emission Color']);p.inputs['Emission Strength'].default_value=.16;lw=N.new('LayerWeight');lw.inputs[0].default_value=.5;f=N.m('ADD',lw.outputs['Facing'],N.m('MULTIPLY',N.m('SUBTRACT',N.noise(pos,2.6,8,.66),.5),.75));a=N.ss(.50,.98,f);t=N.new('BsdfTransparent');x=N.new('MixShader');o=[n_ for n_ in N.T.nodes if n_.type=='OUTPUT_MATERIAL'][0]
+    N.put(a,x.inputs[0]);N.put(p.outputs[0],x.inputs[1]);N.put(t.outputs[0],x.inputs[2]);N.put(x.outputs[0],o.inputs[0]);return M
+def cliff(): # rock in layers, snow lies only where it can lie: on ledges. Sharp at any distance
+    M,N,p,c,pos=base('CLIFF',.86);mp=N.new('Mapping');mp.inputs['Scale'].default_value=(1,1,2.6);N.put(pos,mp.inputs[0]);q=mp.outputs[0];a=N.noise(q,.55,10,.62);b=N.noise(q,2.6,9,.66);e=voro(N,q,.55,'DISTANCE_TO_EDGE').outputs['Distance'];cr=N.ss(.0,.10,N.m('ADD',e,N.m('MULTIPLY',N.m('SUBTRACT',b,.5),.45)))
+    sp=N.new('SeparateColor');N.put(c,sp.inputs[0]);given=N.ss(.30,.80,sp.outputs[0]);nm=N.new('SeparateXYZ');N.put(N.new('NewGeometry').outputs['Normal'],nm.inputs[0]);led=N.m('ADD',N.m('MULTIPLY',nm.outputs[2],.55),N.m('MULTIPLY',N.m('SUBTRACT',b,.5),1.0));sn=N.ss(.44,.54,N.m('ADD',N.m('MULTIPLY',given,.62),led))
+    rk=N.new('VectorMath');rk.operation='SCALE';N.put(mixc(N,N.ss(.35,.65,a),(.085,.090,.135,1),(.27,.235,.255,1)),rk.inputs[0]);N.put(N.m('MULTIPLY',N.m('MULTIPLY_ADD',b,1.1,.50),N.m('MULTIPLY_ADD',cr,.22,.78)),rk.inputs['Scale']);N.put(mixc(N,sn,rk.outputs[0],(.88,.93,1,1)),p.inputs['Base Color']);N.put(N.m('MULTIPLY_ADD',sn,-.25,.88),p.inputs['Roughness'])
+    bump(N,p,N.m('ADD',N.m('MULTIPLY',N.m('ADD',N.m('ADD',a,N.m('MULTIPLY',b,.55)),N.m('MULTIPLY',cr,.07)),N.m('MULTIPLY_ADD',sn,-.75,1.)),N.m('MULTIPLY',sn,.10)),.9,.30);return M
 def sand():
     M,N,p,c,pos=base('SAND',.9);n=N.noise(pos,2.5,8,.65);w=N.new('TexWave');w.inputs['Scale'].default_value=1.3;w.inputs['Distortion'].default_value=5;w.inputs['Detail'].default_value=3;N.put(pos,w.inputs['Vector']);N.put(tint(N,c,n,.65,1.3),p.inputs['Base Color']);bump(N,p,N.m('ADD',N.m('MULTIPLY',w.outputs[1],.4),N.m('ADD',n,N.m('MULTIPLY',N.noise(pos,90,2),.15))),.5,.07);return M
 def rust():
@@ -38,7 +49,7 @@ def steel():
     M,N,p,c,pos=base('STEEL',.24,1.);N.put(N.m('MULTIPLY_ADD',N.noise(pos,6,6,.7),.28,.10),p.inputs['Roughness']);return M
 def ocean():
     M,N,p,c,pos=base('OCEAN',.05);sp=N.new('SeparateColor');N.put(c,sp.inputs[0]);foam=N.ss(.35,.8,sp.outputs[0]);p.inputs['IOR'].default_value=1.33;p.inputs['Specular IOR Level'].default_value=.65
-    h=N.m('ADD',N.noise(pos,1.3,8,.6),N.m('MULTIPLY',N.noise(pos,6.5,5,.6),.22));br=N.m('MULTIPLY',foam,N.ss(.3,.62,N.noise(pos,7,6,.7)));N.put(mixc(N,br,c,(.85,.93,.96,1)),p.inputs['Base Color']);N.put(N.m('MULTIPLY_ADD',br,.6,.05),p.inputs['Roughness'])
+    h=N.m('ADD',N.noise(pos,1.3,8,.6),N.m('MULTIPLY',N.noise(pos,6.5,5,.6),.22));br=N.ss(.42,.56,N.m('ADD',N.m('MULTIPLY',foam,.62),N.m('MULTIPLY',N.noise(pos,5.5,8,.72),.42)));br=N.m('MULTIPLY',br,N.m('MULTIPLY_ADD',N.ss(.03,.16,voro(N,pos,4.5,'DISTANCE_TO_EDGE').outputs['Distance']),-.45,1.));N.put(mixc(N,br,c,(.85,.93,.96,1)),p.inputs['Base Color']);N.put(N.m('MULTIPLY_ADD',br,.6,.05),p.inputs['Roughness'])
     p.inputs['Subsurface Weight'].default_value=.12;p.inputs['Subsurface Radius'].default_value=(.05,.4,.5);bump(N,p,h,.6,.16);return M
 def foam():
     M,N,p,c,pos=base('FOAM',.8);p.inputs['Subsurface Weight'].default_value=.5;p.inputs['Subsurface Radius'].default_value=(.1,.12,.14);bump(N,p,voro(N,pos,9).outputs['Distance'],.5,.05);return M
@@ -49,7 +60,7 @@ def star():
     M,N,p,c,pos=base('STAR');N.put(c,p.inputs['Emission Color']);p.inputs['Emission Strength'].default_value=30;return M
 def soil():
     M,N,p,c,pos=base('EARTHSOIL',.92);n=N.noise(pos,1.7,10,.66);v=voro(N,pos,4.2).outputs['Distance'];N.put(tint(N,c,n,.35,1.6),p.inputs['Base Color']);bump(N,p,N.m('ADD',n,N.m('MULTIPLY',v,.5)),.9,.16);return M
-MAKE=dict(GLASS=glass,WET=wet,STONE=stone,ICE=ice,LEATHER=leather,SNOW=snow,SAND=sand,RUST=rust,OCEAN=ocean,FOAM=foam,LAVAROCK=lavarock,STAR=star,STEEL=steel,EARTHSOIL=soil)
+MAKE=dict(GLASS=glass,WET=wet,STONE=stone,ICE=ice,LEATHER=leather,SNOW=snow,SAND=sand,RUST=rust,OCEAN=ocean,FOAM=foam,LAVAROCK=lavarock,STAR=star,STEEL=steel,EARTHSOIL=soil,CLOUD=cloud,CLIFF=cliff)
 make=lambda k:MAKE[k]()
 def fog(M): # air between camera and thing: far things sink into the haze (costs nothing, no noise)
     N=Nodes.__new__(Nodes);N.T=M.node_tree;N.v={};o=[n for n in N.T.nodes if n.type=='OUTPUT_MATERIAL'][0];src=o.inputs[0].links[0].from_socket

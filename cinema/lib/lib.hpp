@@ -11,7 +11,7 @@
 #include <functional>
 #include <string>
 using namespace kitchen;
-const int WATER=PANE,LAVA=PITCH,GLASS=30,WET=31,STONE=32,ICE=33,LEATHER=34,SNOW=35,SAND=36,RUST=37,OCEAN=38,FOAM=39,LAVAROCK=40,STAR=41,STEEL=42,SOIL=43;
+const int WATER=PANE,LAVA=PITCH,GLASS=30,WET=31,STONE=32,ICE=33,LEATHER=34,SNOW=35,SAND=36,RUST=37,OCEAN=38,FOAM=39,LAVAROCK=40,STAR=41,STEEL=42,SOIL=43,CLOUD=44,CLIFF=45;
 struct Mood{V dir{0,.5f,-1};float rad=.5f,spin=-.5f;V zen{.006f,.013f,.045f},mid{.022f,.052f,.15f},hor{.085f,.18f,.38f};float stars=1,expo=.88f,key=8,front=150;V keyC{.72f,.86f,1};V keyD{0,0,0};float lamps[4]={0,0,0,0};
  float crack=0,brk=0,rings=0,moon=0,space=0,fstop=11,lava=0;V earthC{0,-1000,0};float earthR=1000,earth=0;V pole{0,.374f,.927f};float haze=.75f;V frontC{1,.88f,.76f};
  float clouds=0;V cloudC{.6f,.65f,.75f};float fog=0;V fogC{.1f,.15f,.25f};float rim=1,env=0,envK=1,wind=1,sunlit=0;}G;
@@ -19,6 +19,7 @@ struct Mood{V dir{0,.5f,-1};float rad=.5f,spin=-.5f;V zen{.006f,.013f,.045f},mid
 enum{APARTMENT=1,LOBBY,SUNSET,CITYNIGHT,CITY};
 struct Film{Stage&d;float t,L,p;int i,fi;Pose m,o;bool M_=true,O_=true;V ey{0,1.5f,5},tg{0,2,0},fo{0,2,0};float kf=.95f,roll=0,shake=0,quake=0;Out om,oo;function<void()> after;};
 // ================= effects: volumes and lights (drawn by fx.py) =================
+
 struct FxR{float a[20];};inline vector<FxR> FX;
 void fx(int k,V p,V size,float dens,float age,float seed,V col,float a0=0,float a1=0,float a2=0){FX.push_back({{float(k),p.x,p.y,p.z,size.x,size.y,size.z,dens,age,seed,col.x,col.y,col.z,a0,a1,a2,0,0,0,0}});}
 // p = the source on the ground, h = height, w = width, k = how thick. lean = wind
@@ -33,17 +34,18 @@ void explosion(V p,float r,float age,float k=1,float seed=1){if(age<=0||age>=1)r
  fx(5,p+Y*(r*.5f*age),gray(r*(.25f+.75f*g)),(16/r)*k*sat((1-age)*3),age*2.2f,seed,c,2.1f/r,0,h);lamp(p+Z*r*.6f,{1,.50f,.18f},(2600*powf(sat(1-age*2.2f),2)+260*h)*r*r*.35f,r*.4f);}
 void beam(V a,V b,float r,float t,float k=1,V c={.7f,.85f,1},float seed=1){fx(6,a,b,1.1f*k,t,seed,c,r);}
 void flash(V p,V c,float watt){lamp(p,c,watt,1.2f);}
+#include "shapes.hpp"
 // ================= effects: solid things (real geometry) =================
 V ballistic(V p,V v,float a,float floor=0,float g=9.8f){V q=p+v*a-Y*(.5f*g*a*a);if(q.y<floor&&v.y>0){float ta=(v.y+sqrtf(v.y*v.y+2*g*max(0.f,p.y-floor)))/g,b=a-ta,vy=(g*ta-v.y)*.35f;q=p+v*ta;q.y=floor;q+=V{v.x,0,v.z}*(.45f*min(b,.7f));q.y+=max(0.f,vy*b-.5f*g*b*b);}return q;}
 V burst(int n,float up){V r=norm(V{bipolar(n*3+1),bipolar(n*3+2),bipolar(n*3+3)});r.y=abs(r.y)*up+.15f*up;return r;}
 void sparks(Stage& d,V p,float age,int n=120,float speed=5,V c={330,170,50},int seed=1,float floor=0){for(int k=0;k<n;k++){int h=seed*1009+k;float life=.35f+.75f*rnd(h+7);if(age>life||age<=0)continue;V v=burst(h,1.1f)*(speed*(.35f+rnd(h+9)));V a=ballistic(p,v,age,floor),b=ballistic(p,v,max(0.f,age-.035f),floor);float f=1-age/life;if(len(a-b)<.004f)continue;d.bar(STAR,b,a,.002f+.004f*f,c*(.25f+.75f*f),5,.007f*f+.002f);}}
 void embers(Stage& d,V p,V box,float t,int n=60,V c={330,140,30}){for(int k=0;k<n;k++){float a=frac(rnd(k+31)+t*(.18f+.2f*rnd(k+5)));V q=p+V{bipolar(k+1)*box.x+.25f*sinf(t*2+k),a*box.y,bipolar(k+77)*box.z};d.ell(STAR,q,gray((.006f+.010f*rnd(k+3))*sinf(a*pi)+.001f),c,{},6);}}
-void debris(Stage& d,V p,float age,int n=40,float speed=5,int mat=STONE,V c=rgb(0x8a8078),float size=.12f,int seed=1,float floor=0,float up=1.4f){if(age<=0)return;for(int k=0;k<n;k++){int h=seed*2003+k;float z=size*(.35f+1.1f*sq(rnd(h+4)));V v=burst(h,up)*(speed*(.4f+.8f*rnd(h+6)));V q=ballistic(p,v,age,floor+z*.6f);float w=min(age,1.1f)*(5+9*rnd(h+8));d.ell(mat,q,V{z,z*(.6f+.5f*rnd(h+1)),z*(.6f+.6f*rnd(h+2))},c*(.75f+.5f*rnd(h+3)),ry(w)*rx(w*.7f+k),8,.45f);}}
+void debris(Stage& d,V p,float age,int n=40,float speed=5,int mat=STONE,V c=rgb(0x8a8078),float size=.12f,int seed=1,float floor=0,float up=1.4f){if(age<=0)return;for(int k=0;k<n;k++){int h=seed*2003+k;float z=size*(.35f+1.1f*sq(rnd(h+4)));V v=burst(h,up)*(speed*(.4f+.8f*rnd(h+6)));V q=ballistic(p,v,age,floor+z*.6f);float w=min(age,1.1f)*(5+9*rnd(h+8));V e=V{z,z*(.6f+.5f*rnd(h+1)),z*(.6f+.6f*rnd(h+2))};if(mat==SNOW)clump(d,q,z,h,ry(w)*rx(w*.7f+k),c);else rock(d,q,e,h,c*(.75f+.5f*rnd(h+3)),ry(w)*rx(w*.7f+k),mat);}}
 void shards(Stage& d,V p,float age,int n=50,float speed=4,int mat=GLASS,V c=rgb(0xdff4f2),float size=.13f,int seed=1,float floor=0){if(age<=0)return;for(int k=0;k<n;k++){int h=seed*3001+k;V v=burst(h,.9f)*(speed*(.3f+rnd(h+6)));V q=ballistic(p,v,age,floor+.01f);float z=size*(.3f+rnd(h+4)),w=min(age,.9f)*(6+10*rnd(h+8));M B=q.y<floor+.03f?ry(k*1.7f)*rx(pi*.5f):ry(w)*rx(w*.8f+k);int b=d.verts.size();
  V P[4]={{-z,-z*.5f,0},{z*(.4f+.6f*rnd(h+1)),-z*.7f*rnd(h+2),0},{z*bipolar(h+3)*.6f,z*(.5f+rnd(h+5)*.8f),0},{-z*.7f,z*.4f,0}};for(int s0:{-1,1})for(auto&u:P)d.verts.push_back({q+B*(u+Z*(.008f*s0)),c,u,B.z*float(s0)});
  auto Q=[&](int i,int j,int l){d.faces.push_back({b+i,b+j,b+l,mat});};Q(4,5,6);Q(4,6,7);Q(1,0,2);Q(2,0,3);for(int e=0;e<4;e++){int f=(e+1)%4;Q(e,f,4+e);Q(f,4+f,4+e);}}}
 void splash(Stage& d,V p,float age,float r=1,V c=rgb(0x5fa9c4),int seed=1){if(age<=0||age>1.6f)return;float h=r*max(0.f,3.1f*age-3.6f*age*age),R=r*(.35f+.9f*sqrtf(age)),f=sat((1.0f-age)*2);
- if(h>.02f)d.grid(OCEAN,96,14,[&](float u,float v){float a=u*tau,j=.62f+.38f*noise(V{cosf(a)*3.3f,sinf(a)*3.3f,seed*3.f})+.18f*sinf(a*13);V q{cosf(a),0,sinf(a)};return Vertex{p+q*(R*(1+.38f*v*v))+Y*(h*v*j),mix(c,rgb(0xf4fdff),v*v),{u,v,0}};},true);
+ if(h>.02f)d.grid(OCEAN,96,14,[&](float u,float v){float a=u*tau,j=.62f+.38f*noise(V{cosf(a)*3.3f,sinf(a)*3.3f,seed*3.f})+.18f*sinf(a*13);V q{cosf(a),0,sinf(a)};V l=q*(R*(1+.38f*v*v))+Y*(h*v*j);return Vertex{p+l,mix(c,rgb(0xf4fdff),v*v),l};},true);
  for(int k=0;k<220;k++){int q=seed*4001+k;float a=rnd(q)*tau,g=.5f+rnd(q+1);V v=V{cosf(a)*r*(1.1f+rnd(q+2)),r*4.6f*g,sinf(a)*r*(1.1f+rnd(q+2))};V e=p+V{cosf(a),0,sinf(a)}*(R*.5f)+v*age-Y*(4.9f*age*age);if(e.y<p.y)continue;float z=r*(.012f+.035f*sq(rnd(q+3)))*(.4f+.6f*f);d.ell(OCEAN,e,V{z,z*1.25f,z},c,{},7);}}
 void rain(Stage& d,float t,int n=500,float k=1,V box={6,6,7},float slant=.12f){for(int i=0;i<n*k;i++){float u=frac(rnd(i+9)-t*(1.7f+.5f*rnd(i+4)));V q{bipolar(i+1)*box.x,u*box.y,1.5f-rnd(i+800)*box.z};d.bar(OCEAN,q,q+V{slant*.3f,.30f,0},.0035f,rgb(0xcfe6f2),4);}}
 void snowfall(Stage& d,float t,int n=500,V box={6,6,7}){for(int i=0;i<n;i++){float u=frac(rnd(i+9)-t*(.10f+.09f*rnd(i+4)));d.ell(SNOW,{bipolar(i+1)*box.x+.25f*sinf(t*1.3f+i),u*box.y,1.5f-rnd(i+800)*box.z},gray(.012f+.018f*rnd(i+6)),rgb(0xffffff),{},6);}}
@@ -98,6 +100,7 @@ void lie(Pose& a,V at){a.hip=at+Y*.28f;a.pitch=-pi*.5f+.12f;for(int k=0;k<2;k++)
 void jump(Pose& a,float u,float h=.6f){float q=4*u*(1-u);a.hip.y+=h*q;a.squash+=.05f*q;for(int k=0;k<2;k++)a.foot[k].y+=.18f*q;}
 void crew(Stage& d,V at,int look,float yaw,const char*mood,V see){Pose a;a.hip=at+Y*.99f;a.yaw=yaw;a.look=see;feel(a,mood);actor(d,TOWN[look%3],a);}
 #include "alps.hpp"
+#include "ocean.hpp"
 // ================= every frame =================
 void scene(Film& f); // the episode writes this
 void Stage::run(int fi){
@@ -109,8 +112,8 @@ void Stage::run(int fi){
  if(f.M_)f.om=actor(*this,MUSTAFA,f.m);if(f.O_)f.oo=actor(*this,OMAR,f.o);if(f.after)f.after();
  Shot c;c.eye=f.ey;c.target=f.tg;c.width=len(f.ey-f.tg)*f.kf;c.roll=f.roll;c.shake=f.shake;look(*this,c,f.fo,t);if(faces.empty())box(MATTE,{0,-3000,4000},{1,1,1},ink);
  const char*D=getenv("DUMP");
- if(D){char nm[300];snprintf(nm,300,"%s/%04d.bin",D,fi);FILE*h=fopen(nm,"wb");int n=verts.size(),k=faces.size();fwrite(&n,4,1,h);fwrite(&k,4,1,h);
-  for(auto&v:verts){float a[6]={v.p.x,v.p.y,v.p.z,v.col.x,v.col.y,v.col.z};fwrite(a,4,6,h);}for(auto&q:faces){int a[4]={q.a,q.b,q.c,q.m};fwrite(a,4,4,h);}
+ if(D){char nm[300];snprintf(nm,300,"%s/%04d.bin",D,fi);FILE*h=fopen(nm,"wb");int n=-int(verts.size()),k=faces.size();fwrite(&n,4,1,h);fwrite(&k,4,1,h);
+  for(auto&v:verts){float a[9]={v.p.x,v.p.y,v.p.z,v.col.x,v.col.y,v.col.z,v.uv.x,v.uv.y,v.uv.z};fwrite(a,4,9,h);}for(auto&q:faces){int a[4]={q.a,q.b,q.c,q.m};fwrite(a,4,4,h);}
   V e=cam.eye;vector<float> x{e.x,e.y,e.z,cam.axes.x.x,cam.axes.x.y,cam.axes.x.z,cam.axes.y.x,cam.axes.y.y,cam.axes.y.z,cam.axes.z.x,cam.axes.z.y,cam.axes.z.z,cam.focal/rw,G.dir.x,G.dir.y,G.dir.z,G.rad,G.spin,len(f.fo-e)};
   auto v3=[&](V a){x.push_back(a.x);x.push_back(a.y);x.push_back(a.z);};v3(G.zen);v3(G.mid);v3(G.hor);for(float a:{G.stars,G.expo,G.key})x.push_back(a);v3(G.keyC);v3(G.keyD);x.push_back(G.front);v3(G.frontC);for(float a:G.lamps)x.push_back(a);
   for(float a:{G.crack,G.brk,G.rings,G.moon,G.space,G.fstop,G.lava,G.earth,G.earthR,G.haze,t})x.push_back(a);v3(G.earthC);v3(G.pole);

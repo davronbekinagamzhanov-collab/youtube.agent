@@ -2,7 +2,7 @@
 # record (20 floats): kind, x,y,z, sx,sy,sz, density, age, seed, r,g,b, a0..a6   (engine axes: x right, y up, z to the viewer)
 import bpy,math
 from mathutils import Vector,Matrix
-SMOKE,STEAM,DUST,FIRE,BOOM,BEAM,LAMP,MIST,FLASH=range(1,10)
+SMOKE,STEAM,DUST,FIRE,BOOM,BEAM,LAMP,MIST,FLASH,WHITE=range(1,11)
 W=lambda x,y,z:Vector((x,-z,y))
 class Nodes:
     def __init__(s,M):s.T=M.node_tree;s.T.nodes.clear();s.v={}
@@ -56,10 +56,13 @@ def volume(kind):
     else:
         v=N.comb(m('MULTIPLY',x,ax),m('MULTIPLY',y,ay),m('MULTIPLY',z,az));vs=N.new('VectorMath');vs.operation='SCALE';N.put(v,vs.inputs[0]);N.put(sc,vs.inputs['Scale']);v=vs.outputs[0]
         n=N.noise(v,1.1,8,.6,m('MULTIPLY_ADD',age,.5,seed));r=m('SQRT',m('ADD',m('ADD',m('MULTIPLY',x,x),m('MULTIPLY',y,y)),m('MULTIPLY',z,z)))
-        if kind==MIST:D=m('MULTIPLY',m('MULTIPLY',N.ss(.35,.75,n),N.ss(1.,.35,r)),den)
+        if kind==WHITE:
+            big=N.noise(v,.9,3,.5,m('MULTIPLY_ADD',age,.35,seed));e=m('SUBTRACT',m('ADD',.56,m('ADD',m('MULTIPLY',m('SUBTRACT',big,.5),1.25),m('MULTIPLY',m('SUBTRACT',n,.5),.95))),r);e=m('SUBTRACT',e,m('MULTIPLY',N.ss(-.30,-.62,z),em));D=m('MULTIPLY',m('MULTIPLY',N.ss(0.,.16,e),N.ss(1.,.88,r)),den)
+        elif kind==MIST:D=m('MULTIPLY',m('MULTIPLY',N.ss(.35,.75,n),N.ss(1.,.35,r)),den)
         else:
             e=m('SUBTRACT',m('ADD',.62,m('MULTIPLY',m('SUBTRACT',n,.5),1.5)),r);D=m('MULTIPLY',m('MULTIPLY',N.ss(0.,.12 if kind==BOOM else .30,e),N.ss(1.,.85,r)),den)
     P=N.new('VolumePrincipled');N.put(col,P.inputs['Color']);N.put(D,P.inputs['Density']);P.inputs['Anisotropy'].default_value=.25
+    if kind==WHITE:P.inputs['Anisotropy'].default_value=.0;N.put(N.ramp(h,[(0,(.50,.62,.90)),(.45,(.80,.88,1.)),(1,(1.,.98,.95))]),P.inputs['Emission Color']);N.put(m('MULTIPLY',D,.30),P.inputs['Emission Strength'])
     if kind==BOOM: # hot gas breaks out between dark billows
         n2=N.noise(v,2.3,6,.62,m('MULTIPLY_ADD',age,.8,m('ADD',seed,7.)));T=m('MULTIPLY',N.ss(.34,.66,m('ADD',n2,m('MULTIPLY',m('SUBTRACT',.75,r),.55))),em,cl=True);N.put(N.ramp(T,HOT),P.inputs['Emission Color']);N.put(m('MULTIPLY',m('MULTIPLY',m('POWER',T,2.),D),m('MULTIPLY_ADD',em,3.4,.0)),P.inputs['Emission Strength'])
     N.put(P.outputs[0],N.new('OutputMaterial').inputs['Volume']);return M,N

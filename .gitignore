@@ -5,3 +5,4 @@ video/public/sfx/
 .DS_Store
 .env
 __pycache__/
+__pycache__/

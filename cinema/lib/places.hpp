@@ -45,7 +45,7 @@ void splitTown(Stage& d,float g,float t){ // g 0..1: the street opens along a zi
 }
 float ridge(float x,float z,float f){float a=0,k=1;for(int i=0;i<5;i++){a+=k*(1-abs(noise(V{x*f,7.f*i,z*f}))*2.f);k*=.5f;f*=2.07f;}return a*.5f;}
 void rockGrid(Stage& d,int nu,int nv,float x0,float x1,float z0,float z1,auto h,float snow){
- d.grid(MATTE,nu,nv,[&](float u,float v){float x=mix(x0,x1,u),z=mix(z0,z1,v),y=h(x,z);float e=.25f,sl=abs(h(x+e,z)-y)/e+abs(h(x,z+e)-y)/e;float sn=s(1.55f,.75f,sl+.35f*noise(V{x*2,1,z*2}))*s(snow-1.5f,snow+.8f,y);
+ d.grid(CLIFF,nu,nv,[&](float u,float v){float x=mix(x0,x1,u),z=mix(z0,z1,v),y=h(x,z);float e=.25f,sl=abs(h(x+e,z)-y)/e+abs(h(x,z+e)-y)/e;float sn=s(1.55f,.75f,sl+.35f*noise(V{x*2,1,z*2}))*s(snow-1.5f,snow+.8f,y);
   V c=mix(rgb(0x6e6672),rgb(0x4a4552),.5f+.5f*noise(V{x*1.3f,y*3,z*1.3f}));return Vertex{V{x,y,z},mix(c,rgb(0xf3f7ff),sn),{x,y,z}};});}
 void mountain(Stage& d,float t,float slope,bool flood,float fy=-9.6f){
  auto h=[&](float x,float z){float base=slope*z,edge=max(0.f,abs(x+.2f*sinf(z))-2.0f)+max(0.f,-z-3.4f)*(slope>0?.0f:1.f);float r=ridge(x,z,.35f);return base-edge*(.80f+.35f*r)+.16f*r*sat(edge*2)+.05f*noise(V{x*2.5f,0,z*2.5f})*(slope>0?1.f:.6f);};
