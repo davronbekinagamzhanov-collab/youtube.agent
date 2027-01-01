@@ -1,0 +1,1 @@
+{"name":"samsa-engine","private":true,"type":"module","dependencies":{"three":"0.188.0","playwright-core":"*","@fontsource/archivo":"*","@fontsource/doto":"*"}}

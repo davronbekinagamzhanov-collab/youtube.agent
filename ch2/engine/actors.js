@@ -1,0 +1,68 @@
+// Герой «You» и курица Самса: суставы, позы, лицо
+import * as T from './node_modules/three/build/three.module.js';
+export const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.75,...o});
+const sh=m=>{m.castShadow=m.receiveShadow=true;return m};
+export const ball=(r,m,sx=1,sy=1,sz=1)=>{const o=sh(new T.Mesh(new T.SphereGeometry(r,28,20),m));o.scale.set(sx,sy,sz);return o};
+export const box=(x,y,z,m)=>sh(new T.Mesh(new T.BoxGeometry(x,y,z),m));
+export const cyl=(a,b,h,m,n=24)=>sh(new T.Mesh(new T.CylinderGeometry(a,b,h,n),m));
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+function seg(r1,r2,m){const g=new T.Group(),c=sh(new T.Mesh(new T.CylinderGeometry(r2,r1,1,16,1,true),m)),a=ball(r1,m),b=ball(r2,m);g.add(c,a,b);g.set=(p,q)=>{const d=q.clone().sub(p),l=d.length();c.position.copy(p).addScaledVector(d,.5);c.scale.set(1,l,1);c.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());a.position.copy(p);b.position.copy(q)};return g}
+function ik(a,t,l1,l2,hint){const d=t.clone().sub(a);let L=d.length();const mx=l1+l2-.002;if(L>mx){d.multiplyScalar(mx/L);L=mx}const x=(l1*l1-l2*l2+L*L)/(2*L),h=Math.sqrt(Math.max(0,l1*l1-x*x)),u=d.clone().normalize(),n=hint.clone().addScaledVector(u,-hint.dot(u)).normalize();return [a.clone().addScaledVector(u,x).addScaledVector(n,h),a.clone().add(d)]}
+export const POSE={// by высота таза, bp наклон вперёд, br вбок, yaw, hp/hy/hr голова, l/r руки (от таза), lf/rf ступни
+ idle:{},
+ press:{yaw:-1.45,r:[-.16,.52,.52],hp:.1},look:{yaw:-.9,hy:-.5,hp:-.05},window:{yaw:.95,l:[.26,.50,.42],r:[-.26,.56,.42],bp:.08,hp:.08},
+ lookdown:{bp:.42,hp:.45,l:[.2,-.02,.34],r:[-.2,-.02,.34],yaw:.25},lookhen:{yaw:-.75,hy:-.35,hp:.12,r:[-.22,.02,.1]},ears:{l:[.23,.74,.06],r:[-.23,.74,.06],hp:.15},
+ cold:{l:[-.10,.30,.25],r:[.10,.34,.25],hp:.15,by:.84,shiver:1},giddy:{br:.16,hr:-.2,l:[.55,.5,.18],r:[-.5,.25,.2],sway:1},lean:{yaw:-.7,br:.05,bp:.12,hr:.14,hp:.05,r:[-.1,.3,.36],l:[.25,0,.05]},
+ slump:{by:.80,bp:.28,hp:.4,hr:.12,l:[.27,-.05,.14],r:[-.27,-.05,.14],lf:[.14,.05],rf:[-.16,-.02]},wave:{yaw:.55,r:[-.46,.86,.16],l:[.26,-.02,.06],wave:1,hr:.06},
+ sit:{by:.13,bp:-.12,hp:.42,hr:.22,l:[.30,.02,.16],r:[-.30,.02,.16],lf:[.16,.74],rf:[-.16,.7]},mask:{l:[.07,.60,.27],r:[-.07,.60,.27],hp:.02},
+ choke:{l:[.07,.48,.2],r:[-.07,.46,.2],bp:.22,hp:.2,by:.82,shiver:.5},clap:{yaw:-.6,l:[.05,.40,.36],r:[-.05,.40,.36],clap:1},kneel:{by:.40,bp:.5,hp:.25,yaw:.3,l:[.14,-.18,.5],r:[-.14,-.2,.5],lf:[.15,.28],rf:[-.16,-.32]},
+ shrug:{l:[.44,.34,.22],r:[-.44,.34,.22],hr:.16,sh:.03},backdoor:{yaw:Math.PI,bp:.34,by:.78,l:[.2,.52,.44],r:[-.2,.52,.44],lf:[.16,-.3],rf:[-.16,-.38],hy:.9,hp:-.1,shiver:.3},
+ lookup:{hp:-.55,bp:-.10,l:[.26,-.02,.05],r:[-.26,-.02,.05]},startle:{bp:-.18,by:.83,l:[.36,.56,.25],r:[-.36,.56,.25],yaw:.5,hp:-.05},duck:{by:.55,bp:.4,hp:.1,l:[.16,.80,.12],r:[-.16,.80,.12],lf:[.18,.12],rf:[-.18,.02]},
+ ready:{bp:.1,by:.80,l:[.52,.30,.1],r:[-.52,.30,.1],hp:-.05,lf:[.17,0],rf:[-.17,0]},happy:{l:[.3,.80,.12],r:[-.3,.80,.12],hp:-.1,bounce:1},talk:{yaw:-.8,hy:-.1,l:[.3,.28,.34],r:[-.1,.38,.38],talk:1},reach:{yaw:-1.35,bp:.3,r:[-.12,.46,.56],l:[.12,.44,.56]},
+ float:{fl:1,l:[.50,.42,.16],r:[-.5,.34,.2],lf:[.16,-.22,.14],rf:[-.15,-.06,.05]},hand:{fl:1,yaw:.5,r:[-.05,.66,.58],l:[.42,.2,.12],lf:[.16,-.2,.1],rf:[-.15,-.06,.05]},hover:{fl:1,yaw:-1.25,bp:.3,r:[-.08,.40,.56],l:[.36,.3,.1],lf:[.16,-.35,.16],rf:[-.15,-.22,.1]},
+ suit:{l:[.28,.2,.25],r:[-.28,.2,.25]},suitfall:{by:.45,bp:-.75,hp:-.3,l:[.5,.3,.1],r:[-.5,.4,0],lf:[.16,.5],rf:[-.16,.36]},suitup:{r:[-.34,.72,.2],l:[.28,0,.1]}};
+const BASE={by:.90,bp:0,br:0,yaw:.18,hp:0,hy:0,hr:0,sh:0,fl:0,l:[.27,-.06,.05],r:[-.27,-.06,.05],lf:[.11,.02,0],rf:[-.11,-.02,0]};
+export const FACE={ok:[0,0,0,.25,1],happy:[.12,.1,0,.8,1],hm:[.18,-.15,0,-.05,.9],shock:[.45,.1,.75,0,1.28],worry:[.1,-.55,0,-.6,1.05],fear:[.3,-.6,.42,-.4,1.2],flat:[-.02,0,0,0,.72],giddy:[.3,.1,.35,1,1],tired:[-.1,-.3,.12,-.3,.5],sleep:[-.05,-.15,.1,0,.03],focus:[-.25,.45,0,-.1,.8],awe:[.35,0,.38,.3,1.15],talk:[.1,0,.3,.3,1]};// бровь вверх, наклон, рот открыт, улыбка, глаза
+export function makeYou(){
+ const g=new T.Group(),SK=M(0xc98d68,{roughness:.6}),SHI=M(0xdbe8f5),TR=M(0x2c3550),LO=M(0x6b3a22,{roughness:.35}),HA=M(0x2b1b14),TIE=M(0xe8612c),WH=M(0xffffff,{roughness:.25}),BK=M(0x16100e,{roughness:.2}),LIP=M(0x7d3a34);
+ const body=new T.Group();g.add(body);const hip=ball(.155,TR,1.05,.8,.8),chest=new T.Group();
+ const tor=sh(new T.Mesh(new T.CapsuleGeometry(.155,.25,10,24),SHI));tor.position.y=.27;tor.scale.set(1.12,1,.78);const shb=ball(.13,SHI,1.62,.62,.85);shb.position.y=.46;
+ const tie=box(.05,.28,.012,TIE);tie.position.set(0,.34,.126);tie.rotation.x=-.03;const knot=box(.06,.05,.03,TIE);knot.position.set(0,.50,.112);const col=sh(new T.Mesh(new T.TorusGeometry(.073,.02,10,24),SHI));col.rotation.x=Math.PI/2-.15;col.position.set(0,.535,.005);
+ const belt=cyl(.165,.165,.035,LO);belt.scale.set(1.04,1,.78);belt.position.y=.05;chest.add(tor,shb,tie,knot,col,belt);
+ const neck=cyl(.055,.062,.12,SK);neck.position.y=.56;chest.add(neck);const head=new T.Group();head.position.y=.62;chest.add(head);
+ const sk=ball(.155,SK,.93,1.1,.98);sk.position.y=.115;const jaw=ball(.115,SK,.95,.8,.95);jaw.position.set(0,.03,.03);const nose=ball(.026,SK,.85,1.1,1.2);nose.position.set(0,.095,.160);head.add(sk,jaw,nose);
+ for(const s of[-1,1]){const e=ball(.035,SK,.5,1,.8);e.position.set(s*.146,.10,-.005);head.add(e)}
+ const hair=sh(new T.Mesh(new T.SphereGeometry(.164,28,18,0,Math.PI*2,0,Math.PI*.5),HA));hair.scale.set(.97,1.06,1.02);hair.position.set(0,.128,-.022);hair.rotation.x=-.42;head.add(hair);
+ for(let i=0;i<11;i++){const a=-1.0+2.0*i/10,b=ball(.05,HA,1.15,.62,1);b.position.set(Math.sin(a)*.118-.012,.252-Math.abs(a)*.030+(i%2)*.008,.088*Math.cos(a)+.012);b.rotation.z=-a*.7+.35;head.add(b)}
+ for(const q of[-1,1]){const b=ball(.03,HA,.45,1.5,.9);b.position.set(q*.145,.15,.045);head.add(b)}
+ const E=[];for(const s of[-1,1]){const k=new T.Group();k.position.set(s*.054,.128,.132);const w=ball(.029,WH,.95,1.1,.6),p=ball(.0155,BK,1,1,.5);p.position.z=.0145;const hl=ball(.0045,new T.MeshBasicMaterial({color:0xffffff}));hl.position.set(.005,.006,.023);k.add(w,p,hl);const lid=sh(new T.Mesh(new T.SphereGeometry(.0335,20,12,0,Math.PI*2,0,Math.PI*.5),SK));lid.scale.set(1,1.1,.72);k.add(lid);const br=sh(new T.Mesh(new T.CapsuleGeometry(.0085,.045,6,10),HA));br.rotation.z=Math.PI/2;br.position.set(s*.056,.19,.142);head.add(k,br);E.push({k,p,hl,lid,br,s,w})}
+ const mo=new T.Group();mo.position.set(0,.035,.142);head.add(mo);const open=ball(.03,M(0x3a0f12),1,1,.35);mo.add(open);const N=9,lips=[];for(let i=0;i<N;i++){const b=ball(.0075,LIP);mo.add(b);lips.push(b)}
+ const beard=new T.Group();head.add(beard);for(let i=0;i<46;i++){const a=-1.45+2.9*(i%23)/22,r=i<23?0:1,b=ball(.03,HA,1,1.1,.9);b.position.set(Math.sin(a)*.128,.045-.055*Math.cos(a)*1.0-r*.032+Math.abs(Math.sin(a))*.045,.022+Math.cos(a)*.118);beard.add(b)}
+ const mask=new T.Group();const mc=ball(.07,M(0xf2b61c,{roughness:.4}),1,.95,.7);mc.position.set(0,.045,.158);const bag=ball(.05,new T.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.45,roughness:.2}),.8,1.3,.5);bag.position.set(0,-.06,.18);const st=new T.Mesh(new T.TorusGeometry(.155,.005,6,40),WH);st.rotation.x=Math.PI/2;st.position.y=.07;mask.add(mc,bag,st);head.add(mask);
+ const helm=new T.Group();const hs=new T.Mesh(new T.SphereGeometry(.245,32,20),new T.MeshPhysicalMaterial({color:0xcfe6ff,transparent:true,opacity:.2,roughness:.05}));hs.position.y=.11;const hr=cyl(.19,.2,.06,M(0xb9bec6,{metalness:.7,roughness:.35}));hr.position.y=-.07;helm.add(hs,hr);head.add(helm);
+ body.add(hip,chest);const L=[-1,1].map(s=>{const ua=seg(.056,.046,SHI),fa=seg(.045,.037,SHI),h=new T.Group(),pm=ball(.045,SK,.8,1,.62),th=ball(.016,SK,1,1.8,1);th.position.set(-s*.032,.012,.02);h.add(pm,th);for(let i=0;i<4;i++){const f=sh(new T.Mesh(new T.CapsuleGeometry(.0115,.038,4,8),SK));f.position.set((i-1.5)*.019,.05,.006);h.add(f)}const ul=seg(.088,.066,TR),ll=seg(.064,.05,TR),ft=new T.Group(),f1=ball(.06,LO,.85,.62,1.75);f1.position.set(0,-.005,.05);const so=box(.1,.018,.2,M(0x2a1710));so.position.set(0,-.04,.05);ft.add(f1,so);g.add(ua,fa,h,ul,ll,ft);return{s,ua,fa,h,ul,ll,ft}});
+ const mats={SHI,TR,LO,SK,TIE};const cur={};
+ g.pose=(P,t,prev,k)=>{const a={...BASE,...POSE[P]},b={...BASE,...POSE[prev]||{}};const mx=(x,y)=>Array.isArray(x)||Array.isArray(y)?[0,1,2].map(i=>(y[i]||0)+((x[i]||0)-(y[i]||0))*k):(y||0)+((x||0)-(y||0))*k;const c={};for(const n of new Set([...Object.keys(a),...Object.keys(b)]))c[n]=mx(a[n]??0,b[n]??0);
+  const br=Math.sin(t*1.7)*.006,sv=(c.shiver||0)*Math.sin(t*47)*.006,sw=(c.sway||0)*Math.sin(t*1.6)*.09;
+  body.position.set(sv+(c.sway||0)*Math.sin(t*1.6)*.05,c.by+br+(c.bounce||0)*Math.abs(Math.sin(t*6))*.05,0);body.rotation.set(0,0,0);chest.rotation.set(c.bp,0,c.br+sw);head.rotation.set(c.hp+Math.sin(t*.9)*.02,c.hy+Math.sin(t*.57)*.05,c.hr+Math.sin(t*.7)*.02+sw*.5,'YXZ');g.rotation.set(c.fl*Math.sin(t*.5)*.16,c.yaw+c.fl*Math.sin(t*.31)*.25,c.fl*Math.sin(t*.43)*.22);g.position.y=c.fl*(.24+.07*Math.sin(t*.8));
+  chest.updateMatrix();body.updateMatrix();const bm=body.matrix.clone().multiply(chest.matrix);
+  for(const o of L){const s=o.s,S=V(s*.205,.47+c.sh,0).applyMatrix4(bm),q=s>0?c.l:c.r;let h=V(q[0],q[1],q[2]);if(s<0&&c.wave)h.x+=Math.sin(t*9)*.08*c.wave;if(c.clap)h.x+=s*(.05+.05*Math.sin(t*16))*c.clap;if(c.talk)h.y+=Math.sin(t*4+s)*.05*c.talk;if(c.fl)h.y+=Math.sin(t*.9+s)*.04;h=h.applyMatrix4(bm);const[e,w]=ik(S,h,.265,.25,V(s*.7,-.6,-.5));o.ua.set(S,e);o.fa.set(e,w);const d=w.clone().sub(e).normalize();o.h.position.copy(w).addScaledVector(d,.03);o.h.quaternion.setFromUnitVectors(V(0,1,0),d);
+   const H=V(s*.085,-.01,0).add(body.position),f=s>0?c.lf:c.rf;const A=V(f[0],.07+(f[2]||0),f[1]);if(c.fl)A.z+=Math.sin(t*.8+s*1.3)*.05;const[kn,an]=ik(H,A,.43,.42,V(s*.12,.1,1));o.ul.set(H,kn);o.ll.set(kn,an);o.ft.position.copy(an).add(V(0,-.012,0));o.ft.rotation.set((f[2]||0)*1.6*c.fl+(c.by<.2?-1.1:0),s*.12,0)}};
+ g.face=(F,t,prev,k,talk,o)=>{const a=FACE[F]||FACE.ok,b=FACE[prev]||a,c=a.map((x,i)=>b[i]+(x-b[i])*k);let ey=c[4];const bl=(t*.31+.2)%1;if(bl<.035)ey*=Math.abs(bl-.0175)/.0175;const lx=o.lx||0,ly=o.ly||0;
+  for(const e of E){const op=Math.min(1,ey);e.w.scale.set(.95*Math.max(1,ey*.95),1.1*Math.max(1,ey),.6);e.lid.rotation.x=-1.25*op+.35;e.lid.visible=ey<1.12;e.p.position.set(lx*.012,ly*.012,.0145);e.hl.position.set(lx*.012+.005,ly*.012+.006,.023);e.hl.visible=e.p.visible=ey>.15;e.w.visible=ey>.1;e.lid.scale.set(1,1.1,ey<.15?.95:.72);if(ey<.15)e.lid.rotation.x=.9;e.br.position.y=.185+c[0]*.045;e.br.rotation.z=Math.PI/2+e.s*(-.12+c[1]*.55)}
+  const op=Math.max(c[2],talk);open.visible=op>.05;open.scale.set(.75+.25*(1-op),.2+op*.95,.35);open.position.y=-.004-op*.006;const sm=c[3],w=.036+.008*Math.abs(sm);lips.forEach((l,i)=>{const x=(i/(N-1)-.5)*2;l.visible=op<.3;l.position.set(x*w,(x*x-.45)*sm*.02,.008-.010*x*x)})};
+ g.parts={mask,helm,beard,mats,head,chest};helm.visible=false;mask.visible=false;return g}
+export function makeHen(){
+ const g=new T.Group(),W=M(0xfff6e6,{roughness:.9}),W2=M(0xe9d9bd,{roughness:.9}),RD=M(0xd7261e,{roughness:.55}),OR=M(0xf0a020,{roughness:.5}),BK=M(0x120c0a,{roughness:.15});
+ const b=ball(.15,W,1.22,.98,.95);b.position.y=.135;const fr=ball(.11,W,1,1.05,.95);fr.position.set(.085,.165,0);g.add(b,fr);
+ for(let i=0;i<5;i++){const f=ball(.07,i%2?W2:W,1.5,.42,.35);f.position.set(-.17-.012*i,.20+.03*i,(i-2)*.024);f.rotation.z=-.75-.12*i;g.add(f)}
+ const wing=[-1,1].map(s=>{const w=new T.Group();w.position.set(.03,.185,s*.125);for(let i=0;i<3;i++){const f=ball(.085,i?W2:W,1.25-.15*i,.68-.1*i,.24);f.position.set(-.05-.035*i,-.035-.012*i,s*.01*(3-i));w.add(f)}g.add(w);return w});
+ const nk=new T.Group();nk.position.set(.13,.20,0);g.add(nk);const n1=ball(.068,W,1,1.55,.95);n1.position.set(.012,.05,0);const hd=new T.Group();hd.position.set(.03,.14,0);nk.add(n1,hd);const h=ball(.062,W,1.05,1,.95);hd.add(h);
+ for(let i=0;i<4;i++){const c=ball(.021,RD,1,1.5-.15*Math.abs(i-1.3),.5);c.position.set(.035-.026*i,.064-.006*Math.abs(i-1),0);hd.add(c)}
+ const bk=sh(new T.Mesh(new T.ConeGeometry(.021,.055,14),OR));bk.rotation.z=-Math.PI/2-.12;bk.position.set(.078,-.006,0);const wt=ball(.016,RD,.7,1.5,.9);wt.position.set(.058,-.042,0);hd.add(bk,wt);
+ const ey=[-1,1].map(s=>{const k=new T.Group();k.position.set(.028,.012,s*.05);const a=ball(.0165,M(0xf6a51e),1,1,.6),p=ball(.0095,BK,1,1,.6);p.position.z=s*.008;const q=ball(.003,new T.MeshBasicMaterial({color:0xffffff}));q.position.set(.003,.004,s*.0135);const lid=ball(.0185,W2,1,1,.62);k.add(a,p,q,lid);hd.add(k);return lid});
+ const legs=new T.Group();g.add(legs);for(const s of[-1,1]){const l=cyl(.008,.008,.11,OR,8);l.position.set(.01,-.02,s*.05);legs.add(l);for(let i=-1;i<2;i++){const c=cyl(.005,.004,.06,OR,6);c.rotation.z=Math.PI/2;c.rotation.y=i*.5;c.position.set(.035,-.075,s*.05-i*.014);legs.add(c)}}legs.visible=false;
+ const mask=ball(.046,M(0x3aa0c8,{roughness:.35}),1.1,.95,.95);mask.position.set(.078,-.008,0);hd.add(mask);mask.visible=false;
+ g.act=(t,o)=>{const q=Math.floor(t*.9),r=x=>{const s=Math.sin(x*127.1)*43758.5;return s-Math.floor(s)};const k=Math.min(1,(t*.9-q)*9);const A=r(q),B=r(q-1);hd.rotation.y=(o.look??((B+(A-B)*k)-.5)*1.7);hd.rotation.x=((r(q+40)-.5)*.5)*k;nk.position.y=.20+Math.sin(t*1.9)*.004+(o.up||0);b.scale.y=.98+.018*Math.sin(t*1.9);ey.forEach(l=>{l.visible=((t*.43+.1)%1)<.04||!!o.sleep});
+  const f=o.fl||0;wing.forEach((w,i)=>{const s=i?1:-1;w.rotation.x=s*-(f*(.9+.5*Math.sin(t*5)));});legs.visible=f>0;legs.rotation.z=Math.sin(t*2)*.25;nk.rotation.z=(o.peck||0)*-1.1;mask.visible=!!o.mask};
+ g.scale.setScalar(1.18);return g}

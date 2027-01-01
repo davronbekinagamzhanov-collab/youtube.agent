@@ -1,0 +1,5 @@
+engine/node_modules/
+engine/package-lock.json
+episodes/*/vo/
+episodes/*/mix.wav
+__pycache__/
