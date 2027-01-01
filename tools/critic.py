@@ -22,6 +22,14 @@ for k, why in {"goal": "чего герой хочет и что постави�
     if ep >= "ep052" and not ST.get(k): bad.append(f"story.{k}: нет ({why})")
 if ep >= "ep052" and len(E.get("twists", [])) < 3: bad.append("twists: нужно 3 поворота подряд, каждый удивляет")
 if ep >= "ep052" and len(E.get("sfx", [])) < len(L): bad.append(f"звуков {len(E.get('sfx', []))}: нужно хотя бы по одному на реплику, на само действие")
+B0 = (E.get("board") or [{}])[0].get("show", "")   # 01.01.2027: в ep052 герой появился только на третьей секунде
+if ep >= "ep052" and not re.search(r"мустаф|омар|геро|лиц[оа]|рук[аи]", B0.lower()): bad.append("board[0]: в нулевом кадре нет героя. Кто это делает, видно сразу: лицо или руки и поступок вместе")
+if ep >= "ep055":
+    H = E.get("hook", {})
+    for k, why in {"context": "о чём ролик, с первых слов", "lean": "деталь, из-за которой хочется дальше", "snap": "слово, которое ломает ожидание, до 4-й секунды"}.items():
+        if not H.get(k): bad.append(f"hook.{k}: нет ({why})")
+    if not E.get("question"): bad.append("question: один главный вопрос зрителя, ответ только в последней трети")
+    if len(E.get("rehooks", [])) < 3: bad.append("rehooks: минимум 3 места (номера реплик), где вопрос становится острее")
 snd = json.load(open("cinema/lib/snd/index.json"))
 for o in E.get("sfx", []):
     if o["s"].startswith("lib:") and o["s"][4:] not in snd: bad.append(f"нет такого звука: {o['s']}")
