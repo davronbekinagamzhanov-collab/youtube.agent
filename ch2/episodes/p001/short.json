@@ -1,0 +1,411 @@
+{
+"id": "p001",
+"title": "One Mask. Two Of You.",
+"voice": "am_michael",
+"speed": 1.04,
+"lead": 0.12,
+"biggest": null,
+"beats": [
+[
+"cold",
+"One mask. Two of you. Thirty thousand feet up.",
+{
+"cams": [
+"duo",
+"face"
+],
+"pose": "holdmask",
+"face": "fear",
+"alt": [
+8.95,
+8.96
+],
+"tuc": "60 SEC",
+"scarf": 1,
+"m": "tension",
+"sfx": [
+[
+"samsa_ask",
+0,
+0.5,
+0
+]
+]
+}
+],
+[
+"",
+"You breathe.",
+{
+"cams": [
+"face"
+],
+"pose": "maskon",
+"face": "focus",
+"alt": [
+8.95,
+8.96
+],
+"tuc": "50 SEC",
+"mask": 1,
+"hmask": 0,
+"gap": 0.05,
+"sfx": [
+[
+"airrush",
+0.1,
+0.5
+]
+]
+}
+],
+[
+"",
+"She breathes.",
+{
+"cams": [
+"hen"
+],
+"pose": "reach",
+"face": "worry",
+"alt": [
+8.95,
+8.96
+],
+"tuc": "40 SEC",
+"mask": 0,
+"hmask": 1,
+"gap": 0.05,
+"sfx": [
+[
+"airrush",
+0.1,
+0.45
+]
+]
+}
+],
+[
+"",
+"You breathe.",
+{
+"cams": [
+"face"
+],
+"pose": "maskon",
+"face": "fear",
+"alt": [
+8.95,
+8.96
+],
+"tuc": "30 SEC",
+"mask": 1,
+"hmask": 0,
+"sp": 1.1,
+"gap": -0.05,
+"sfx": [
+[
+"airrush",
+0.1,
+0.5
+],
+[
+"heart",
+0.8,
+0.7
+]
+]
+}
+],
+[
+"",
+"She breathes.",
+{
+"cams": [
+"hen"
+],
+"pose": "reach",
+"face": "worry",
+"alt": [
+8.95,
+8.96
+],
+"tuc": "20 SEC",
+"mask": 0,
+"hmask": 1,
+"sp": 1.1,
+"gap": -0.05,
+"sfx": [
+[
+"airrush",
+0.1,
+0.45
+],
+[
+"heart",
+0.8,
+0.8
+]
+]
+}
+],
+[
+"",
+"It's not enough for two.",
+{
+"cams": [
+"face"
+],
+"pose": "holdmask",
+"face": "sad",
+"alt": [
+8.95,
+8.96
+],
+"tuc": "10 SEC",
+"mask": 0,
+"hmask": 0,
+"m": "off",
+"gap": 0.35,
+"sfx": [
+[
+"heart",
+0,
+0.9
+]
+]
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"hen"
+],
+"pose": "holdmask",
+"face": "sad",
+"alt": [
+8.95,
+8.96
+],
+"dur": 0.9,
+"tuc": "10 SEC",
+"hlook": 2,
+"hshiver": 1
+}
+],
+[
+"",
+"Keep it.",
+{
+"cams": [
+"bothc"
+],
+"pose": "reach",
+"face": "sad",
+"alt": [
+8.95,
+8.96
+],
+"tuc": "5 SEC",
+"hmask": 1,
+"hmat": 0.1,
+"m": "sad",
+"gap": 0.7,
+"sp": 0.86
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"slump"
+],
+"pose": "slide",
+"face": "sleepy",
+"alt": [
+8.95,
+8.96
+],
+"dur": 1.5,
+"tuc": "0 SEC",
+"sfx": [
+[
+"thump",
+0.25,
+0.7
+]
+]
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"slumpw"
+],
+"pose": "slide",
+"face": "sleep",
+"alt": [
+8.95,
+8.96
+],
+"dur": 1.1,
+"dark": 1,
+"m": "off",
+"sfx": [
+[
+"heart",
+0.2,
+0.7
+]
+]
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"slumpc"
+],
+"pose": "slide",
+"face": "sleep",
+"alt": [
+8.95,
+8.96
+],
+"dur": 1.0,
+"peck": 1,
+"sfx": [
+[
+"samsa_tap",
+0.05,
+1
+]
+]
+}
+],
+[
+"",
+"She's pecking you. She's standing up. She never stands up.",
+{
+"cams": [
+"slumpc",
+"wake0"
+],
+"pose": "wake",
+"face": "tired",
+"alt": [
+8.95,
+8.96
+],
+"peck": 0.5,
+"stand": 0.01,
+"mask2": 2,
+"m": "sneaky",
+"gap": 0.35
+}
+],
+[
+"",
+"There's a second mask. She was sitting on it.",
+{
+"cams": [
+"jmask"
+],
+"pose": "wake",
+"face": "shock",
+"alt": [
+8.95,
+8.96
+],
+"stand": 1,
+"mask2": 1,
+"m": "off",
+"gap": 0.5,
+"sfx": [
+[
+"ding2",
+0.15,
+0.7
+]
+]
+}
+],
+[
+"",
+"The whole time.",
+{
+"cams": [
+"wake0"
+],
+"pose": "wake",
+"face": "flat",
+"alt": [
+8.95,
+8.96
+],
+"stand": 1,
+"mask2": 1,
+"gap": 0.7,
+"sp": 0.92
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"hen"
+],
+"pose": "wake",
+"face": "flat",
+"alt": [
+8.95,
+8.96
+],
+"dur": 1.1,
+"stand": 1,
+"mask2": 1,
+"hlook": 2,
+"sfx": [
+[
+"samsa_cluck",
+0.25,
+0.8
+]
+]
+}
+],
+[
+"",
+"Samsa.",
+{
+"cams": [
+"wake0"
+],
+"pose": "wake",
+"face": "flat",
+"alt": [
+8.95,
+8.96
+],
+"stand": 1,
+"mask2": 1,
+"gap": 1.5,
+"sp": 0.84,
+"sfx": [
+[
+"samsa_answer",
+0.9,
+0.7
+]
+]
+}
+]
+]
+}

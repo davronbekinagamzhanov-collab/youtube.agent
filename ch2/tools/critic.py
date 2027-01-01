@@ -24,7 +24,17 @@ if x:bad.append(f"запрещённые темы или чужие бренды
 if re.search(r"[—–]",txt):warn.append("длинные тире в речи: голос читает их плохо")
 lens=[len(b[1].split()) for b in B]
 if max(lens)>46:warn.append(f"есть реплика на {max(lens)} слов, разбить")
-cams=[b[2].get("cam") for b in B];rep=max(cams.count(c) for c in set(cams))
+sh=f"{R}/{ep}/short.json"
+if not os.path.exists(sh):bad.append("нет отдельной истории для Short (short.json)")
+else:
+    sw=len(re.findall(r"[\w']+"," ".join(b[1] for b in json.load(open(sh))["beats"])))
+    if sw>90:bad.append(f"Short: {sw} слов, можно до 90")
+mus=[b[2]["m"] for b in B if b[2].get("m")]
+if len({x for x in mus if x!="off"})<4:bad.append("музыкальных тем меньше четырёх")
+if mus.count("off")<3:bad.append("настоящих тишин меньше трёх")
+if not any("big1" in b[2] for b in B):bad.append("нет одного самого сильного удара (big1)")
+if not B[0][2].get("shake"):warn.append("первый кадр спокойный: беда должна уже идти")
+cams=[(b[2].get("cams") or [b[2].get("cam")])[0] for b in B];rep=max(cams.count(c) for c in set(cams))
 if rep>len(B)*.16:warn.append(f"один ракурс {rep} раз")
 if sum(c==d for c,d in zip(cams,cams[1:]))>3:warn.append("одинаковые ракурсы подряд")
 for p in sorted(glob.glob(R+"/*/story.json")):

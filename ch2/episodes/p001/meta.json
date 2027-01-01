@@ -1,26 +1,102 @@
-{"title":"What If Your Elevator Never Stopped Going Up?",
-"alt_titles":["You Take an Elevator. It Doesn't Stop at the Roof.","How High Could You Ride an Elevator Before You Pass Out?"],
-"hook":"You press four. The elevator passes four, then forty, then the roof.",
-"question":"How high do you get before your body quits?",
-"clue":"Samsa sits on the STOP button from the very first shot.",
-"twist":"The stop button worked the whole time. It was under the chicken.",
-"set":"glass elevator","made_for_kids":false,"category":"27","realistic_ai":false,
-"description":"You press four. The elevator doesn't stop at four. Or forty. Or the roof.\nThis is how high you would get, minute by minute, with real numbers, one bad sock, and a chicken named Samsa.\n\nWould you press the button? Tell me why.\n",
-"tags":["what if","elevator to space","how high can you go","time of useful consciousness","armstrong limit","everest","space elevator","science story","animated story","what if you"],
-"pinned":"Samsa was sitting on the answer from the very first shot. When did you notice?",
-"thumb_text":["IT DIDN'T","STOP"],
-"sources":[
-["Time of useful consciousness by altitude","https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_61-107B_CHG_1.pdf"],
-["Armstrong limit, 63,000 ft","https://www.nasa.gov/?p=168211"],
-["Jim LeBlanc, 1966 vacuum exposure","https://www.guinnessworldrecords.com/world-records/447311-highest-equivalent-altitude-exposure-survived"],
-["Highest bird, 37,000 ft","https://www.guinnessworldrecords.com/world-records/70927-highest-flying-birds"],
-["Pure oxygen is not enough above 40,000 ft","https://rosap.ntl.bts.gov/view/dot/87457/dot_87457_DS1.pdf"],
-["Weather balloons, size and burst height","https://www.weather.gov/epz/upperair"],
-["Alan Eustace, highest jump, 135,890 ft","https://airandspace.si.edu/stories/editorial/new-high-altitude-jump"],
-["Mesosphere, -130 F and meteors","https://scied.ucar.edu/learning-zone/atmosphere/layers-earths-atmosphere"],
-["Gravity at the space station","https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/"],
-["Carbon dioxide, 4% is immediately dangerous","https://www.cdc.gov/niosh/idlh/124389.html"],
-["Carbon dioxide breathed out per day","https://ohsonline.com/Articles/2006/07/Carbon-Dioxide-Measures-Up-as-a-Real-Hazard"],
-["Radiation belts and slow space elevators","https://blogs.egu.eu/geolog/2012/03/05/geosciences-column-promise-and-challenges-of-space-elevators-for-tourism/"]],
-"math":"Speed 10 m/s. Cabin about 10 cubic meters. Door 3.5 x 7 ft at 14.7 psi. The blackout point is our estimate from the FAA table.",
-"short":{"from":55,"to":60,"title":"You take an elevator to space. You do not float."}}
+{
+ "title": "What If Your Elevator Never Stopped Going Up?",
+ "alt_titles": [
+  "Your Elevator Never Stops. You Have One Chicken.",
+  "How High Can One Elevator Take You?"
+ ],
+ "hook": "You pressed four. That was forty floors ago.",
+ "question": "How high can you get before you break your promise to Samsa?",
+ "clue": "You put Samsa down by the buttons yourself, and she bites when you try to look under her.",
+ "twist": "You set her on the stop button, and the egg under her hatched: moving her would have ended the ride and lost the chick.",
+ "set": "glass elevator",
+ "made_for_kids": false,
+ "category": "27",
+ "realistic_ai": false,
+ "description": "You pressed four. That was forty floors ago.\nThere is a hole in the roof, a storm coming, and a scared chicken named Samsa next to you. You tell her one thing: I've got you.\n\nEvery height, every minute and every number in this story is real. The chicken is not.\n\nIn the first minute, would you have moved her? Tell me why.\n",
+ "tags": [
+  "what if",
+  "elevator to space",
+  "how high can you go",
+  "time of useful consciousness",
+  "armstrong limit",
+  "everest",
+  "space elevator",
+  "science story",
+  "animated story",
+  "what if you"
+ ],
+ "pinned": "Be honest: in the first minute, would you have moved the chicken?",
+ "thumb_text": [
+  "DON'T LOOK DOWN"
+ ],
+ "sources": [
+  [
+   "Time of useful consciousness by altitude",
+   "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_61-107B_CHG_1.pdf"
+  ],
+  [
+   "Armstrong limit, 63,000 ft",
+   "https://www.nasa.gov/?p=168211"
+  ],
+  [
+   "Jim LeBlanc, 1966 vacuum exposure",
+   "https://www.guinnessworldrecords.com/world-records/447311-highest-equivalent-altitude-exposure-survived"
+  ],
+  [
+   "Highest bird, 37,000 ft",
+   "https://www.guinnessworldrecords.com/world-records/70927-highest-flying-birds"
+  ],
+  [
+   "Pure oxygen is not enough above 40,000 ft",
+   "https://rosap.ntl.bts.gov/view/dot/87457/dot_87457_DS1.pdf"
+  ],
+  [
+   "Weather balloons, size and burst height",
+   "https://www.weather.gov/epz/upperair"
+  ],
+  [
+   "Alan Eustace, highest jump, 135,890 ft",
+   "https://airandspace.si.edu/stories/editorial/new-high-altitude-jump"
+  ],
+  [
+   "Mesosphere, -130 F and meteors",
+   "https://scied.ucar.edu/learning-zone/atmosphere/layers-earths-atmosphere"
+  ],
+  [
+   "Gravity at the space station",
+   "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/"
+  ],
+  [
+   "Carbon dioxide, 4% is immediately dangerous",
+   "https://www.cdc.gov/niosh/idlh/124389.html"
+  ],
+  [
+   "Carbon dioxide breathed out per day",
+   "https://ohsonline.com/Articles/2006/07/Carbon-Dioxide-Measures-Up-as-a-Real-Hazard"
+  ],
+  [
+   "Radiation belts and slow space elevators",
+   "https://blogs.egu.eu/geolog/2012/03/05/geosciences-column-promise-and-challenges-of-space-elevators-for-tourism/"
+  ],
+  [
+   "Hypoxia: feeling great and turning blue",
+   "https://www.faa.gov/pilots/training/airman_education/topics_of_interest/hypoxia"
+  ],
+  [
+   "Chicken eggs take 21 days",
+   "https://extension.okstate.edu/fact-sheets/artificial-incubation.html"
+  ]
+ ],
+ "math": "Speed 10 m/s (about 22 mph). Everest at 14 min 45 s. Cabin about 10 cubic meters. Door 3.5 x 7 ft at 14.7 psi, about 50,000 lb. Weight on day 14 is for a 170 lb person. The blackout point is our estimate from the FAA table.",
+ "short": {
+  "title": "One Mask. Two Of You.",
+  "description": "Thirty thousand feet. One mask. You, and a chicken named Samsa.\n\nThe whole ride is on the channel.",
+  "tags": [
+   "short story",
+   "animation",
+   "samsa",
+   "what if you",
+   "one mask"
+  ]
+ }
+}

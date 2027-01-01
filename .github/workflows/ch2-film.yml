@@ -20,7 +20,7 @@ jobs:
       - run: |
           mkdir -p $KOKORO; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
           [ -s $KOKORO/kokoro.onnx ] || curl -sfL -o $KOKORO/kokoro.onnx $B/kokoro-v1.0.onnx; [ -s $KOKORO/voices.bin ] || curl -sfL -o $KOKORO/voices.bin $B/voices-v1.0.bin
-          pip install -q kokoro-onnx==0.7.0 soundfile numpy; python ch2/engine/voice.py "$EP"; mkdir v; cp ch2/episodes/$EP/timing.json ch2/episodes/$EP/vo/voice.wav v/
+          pip install -q kokoro-onnx==0.7.0 soundfile numpy; python ch2/engine/voice.py "$EP"; python ch2/engine/voice.py "$EP" short.json; mkdir v; cp ch2/episodes/$EP/timing.json ch2/episodes/$EP/short-timing.json v/; tar cf v/vo.tar -C ch2/episodes/$EP vo
       - uses: actions/upload-artifact@v4
         with: { name: voice, path: v, retention-days: 7 }
   film:
@@ -36,13 +36,13 @@ jobs:
         with: { node-version: "22" }
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg
-          cp v/timing.json ch2/episodes/$EP/; cd ch2/engine; npm i --silent; npx playwright-core install --with-deps chromium >/dev/null
+          cp v/*timing.json ch2/episodes/$EP/; cd ch2/engine; npm i --silent; npx playwright-core install --with-deps chromium >/dev/null
       - env: { K: "${{ matrix.k }}" }
         run: |
           cd ch2/engine; mkdir -p /tmp/o
           if [ "$K" = 12 ]; then
-            read A B < <(python3 -c "import json;T=json.load(open('../episodes/$EP/timing.json'))['beats'];s=json.load(open('../episodes/$EP/meta.json'))['short'];a=max(0,T[s['from']]['t']-.25);b=T[s['to']]['t']+T[s['to']]['d']+.45;print(round(a*24),round(b*24))")
-            VERT=1 node render.mjs $EP video $A $B /tmp/o/short.mp4
+            N=$(python3 -c "import json;print(int(json.load(open('../episodes/$EP/short-timing.json'))['total']*24))")
+            STORY=short VERT=1 node render.mjs $EP video 0 $N /tmp/o/short.mp4
           else
             read A B < <(python3 -c "import json;n=int(json.load(open('../episodes/$EP/timing.json'))['total']*24);k=$K;print(n*k//12,n*(k+1)//12)")
             node render.mjs $EP video $A $B /tmp/o/$(printf %02d $K).mp4
@@ -61,13 +61,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: in, merge-multiple: true }
       - run: |
-          D=ch2/episodes/$EP; mkdir -p $D/vo; cp in/timing.json $D/; cp in/voice.wav $D/vo/
-          python ch2/engine/audio.py $EP
+          D=ch2/episodes/$EP; mkdir -p $D/vo; cp in/*timing.json $D/; tar xf in/vo.tar -C $D
+          python ch2/engine/audio.py $EP; python ch2/engine/audio.py $EP short.json
           for k in 00 01 02 03 04 05 06 07 08 09 10 11; do echo "file '$PWD/in/$k.mp4'"; done > l.txt
           ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -i $D/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart $EP.mp4
-          read A B < <(python3 -c "import json;T=json.load(open('$D/timing.json'))['beats'];s=json.load(open('$D/meta.json'))['short'];a=max(0,T[s['from']]['t']-.25);b=T[s['to']]['t']+T[s['to']]['d']+.45;print(round(a*24)/24,round(b*24)/24)")
-          python ch2/engine/audio.py $EP $A $B short.wav
-          ffmpeg -y -loglevel error -i in/short.mp4 -i short.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart $EP-short.mp4; ls -la *.mp4
+          ffmpeg -y -loglevel error -i in/short.mp4 -i $D/short-mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart $EP-short.mp4; ls -la *.mp4
           python ch2/tools/qa.py $EP.mp4 long; python ch2/tools/qa.py $EP-short.mp4 short
       - if: always()
         env: { GH_TOKEN: "${{ github.token }}" }

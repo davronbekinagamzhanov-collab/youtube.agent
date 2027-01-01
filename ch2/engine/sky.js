@@ -2,9 +2,9 @@
 import * as T from './node_modules/three/build/three.module.js';
 export const SUN=new T.Vector3(.55,.62,.56).normalize();
 export function makeSky(w,h){
- const u={h:{value:1},inv:{value:new T.Matrix4()},cp:{value:new T.Vector3()},sun:{value:SUN},belts:{value:0},time:{value:0},px:{value:.001},tilt:{value:0}};
+ const u={h:{value:1},inv:{value:new T.Matrix4()},cp:{value:new T.Vector3()},sun:{value:SUN},belts:{value:0},time:{value:0},px:{value:.001},tilt:{value:0},night:{value:0}};
  const mat=new T.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,vertexShader:`varying vec2 v;void main(){v=position.xy;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`
- precision highp float;varying vec2 v;uniform float h,belts,time,px,tilt;uniform mat4 inv;uniform vec3 cp,sun;const float R=6371.;
+ precision highp float;varying vec2 v;uniform float h,belts,time,px,tilt,night;uniform mat4 inv;uniform vec3 cp,sun;const float R=6371.;
  float H(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y);}
  float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+vec2(1,1)),f.x),f.y);}
  float F(vec2 p,int n){float a=.5,s=0.;for(int i=0;i<7;i++){if(i>=n)break;s+=a*N(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
@@ -31,12 +31,13 @@ export function makeSky(w,h){
      vec2 so=sun.xz*(h<60.?2.2:30.);col*=1.-.35*smoothstep(.5,.75,F((q+so)/520.+vec2(time*.002,4.),4));col=mix(col,vec3(1.02,1.03,1.06),ca);}
    col*=li;float path=(1.-exp(-h/7.))*7./max(.02,-d.y);float fog=1.-exp(-path/mix(120.,105.,smoothstep(0.,30.,h)));col=mix(col,mix(hor,vec3(.40,.62,.90),smoothstep(1.5,9.,h))*.95,clamp(fog,0.,.96)*mix(1.,.42,smoothstep(45.,140.,h)));
    float rim=pow(1.-max(0.,dot(n,-d)),3.);col+=vec3(.16,.40,.9)*rim*smoothstep(200.,4000.,h)*li*.7;
-   float edge=smoothstep(0.,px*3.2,-el);col=mix(zen+hor*mix(.95,1.25,black),col,edge);
-  }else{float e=max(el,0.);float a=exp(-e/sc);col=zen+hor*a*mix(.95,1.25,black)*(1.-.0*h);
+   if(night>0.){vec2 g1=q/9.,gi=floor(g1);float pop=(.12+smoothstep(.40,.64,F(q/420.+3.,5)))*(1.-.5*sea);float pt=pow(H(gi),5.)*smoothstep(.5,.1,length(fract(g1)-.5));vec2 g2=q/3.2;float pf=pow(H(floor(g2)),14.)*smoothstep(.5,.1,length(fract(g2)-.5));vec3 li2=vec3(1.6,1.0,.45)*(pt*4.+pf*5.+.10)*pop*pop*(1.-.8*clamp(path*.05,0.,.7));col=mix(col,col*vec3(.030,.040,.075)+li2,night);}
+   float edge=smoothstep(0.,px*3.2,-el);col=mix(mix(zen+hor*mix(.95,1.25,black),vec3(.10,.55,.34),night),col,edge);
+  }else{float e=max(el,0.);float a=exp(-e/sc);col=zen+mix(hor,vec3(.10,.55,.34)*(.7+.6*F(vec2(d.x*30.,time*.3),3)),night)*a*mix(.95,1.25,black);
    if(h<2.4){float t=(2.6-h)/max(d.y,.03);vec2 q=d.xz*t;float c=smoothstep(.50,.78,F(q/2.1+vec2(time*.004,1.),5));col=mix(col,vec3(1.,1.,1.02),c*exp(-t/26.)*.95);}
    if(black>0.){vec3 g=d*190.;vec3 id=floor(g);float s=H(id.xy+id.z*17.3);vec3 f=fract(g)-.5;float st=step(.985,s)*smoothstep(.30,.0,length(f))*(.35+1.5*fract(s*913.));col+=st*black*(1.-a)*vec3(.9,.95,1.1);
      float mw=F(d.xy*4.+d.z*3.,5);col+=vec3(.05,.05,.09)*smoothstep(.45,.8,mw)*exp(-pow(dot(d,normalize(vec3(.4,.5,-.75))),2.)*9.)*black;}
-   float s=max(0.,dot(d,sun));col+=vec3(1.,.93,.78)*(pow(s,2600.)*14.+pow(s,mix(60.,420.,black))*.5);}
+   float s=max(0.,dot(d,sun))*(1.-night);col+=vec3(1.,.93,.78)*(pow(s,2600.)*14.+pow(s,mix(60.,420.,black))*.5);}
   if(belts>0.){float w=sin(d.y*9.+sin(d.x*5.+time*.5)*.8+time*.35);float g=pow(max(0.,w),6.)*.5+pow(max(0.,sin(d.y*14.-d.x*3.+time*.5)),10.)*.4;col+=belts*g*mix(vec3(.55,.18,.85),vec3(.15,.75,.65),.5+.5*sin(d.x*4.))*.42;}
   col=pow(max(col,0.),vec3(1.75));gl_FragColor=vec4(col,1.);}`});
  const sc=new T.Scene();const q=new T.Mesh(new T.PlaneGeometry(2,2),mat);q.frustumCulled=false;sc.add(q);

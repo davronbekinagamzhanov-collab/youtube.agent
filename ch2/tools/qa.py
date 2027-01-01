@@ -12,11 +12,13 @@ if not L and not 15<=D<=60:bad.append(f"Short {D:.0f} с, нужно 15–60")
 r=sh(["ffmpeg","-hide_banner","-i",F,"-af","ebur128=peak=true,silencedetect=n=-50dB:d=2.5","-vf","blackdetect=d=1.2:pix_th=.03,freezedetect=n=-62dB:d=3","-f","null","-"]).stderr.decode()
 q=re.findall(r"I:\s+(-?[\d.]+) LUFS",r);lu=float(q[-1]) if q else -99
 if not -16<=lu<=-12.5:bad.append(f"громкость {lu}")
+q=re.findall(r"LRA:\s+([\d.]+) LU",r);lra=float(q[-1]) if q else 0
+if L and lra<4:bad.append(f"звук плоский: LRA {lra}, нужно от 4")
 for k,n in(("silence_start","тишина"),("black_start","чёрный экран"),("freeze_start","застывшая картинка")):
     m=re.findall(k+r": ?([\d.]+)",r)
     m=[x for x in m if float(x)<D-9]
     if m:bad.append(f"{n} на {m[:5]} с")
 x=np.frombuffer(sh(["ffmpeg","-loglevel","error","-i",F,"-vf","fps=6,scale=64:36","-f","rawvideo","-pix_fmt","gray","-"]).stdout,np.uint8).reshape(-1,36,64).astype(np.float32);d=np.abs(np.diff(x,axis=0)).mean((1,2));cuts=int((d>18).sum())
-print(f"{K}: {D:.1f} с, {lu} LUFS, движение {d.mean():.1f}, крупных смен {cuts}, свет {x.mean():.0f}")
+print(f"{K}: {D:.1f} с, {lu} LUFS, LRA {lra}, движение {d.mean():.1f}, крупных смен {cuts}, свет {x.mean():.0f}")
 if x[:6].mean()<25:bad.append("первый кадр тёмный")
 [print("БРАК",b) for b in bad];[print("смотреть",b) for b in warn];sys.exit(bool(bad))

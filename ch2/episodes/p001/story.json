@@ -1,100 +1,2829 @@
-{"id":"p001","title":"What If Your Elevator Never Stopped Going Up?","voice":"am_michael","speed":1.06,
-"beats":[
-["cold","You step into a glass elevator and press four.",{"cam":"street","pose":"press","alt":[0.004,0.006],"face":"ok"}],
-["","You are going to pick up a sandwich. It is a good day.",{"cam":"front","pose":"idle","alt":[0.006,0.03],"face":"happy"}],
-["","The elevator passes four.",{"cam":"panel","pose":"look","alt":[0.03,0.05],"face":"ok","sfx":["ding2"]}],
-["","It passes forty.",{"cam":"wide","pose":"look","alt":[0.12,0.2],"face":"hm"}],
-["","It passes the roof. Which is strange, because the roof was the last part of the building.",{"cam":"roof","pose":"window","alt":[0.24,0.36],"face":"shock","sfx":["whoosh"]}],
-["","You press four again. You press every button there is, and nothing happens.",{"cam":"panel2","pose":"press","alt":[0.38,0.5],"face":"worry","sfx":["typing"]}],
-["","You are going up at twenty two miles an hour, which doesn't sound like much. But at this speed, you reach space in under three hours.",{"cam":"far","pose":"window","alt":[0.5,0.9],"face":"worry","big":["22 MPH","STRAIGHT UP"]}],
-["","And this elevator was built for an office. It is not sealed. There is a gap under the door.",{"cam":"gap","pose":"lookdown","alt":[0.9,1.05],"face":"worry","sfx":["wind"]}],
-["","So here is the question. If nobody stops this thing, how high do you get before your body quits?",{"cam":"close","pose":"idle","alt":[1.05,1.2],"face":"fear","big":["HOW HIGH","DO YOU GET?"]}],
-["","Also, there is a chicken.",{"cam":"hen","pose":"lookhen","alt":[1.2,1.24],"face":"hm","sfx":["cartoonpop"],"gap":0.6}],
-["","She was here when you got in. She is sitting on the button panel, and she will not move. You have named her Samsa.",{"cam":"two","pose":"lookhen","alt":[1.24,1.4],"face":"hm"}],
-
-["CLOUDS","Two minutes up, and you are higher than the top floor of any building you have ever heard of. Your ears pop.",{"cam":"wide","pose":"ears","alt":[1.5,1.9],"face":"worry","sfx":["pop1"]}],
-["","It is getting cold. You lose about three and a half degrees for every thousand feet. You dressed for an office.",{"cam":"close","pose":"cold","alt":[1.9,2.3],"face":"worry"}],
-["","Five minutes. Ten thousand feet. You go through a cloud.",{"cam":"cloudin","pose":"window","alt":[2.5,3.2],"face":"hm","sfx":["gust"]}],
-["","From the inside, a cloud is just fog with better marketing.",{"cam":"front","pose":"idle","alt":[3.2,3.6],"face":"flat"}],
-["","Then you come out of the top, and for a moment it is honestly beautiful.",{"cam":"orbit","pose":"window","alt":[3.8,4.6],"face":"happy","sfx":["shimmer"]}],
-
-["THE COUNTDOWN","Nine minutes. Eighteen thousand feet. Half of all the air on Earth is now below your shoes.",{"cam":"down","pose":"lookdown","alt":[5.3,5.6],"face":"worry","big":["18,000 FT","HALF THE AIR IS BELOW YOU"]}],
-["","Up here, your brain runs on a timer. Pilots call it the time of useful consciousness. It is how long you can still think well enough to save yourself.",{"cam":"close","pose":"idle","alt":[5.6,6.0],"face":"fear","tuc":"20 MIN"}],
-["","At this height, you have about twenty minutes. Remember that number. We are going to watch it fall.",{"cam":"hud","pose":"idle","alt":[6.0,6.3],"face":"worry","tuc":"20 MIN","sfx":["heart"]}],
-["","The cruel part is that it feels great. Low oxygen can make you giddy, and very sure of yourself.",{"cam":"tilt","pose":"giddy","alt":[6.6,7.0],"face":"giddy","tuc":"10 MIN"}],
-["","You start to think Samsa has some really good ideas.",{"cam":"two","pose":"lean","alt":[7.0,7.2],"face":"giddy","tuc":"8 MIN"}],
-["","Twenty five thousand feet. Now you have three to five minutes.",{"cam":"low","pose":"slump","alt":[7.5,7.7],"face":"tired","tuc":"3 MIN","sfx":["heart"]}],
-["","And at fourteen minutes and forty five seconds, you pass the top of Mount Everest.",{"cam":"everest","pose":"window","alt":[8.6,8.85],"face":"shock","tuc":"2 MIN","big":["29,032 FT","TOP OF EVEREST"],"sfx":["wind"]}],
-["","People train for years and spend a fortune to stand up there. You did it in loafers.",{"cam":"everest2","pose":"wave","alt":[8.85,8.95],"face":"giddy","tuc":"2 MIN"}],
-["","And by our math, this is about where you fall asleep. No drama. You just sit down to rest your eyes.",{"cam":"sit","pose":"sit","alt":[8.95,9.1],"face":"sleep","tuc":"0 MIN"}],
-["","That is the honest end of this story. So, let's cheat.",{"cam":"black","pose":"sit","alt":[9.1,9.1],"face":"sleep","gap":0.5,"sfx":["scratch"]}],
-
-["THE CHEAT","An oxygen mask drops from the ceiling. You put yours on first, and then you help the chicken.",{"cam":"maskdrop","pose":"mask","alt":[9.3,9.6],"face":"ok","mask":1,"sfx":["cork"]}],
-["","Seventeen minutes. Thirty five thousand feet. A passenger jet goes by.",{"cam":"jet","pose":"window","alt":[10.6,10.7],"face":"hm","mask":1,"tuc":"45 SEC","big":["35,000 FT","CRUISING ALTITUDE"],"sfx":["airrush"]}],
-["","A man by the window looks at you. You look at him. Neither of you will ever talk about this.",{"cam":"jet2","pose":"wave","alt":[10.7,10.72],"face":"flat","mask":1,"tuc":"45 SEC"}],
-["","It is sixty five below zero out there. And without that mask, you would have under a minute.",{"cam":"front","pose":"cold","alt":[10.9,11.1],"face":"worry","mask":1,"tuc":"45 SEC","big":["-65°F",""]}],
-["","At thirty seven thousand feet, a vulture once flew into an airplane. That is the highest any bird has ever been found.",{"cam":"hen2","pose":"idle","alt":[11.1,11.27],"face":"hm","mask":1,"tuc":"40 SEC"}],
-["","Thirty seven thousand and one. Congratulations, Samsa.",{"cam":"hen","pose":"clap","alt":[11.278,11.3],"face":"happy","mask":1,"tuc":"40 SEC","sfx":["applause"],"gap":0.7}],
-["","Then, at forty thousand feet, the mask stops being enough.",{"cam":"close","pose":"choke","alt":[12.1,12.3],"face":"fear","mask":1,"tuc":"15 SEC","sfx":["thump"]}],
-["","You are breathing pure oxygen, and it doesn't matter. There isn't enough pressure left to push it into your blood.",{"cam":"low","pose":"choke","alt":[12.3,12.7],"face":"fear","mask":1,"tuc":"15 SEC"}],
-["","By forty three thousand, the timer says ten seconds. That is this sentence, one more breath, and then the lights go out.",{"cam":"hud","pose":"slump","alt":[13.1,13.3],"face":"tired","mask":1,"tuc":"10 SEC","sfx":["heart"]}],
-
-["THE SEAL","New plan. You seal the elevator. Every gap, every vent. You use chewing gum, tape, and one sock.",{"cam":"gap","pose":"kneel","alt":[13.5,13.9],"face":"focus","mask":1,"sfx":["tear","velcro"]}],
-["","And we fill it back up with normal air. Physics would like to know where that air came from. We are going to ignore physics, one time. That was your one.",{"cam":"two","pose":"shrug","alt":[14,14.6],"face":"flat","sfx":["airrush"]}],
-["","But now all that air wants out. It pushes on every inch of the door, with almost fifteen pounds.",{"cam":"door","pose":"backdoor","alt":[15,15.6],"face":"worry","sfx":["rattle"],"big":["14.7 LB","ON EVERY SQUARE INCH"]}],
-["","On one elevator door, that adds up to about fifty thousand pounds. Picture two empty school buses, leaning on it.",{"cam":"buses","pose":"backdoor","alt":[16,16.8],"face":"fear","sfx":["metal2"],"big":["50,000 LB","ON ONE DOOR"]}],
-["","The gum is having the worst day of its life.",{"cam":"gum","pose":"backdoor","alt":[17,17.2],"face":"worry","sfx":["squeak"]}],
-
-["THE LINE","Thirty two minutes. Sixty three thousand feet. This is called the Armstrong limit.",{"cam":"far","pose":"window","alt":[19.0,19.25],"face":"fear","tuc":"10 SEC","big":["63,000 FT","THE ARMSTRONG LIMIT"],"sfx":["boom"]}],
-["","Not that Armstrong. This one was an Air Force doctor.",{"cam":"front","pose":"shrug","alt":[19.25,19.5],"face":"flat","tuc":"10 SEC"}],
-["","Above this line, the air outside is so thin that water boils at the temperature of your body.",{"cam":"wide","pose":"window","alt":[19.8,20.6],"face":"fear","tuc":"10 SEC"}],
-["","Not your blood. Your veins keep that under pressure. But your tears. Your spit. The wet lining of your lungs.",{"cam":"close","pose":"idle","alt":[20.6,21.2],"face":"fear","tuc":"10 SEC","sfx":["bubbles"]}],
-["","We know what that feels like, because it happened to somebody.",{"cam":"orbit","pose":"idle","alt":[21.5,22.3],"face":"worry","tuc":"10 SEC"}],
-["","In 1966, a technician named Jim LeBlanc was testing a space suit in a NASA vacuum chamber, when his air hose came loose.",{"cam":"chamber","pose":"suit","alt":[22.3,22.4],"face":"ok","sfx":["airrush"],"big":["1966","HOUSTON, TEXAS"]}],
-["","He stayed awake for about fourteen seconds. The last thing he remembered was the spit on his tongue, starting to bubble.",{"cam":"chamber2","pose":"suitfall","alt":[22.4,22.5],"face":"fear","tuc":"14 SEC","sfx":["bubbles"]}],
-["","They got the air back in about a minute and a half. And he was fine.",{"cam":"chamber3","pose":"suitup","alt":[22.5,22.6],"face":"ok","gap":0.5}],
-
-["THE BLACK SKY","Around here, the sky does something wrong. It is the middle of the day, the sun is out, and it turns black.",{"cam":"lookup","pose":"lookup","alt":[25,29],"face":"awe","sfx":["drone"]}],
-["","At a hundred thousand feet, you meet a weather balloon. It left the ground about six feet wide. Now it is twenty.",{"cam":"balloon","pose":"window","alt":[30.3,30.5],"face":"hm","big":["100,000 FT","TOP OF THE BALLOONS"]}],
-["","This is where they come to pop.",{"cam":"balloon2","pose":"startle","alt":[30.5,30.55],"face":"shock","pop":1,"sfx":["pop1","snap"],"gap":0.6}],
-["","At sixty nine minutes, you pass the highest jump ever made. In 2014, Alan Eustace let go of a balloon up here, and fell faster than sound.",{"cam":"jump","pose":"lookdown","alt":[41.2,41.5],"face":"awe","big":["135,890 FT","HIGHEST JUMP EVER"],"sfx":["whoosh"]}],
-["","Everyone who has ever been higher than you are now needed a rocket. You needed a sandwich.",{"cam":"orbit","pose":"idle","alt":[42,46],"face":"flat"}],
-["","Two hours and twenty minutes. Fifty three miles. It is a hundred and thirty below, the coldest air on the planet.",{"cam":"wide","pose":"cold","alt":[84,85.5],"face":"worry","big":["-130°F","COLDEST AIR ON EARTH"]}],
-["","And this is where shooting stars burn up. From the ground, they are wishes. From here, they are traffic.",{"cam":"meteors","pose":"duck","alt":[86,88],"face":"shock","meteors":1,"sfx":["whoosh","zap"]}],
-
-["SPACE","Two hours, forty six minutes, and forty seconds. Sixty two miles. Ding.",{"cam":"far","pose":"window","alt":[99,100.4],"face":"awe","sfx":["ding2"],"big":["62 MILES","SPACE"]}],
-["","You get ready to float.",{"cam":"front","pose":"ready","alt":[101,102],"face":"happy","gap":0.9}],
-["","You do not float.",{"cam":"front","pose":"ready","alt":[102,103],"face":"flat","sfx":["wrong"],"gap":0.7}],
-["","Because gravity didn't go anywhere. Up here, it is still about ninety seven percent as strong as on the ground.",{"cam":"scale","pose":"idle","alt":[104,108],"face":"flat","big":["97%","OF NORMAL GRAVITY"]}],
-["","Astronauts float because they are falling. They go sideways so fast that they keep missing the planet.",{"cam":"orbitdemo","pose":"idle","alt":[120,140],"face":"hm","big":["17,500 MPH","SIDEWAYS"]}],
-["","You are not going sideways fast enough. You are in an elevator. You are just standing there. In space.",{"cam":"lonely","pose":"idle","alt":[150,170],"face":"flat"}],
-["","Eleven hours in, the space station goes by. It is doing almost five miles a second, so you don't see it. You see where it was.",{"cam":"iss","pose":"startle","alt":[401,402],"face":"shock","iss":1,"sfx":["whoosh"],"big":["250 MILES","SPACE STATION"]}],
-
-["THE REAL KILLER","Now, here is what nobody warns you about. The vacuum isn't what gets you. You are.",{"cam":"close","pose":"idle","alt":[420,440],"face":"fear","sfx":["heart"]}],
-["","Every hour, you breathe out around five gallons of carbon dioxide. And you sealed the door.",{"cam":"co2","pose":"idle","alt":[460,500],"face":"worry","co2":0.4}],
-["","In a box this size, it takes less than a day to reach four percent. Safety agencies call that immediately dangerous to life.",{"cam":"co2b","pose":"slump","alt":[600,700],"face":"tired","co2":1,"big":["4% CO2","IN ABOUT 21 HOURS"]}],
-["","Submarines and space stations have machines that clean the air. You have a chicken.",{"cam":"two","pose":"lookhen","alt":[720,760],"face":"flat","co2":1,"gap":0.5}],
-["","Fine. We will give you the machine. And food, and water. That is two. Physics has started writing things down.",{"cam":"gift","pose":"happy","alt":[800,860],"face":"happy","gift":1,"sfx":["register"]}],
-["","Because there is one place on this ride where you really would float. But it is twenty two thousand miles up. At this speed, that takes forty one days.",{"cam":"far","pose":"idle","alt":[900,1100],"face":"worry","gift":1,"big":["41 DAYS","TO GO"]}],
-
-["FORTY ONE DAYS","Day two. You enter the radiation belts. Apollo crossed them in hours. You will need weeks.",{"cam":"belts","pose":"idle","alt":[1400,2200],"face":"worry","gift":1,"belts":1,"day":2,"sfx":["hum"]}],
-["","Engineers who study real space elevators say a rider this slow could get a deadly dose. So the walls are lead now. That is three.",{"cam":"lead","pose":"shrug","alt":[3000,4200],"face":"flat","gift":1,"belts":1,"lead":1,"day":5,"sfx":["slam1"]}],
-["","Day nine. You explain your job to Samsa. She does not see the point of it either.",{"cam":"two","pose":"talk","alt":[7800,8000],"face":"talk","gift":1,"day":9}],
-["","Day twenty. Samsa still has not moved. Not once. You try to lift her, and she pecks you.",{"cam":"bite","pose":"reach","alt":[17200,17400],"face":"shock","gift":1,"day":20,"beard":0.5,"sfx":["squeak"]}],
-["","Day thirty three. You turned out fine. You have a beard, and a favorite wall.",{"cam":"front","pose":"lean","alt":[28500,28700],"face":"happy","gift":1,"day":33,"beard":1}],
-
-["THE TOP","Day forty one. Twenty two thousand, two hundred and thirty six miles. Your feet leave the floor.",{"cam":"float","pose":"float","alt":[35780,35786],"face":"awe","float":1,"gift":1,"day":41,"beard":1,"big":["22,236 MILES","WEIGHTLESS"],"sfx":["shimmer"]}],
-["","At this height, you go around the Earth exactly once a day, just like the ground under you. The falling and the turning finally match.",{"cam":"geo","pose":"float","alt":[35786,35786],"face":"happy","float":1,"gift":1,"day":41,"beard":1}],
-["","The whole planet fits behind your hand.",{"cam":"hand","pose":"hand","alt":[35786,35786],"face":"awe","float":1,"gift":1,"day":41,"beard":1}],
-["","The gum floats. The sock floats. And for the first time in forty one days, Samsa floats.",{"cam":"henfloat","pose":"float","alt":[35786,35786],"face":"hm","float":1,"henfloat":1,"gift":1,"day":41,"beard":1,"gap":0.5}],
-["","And there, on the panel, right where she was sitting, is an egg.",{"cam":"egg","pose":"float","alt":[35786,35786],"face":"awe","float":1,"henfloat":1,"gift":1,"day":41,"beard":1,"sfx":["sparkle"],"gap":0.4}],
-["","And under the egg, there is a button.",{"cam":"button","pose":"float","alt":[35786,35786],"face":"flat","float":1,"henfloat":1,"eggfloat":1,"gift":1,"day":41,"beard":1,"gap":0.9}],
-["","It says, stop.",{"cam":"button2","pose":"float","alt":[35786,35786],"face":"flat","float":1,"henfloat":1,"eggfloat":1,"gift":1,"day":41,"beard":1,"sfx":["boom"],"gap":1.0}],
-["","It worked the whole time.",{"cam":"closefloat","pose":"float","alt":[35786,35786],"face":"flat","float":1,"henfloat":1,"eggfloat":1,"gift":1,"day":41,"beard":1,"gap":0.9}],
-["","So. How high do you get? On your own, with no cheating, about as high as Everest. Fifteen minutes. Not the cold, and not the fall. Just a little less air, until you stop caring.",{"cam":"geo2","pose":"float","alt":[35786,35786],"face":"happy","float":1,"henfloat":1,"eggfloat":1,"gift":1,"day":41,"beard":1}],
-["","With three cheats and a chicken, twenty two thousand miles.",{"cam":"two","pose":"float","alt":[35786,35786],"face":"happy","float":1,"henfloat":1,"eggfloat":1,"gift":1,"day":41,"beard":1}],
-["","Now, you could press the button. But think about it. If the elevator stops here, you are stuck here.",{"cam":"button","pose":"hover","alt":[35786,35786],"face":"worry","float":1,"henfloat":1,"eggfloat":1,"gift":1,"day":41,"beard":1}],
-["","And if it keeps going, the turning wins. You would fall up, and live on the ceiling.",{"cam":"flip","pose":"float","alt":[35786,35900],"face":"shock","float":1,"henfloat":1,"eggfloat":1,"gift":1,"day":41,"beard":1}],
-["","Press it, or don't. Tell me which. Samsa already knows.",{"cam":"henend","pose":"float","alt":[35786,35786],"face":"flat","float":1,"henfloat":1,"eggfloat":1,"gift":1,"day":41,"beard":1,"gap":1.2}],
-["","Ding.",{"cam":"end","pose":"float","alt":[35786,35786],"face":"shock","float":1,"henfloat":1,"eggfloat":1,"gift":1,"day":41,"beard":1,"sfx":["ding2"],"gap":7}]
-]}
+{
+"id": "p001",
+"title": "What If Your Elevator Never Stopped Going Up?",
+"voice": "am_michael",
+"speed": 1.04,
+"biggest": "burst",
+"beats": [
+[
+"cold",
+"You pressed four.",
+{
+"cams": [
+"face0"
+],
+"pose": "cling",
+"face": "fear",
+"alt": [
+0.1,
+0.12
+],
+"shaft": 1,
+"shake": 1,
+"m": "chase",
+"sfx": [
+[
+"samsa_ask",
+0,
+0.5,
+0
+],
+[
+"rattle",
+0,
+0.5,
+0
+]
+],
+"sp": 0.95
+}
+],
+[
+"",
+"That was forty floors ago.",
+{
+"cams": [
+"shaftw",
+"both0"
+],
+"pose": "cling",
+"face": "fear",
+"alt": [
+0.12,
+0.15
+],
+"shaft": 1,
+"shake": 1,
+"sfx": [
+[
+"metal2",
+0.1,
+0.4
+]
+]
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"shaftup"
+],
+"pose": "lookup",
+"face": "shock",
+"alt": [
+0.15,
+0.19
+],
+"shaft": 1,
+"shake": 1.6,
+"dur": 0.9,
+"m": "off",
+"sfx": [
+[
+"riser2",
+1,
+0.8
+]
+]
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"burst"
+],
+"pose": "cling",
+"face": "shock",
+"alt": [
+0.1945,
+0.2125
+],
+"dur": 2.3,
+"shake": 1.2,
+"m": "off",
+"big1": 0.2,
+"sfx": [
+[
+"rubble",
+0.25,
+0.9
+],
+[
+"doorslam",
+0.18,
+1
+]
+]
+}
+],
+[
+"",
+"And that was the roof.",
+{
+"cams": [
+"roofdown",
+"face"
+],
+"pose": "cling",
+"face": "shock",
+"alt": [
+0.215,
+0.27
+],
+"gap": 0.25,
+"shake": 0.5,
+"sfx": [
+[
+"rubble",
+0,
+0.3
+]
+]
+}
+],
+[
+"",
+"Now there is no building. There is just up.",
+{
+"cams": [
+"far",
+"low"
+],
+"pose": "window",
+"face": "worry",
+"alt": [
+0.3,
+0.44
+],
+"m": "sneaky",
+"sfx": [
+[
+"wind",
+0,
+0.35
+]
+]
+}
+],
+[
+"",
+"This is Samsa. You found her in the road this morning, in a box of straw.",
+{
+"cams": [
+"hen",
+"two"
+],
+"pose": "lookhen",
+"face": "ok",
+"alt": [
+0.46,
+0.6
+],
+"sfx": [
+[
+"samsa_cluck",
+0.02,
+0.5
+]
+],
+"big": [
+"SAMSA",
+"PASSENGER"
+]
+}
+],
+[
+"",
+"You set her down by the buttons, so you had a free hand to press four.",
+{
+"cams": [
+"place0"
+],
+"pose": "place",
+"face": "ok",
+"alt": [
+0.002,
+0.004
+],
+"lobby": 1,
+"flash0": 1,
+"sfx": [
+[
+"crumple",
+0.15,
+0.4
+]
+]
+}
+],
+[
+"",
+"You were taking her home. It was going to be lunch for one. It's always lunch for one.",
+{
+"cams": [
+"two",
+"face"
+],
+"pose": "lookhen",
+"face": "sad",
+"alt": [
+0.62,
+0.78
+],
+"m": "sad"
+}
+],
+[
+"",
+"You named her after that lunch. Samsa is a meat pie. She knows.",
+{
+"cams": [
+"hen"
+],
+"pose": "lookhen",
+"face": "flat",
+"alt": [
+0.78,
+0.85
+],
+"m": "off",
+"gap": 0.35,
+"sfx": [
+[
+"samsa_cluck",
+0.95,
+0.6
+]
+]
+}
+],
+[
+"",
+"You hit every button there is. You look for one that says stop. You don't see one.",
+{
+"cams": [
+"pound",
+"panel2",
+"face"
+],
+"pose": "pound",
+"face": "fear",
+"alt": [
+0.87,
+1.05
+],
+"m": "tension",
+"sfx": [
+[
+"typing",
+0,
+0.5
+],
+[
+"wrong",
+0.55,
+0.5
+]
+]
+}
+],
+[
+"",
+"You reach over to check under the chicken. She bites you. Fair enough.",
+{
+"cams": [
+"bite",
+"both"
+],
+"pose": "reach",
+"face": "shock",
+"alt": [
+1.05,
+1.2
+],
+"bite": 0.55,
+"m": "comic",
+"sfx": [
+[
+"samsa_scream",
+0.52,
+0.45
+],
+[
+"squeak",
+0.55,
+0.4
+]
+],
+"gap": 0.2
+}
+],
+[
+"",
+"She has never been higher than a fence. She is shaking.",
+{
+"cams": [
+"hen"
+],
+"pose": "lookhen",
+"face": "worry",
+"alt": [
+1.2,
+1.3
+],
+"m": "sad",
+"hshiver": 1
+}
+],
+[
+"",
+"So you tell her the only thing you can think of.",
+{
+"cams": [
+"both"
+],
+"pose": "hug",
+"face": "worry",
+"alt": [
+1.3,
+1.38
+],
+"hshiver": 1
+}
+],
+[
+"",
+"I've got you.",
+{
+"cams": [
+"bothc"
+],
+"pose": "hug",
+"face": "ok",
+"alt": [
+1.38,
+1.42
+],
+"hshiver": 1,
+"m": "off",
+"pre": 0.35,
+"gap": 0.7,
+"sp": 0.86
+}
+],
+[
+"",
+"So here's the question. No oxygen. No coat. One scared chicken. How high can you get, before that promise breaks?",
+{
+"cams": [
+"orbit",
+"low",
+"far"
+],
+"pose": "window",
+"face": "worry",
+"alt": [
+1.42,
+1.7
+],
+"m": "heist",
+"big": [
+"HOW HIGH",
+"DO YOU GET?"
+],
+"sfx": [
+[
+"samsa_ask",
+0.9,
+0.5
+]
+]
+}
+],
+[
+"THE STORM",
+"Two minutes. You are already higher than the tallest building on Earth.",
+{
+"cams": [
+"down",
+"side"
+],
+"pose": "lookdown",
+"face": "fear",
+"alt": [
+1.72,
+1.95
+],
+"sfx": [
+[
+"whoosh_soft",
+0,
+0.5
+]
+]
+}
+],
+[
+"",
+"There is a gap under the door. The wind gets in first. Then the cold. You are dressed for an office.",
+{
+"cams": [
+"gapc",
+"low"
+],
+"pose": "cold",
+"face": "worry",
+"alt": [
+1.95,
+2.3
+],
+"sfx": [
+[
+"wind",
+0,
+0.7
+],
+[
+"gust",
+0.4,
+0.6
+]
+]
+}
+],
+[
+"",
+"And then, you fly into the storm.",
+{
+"cams": [
+"wide",
+"face"
+],
+"pose": "startle",
+"face": "fear",
+"alt": [
+2.3,
+2.7
+],
+"m": "tension",
+"storm": 0.7,
+"shake": 0.4,
+"sfx": [
+[
+"thunder2",
+0.5,
+0.7
+],
+[
+"rain",
+0,
+0.4
+]
+],
+"gap": 0.15
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"wide"
+],
+"pose": "cling",
+"face": "shock",
+"alt": [
+2.7,
+2.85
+],
+"dur": 1.7,
+"storm": 1,
+"bolt": 0.12,
+"shake": 1.6,
+"m": "off",
+"sfx": [
+[
+"thunder",
+0.12,
+1.3
+],
+[
+"rain",
+0,
+0.5
+]
+]
+}
+],
+[
+"",
+"Samsa screams. You didn't know chickens could scream.",
+{
+"cams": [
+"both",
+"hen"
+],
+"pose": "hug",
+"face": "shock",
+"alt": [
+2.85,
+3.1
+],
+"storm": 1,
+"shake": 1.3,
+"hscream": 1,
+"m": "chase",
+"sfx": [
+[
+"samsa_scream",
+0.02,
+0.7
+],
+[
+"rain",
+0,
+0.5
+],
+[
+"thunder2",
+0.7,
+0.7
+]
+]
+}
+],
+[
+"",
+"So you wrap both arms around the whole shelf, and you hold on.",
+{
+"cams": [
+"bothlow",
+"side"
+],
+"pose": "hug",
+"face": "fear",
+"alt": [
+3.1,
+3.35
+],
+"storm": 1,
+"bolt": 0.7,
+"shake": 1.6,
+"sfx": [
+[
+"metal1",
+0.1,
+0.5
+],
+[
+"thunder",
+0.7,
+0.9
+],
+[
+"rain",
+0,
+0.5
+]
+]
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"side"
+],
+"pose": "hug",
+"face": "fear",
+"alt": [
+3.35,
+3.6
+],
+"dur": 1.1,
+"storm": 0.9,
+"shake": 1.6,
+"m": "off",
+"sfx": [
+[
+"riser_strings",
+1,
+0.8
+]
+]
+}
+],
+[
+"",
+"And just like that, it's quiet.",
+{
+"cams": [
+"orbit"
+],
+"pose": "hug",
+"face": "awe",
+"alt": [
+4.0,
+4.35
+],
+"pre": 0.9,
+"gap": 0.5,
+"m": "wonder",
+"mfrom": 6,
+"sfx": [
+[
+"shimmer",
+0,
+0.5
+]
+]
+}
+],
+[
+"",
+"For a moment, it's the most beautiful thing you have ever seen. You both look.",
+{
+"cams": [
+"side",
+"cloudin"
+],
+"pose": "window",
+"face": "awe",
+"alt": [
+4.35,
+4.9
+],
+"hlook": 1
+}
+],
+[
+"",
+"You take off your tie, and you wrap it around her. It's not much. It's what you've got.",
+{
+"cams": [
+"bothc",
+"hen"
+],
+"pose": "reach",
+"face": "ok",
+"alt": [
+4.95,
+5.25
+],
+"tieat": 0.35,
+"m": "warm",
+"gap": 0.35,
+"sfx": [
+[
+"cloth",
+0.33,
+0.7
+]
+]
+}
+],
+[
+"THE CLOCK",
+"Nine minutes. Eighteen thousand feet. Half of all the air on Earth is now under your shoes.",
+{
+"cams": [
+"down",
+"low"
+],
+"pose": "lookdown",
+"face": "worry",
+"alt": [
+5.3,
+5.6
+],
+"m": "tension",
+"big": [
+"18,000 FT",
+"HALF THE AIR IS BELOW YOU"
+]
+}
+],
+[
+"",
+"And now, a clock starts. Pilots call it useful consciousness. It's how long you can still think well enough to save yourself.",
+{
+"cams": [
+"face",
+"hud",
+"side"
+],
+"pose": "idle",
+"face": "fear",
+"alt": [
+5.6,
+6.0
+],
+"tuc": "20 MIN",
+"sfx": [
+[
+"ticking",
+0,
+0.5
+]
+]
+}
+],
+[
+"",
+"Up here, it says twenty minutes. Watch what it does.",
+{
+"cams": [
+"close"
+],
+"pose": "idle",
+"face": "worry",
+"alt": [
+6.0,
+6.3
+],
+"tuc": "20 MIN",
+"sfx": [
+[
+"heart",
+0.5,
+0.6
+]
+]
+}
+],
+[
+"",
+"The cruel part is, it feels wonderful. You laugh. You can't remember why you were scared.",
+{
+"cams": [
+"tilt",
+"front",
+"face"
+],
+"pose": "laugh",
+"face": "giddy",
+"alt": [
+6.6,
+7.0
+],
+"tuc": "10 MIN",
+"m": "comic"
+}
+],
+[
+"",
+"Samsa can. She is staring at you.",
+{
+"cams": [
+"hen"
+],
+"pose": "laugh",
+"face": "giddy",
+"alt": [
+7.0,
+7.15
+],
+"tuc": "8 MIN",
+"m": "off",
+"hlook": 2,
+"gap": 0.35
+}
+],
+[
+"",
+"Twenty five thousand feet. Three minutes. Your fingernails are turning blue. You think that's funny, too.",
+{
+"cams": [
+"nails",
+"tilt"
+],
+"pose": "nails",
+"face": "giddy",
+"alt": [
+7.5,
+7.75
+],
+"tuc": "3 MIN",
+"m": "tension",
+"sfx": [
+[
+"heart",
+0,
+0.8
+],
+[
+"heart",
+0.6,
+0.9
+]
+]
+}
+],
+[
+"",
+"Fourteen minutes and forty five seconds. The top of Mount Everest goes by. People train for years to stand there. You are in loafers.",
+{
+"cams": [
+"everest",
+"everest2",
+"shoes"
+],
+"pose": "window",
+"face": "shock",
+"alt": [
+8.5,
+8.95
+],
+"tuc": "2 MIN",
+"big": [
+"29,032 FT",
+"TOP OF EVEREST"
+],
+"sfx": [
+[
+"wind",
+0,
+0.6
+]
+]
+}
+],
+[
+"",
+"Then a panel opens in the ceiling, and an oxygen mask drops out.",
+{
+"cams": [
+"maskc"
+],
+"pose": "lookup",
+"face": "awe",
+"alt": [
+8.96,
+9.0
+],
+"tuc": "1 MIN",
+"drop": 0.5,
+"m": "off",
+"sfx": [
+[
+"cork",
+0.5,
+0.9
+],
+[
+"whoosh_fast",
+0.5,
+0.6
+]
+]
+}
+],
+[
+"",
+"One.",
+{
+"cams": [
+"maskc2"
+],
+"pose": "lookup",
+"face": "flat",
+"alt": [
+9.0,
+9.01
+],
+"tuc": "1 MIN",
+"prop": 1,
+"pre": 0.3,
+"gap": 0.5,
+"sp": 0.9
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"face"
+],
+"pose": "holdmask",
+"face": "sad",
+"alt": [
+9.01,
+9.02
+],
+"dur": 1.5,
+"tuc": "1 MIN",
+"sfx": [
+[
+"heart",
+0,
+0.9
+]
+]
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"hen"
+],
+"pose": "holdmask",
+"face": "sad",
+"alt": [
+9.02,
+9.03
+],
+"dur": 1.3,
+"tuc": "1 MIN",
+"hlook": 2,
+"hshiver": 1
+}
+],
+[
+"",
+"You have a name, and a job, and a mother. She's a chicken.",
+{
+"cams": [
+"facel"
+],
+"pose": "holdmask",
+"face": "sad",
+"alt": [
+9.03,
+9.05
+],
+"tuc": "1 MIN",
+"m": "sad",
+"gap": 0.5,
+"sp": 0.94
+}
+],
+[
+"",
+"You put it on her.",
+{
+"cams": [
+"bothc"
+],
+"pose": "reach",
+"face": "sad",
+"alt": [
+9.05,
+9.07
+],
+"tuc": "0 MIN",
+"hmask": 1,
+"hmat": 0.5,
+"gap": 0.7,
+"sp": 0.9
+}
+],
+[
+"",
+"And you sit down, just to rest your eyes. By our math, this is where you fall asleep. About as high as Everest. Fifteen minutes.",
+{
+"cams": [
+"slump",
+"slumpc"
+],
+"pose": "slide",
+"face": "sleepy",
+"alt": [
+9.07,
+9.1
+],
+"tuc": "0 MIN",
+"sp": 0.94
+}
+],
+[
+"",
+"That is the honest end of this story.",
+{
+"cams": [
+"slumpw"
+],
+"pose": "slide",
+"face": "sleep",
+"alt": [
+9.1,
+9.1
+],
+"tuc": "0 MIN",
+"sink": 1,
+"gap": 0.3,
+"sp": 0.9
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"slumpw"
+],
+"pose": "slide",
+"face": "sleep",
+"alt": [
+9.1,
+9.1
+],
+"dur": 1.9,
+"dark": 1,
+"m": "off"
+}
+],
+[
+"THE LIST",
+"",
+{
+"cams": [
+"slumpc"
+],
+"pose": "slide",
+"face": "sleep",
+"alt": [
+9.1,
+9.1
+],
+"dur": 1.1,
+"peck": 1,
+"sfx": [
+[
+"samsa_tap",
+0.05,
+1
+]
+]
+}
+],
+[
+"",
+"She is pecking you.",
+{
+"cams": [
+"slumpc"
+],
+"pose": "slide",
+"face": "tired",
+"alt": [
+9.1,
+9.12
+],
+"peck": 1,
+"gap": 0.15
+}
+],
+[
+"",
+"She won't stop pecking you. Fine. Fine! Here are the rules. We can keep you alive. We can't stop the ride.",
+{
+"cams": [
+"slump",
+"wake0"
+],
+"pose": "wake",
+"face": "shock",
+"alt": [
+9.12,
+9.2
+],
+"peck": 0.6,
+"m": "heist",
+"drop": 0.62,
+"sfx": [
+[
+"samsa_tap",
+0.1,
+0.9
+],
+[
+"cork",
+0.62,
+0.8
+]
+],
+"big": [
+"CHEAT #1",
+"ONE MORE MASK"
+],
+"bigat": 0.62
+}
+],
+[
+"",
+"That's cheat number one. Physics is keeping a list.",
+{
+"cams": [
+"front"
+],
+"pose": "maskon",
+"face": "ok",
+"alt": [
+9.6,
+9.9
+],
+"mask": 1,
+"sfx": [
+[
+"page",
+0.6,
+0.6
+]
+]
+}
+],
+[
+"",
+"Thirty five thousand feet. A passenger jet goes by. A man at the window looks at you. You look at him. Neither of you will ever talk about this.",
+{
+"cams": [
+"jet",
+"jet2"
+],
+"pose": "window",
+"face": "flat",
+"alt": [
+10.6,
+10.72
+],
+"mask": 1,
+"tuc": "45 SEC",
+"big": [
+"35,000 FT",
+"CRUISING ALTITUDE"
+],
+"sfx": [
+[
+"airrush",
+0.05,
+0.6
+]
+],
+"m": "comic",
+"gap": 0.3
+}
+],
+[
+"",
+"The highest bird ever recorded was a vulture. It hit an airplane, at thirty seven thousand feet.",
+{
+"cams": [
+"two",
+"hen"
+],
+"pose": "lookhen",
+"face": "hm",
+"alt": [
+11.1,
+11.27
+],
+"tuc": "40 SEC",
+"m": "sneaky"
+}
+],
+[
+"",
+"Thirty seven thousand, and one. Congratulations, Samsa.",
+{
+"cams": [
+"henhero"
+],
+"pose": "clap",
+"face": "happy",
+"alt": [
+11.278,
+11.3
+],
+"tuc": "40 SEC",
+"m": "off",
+"flap": 1,
+"sfx": [
+[
+"fanfare",
+0.3,
+0.7
+],
+[
+"samsa_cluck",
+0.8,
+0.6
+]
+],
+"gap": 0.9
+}
+],
+[
+"",
+"Forty three thousand. The mask stops working.",
+{
+"cams": [
+"face"
+],
+"pose": "choke",
+"face": "fear",
+"alt": [
+13.05,
+13.15
+],
+"tuc": "10 SEC",
+"m": "tension",
+"pre": 0.2,
+"sfx": [
+[
+"thump",
+0.5,
+0.8
+]
+]
+}
+],
+[
+"",
+"You're breathing pure oxygen, and it doesn't matter. There isn't enough pressure left to push it into your blood. The clock says ten seconds.",
+{
+"cams": [
+"low",
+"face",
+"hen"
+],
+"pose": "choke",
+"face": "fear",
+"alt": [
+13.15,
+13.4
+],
+"tuc": "10 SEC",
+"sfx": [
+[
+"heart",
+0.3,
+0.9
+],
+[
+"heart",
+0.7,
+1
+]
+]
+}
+],
+[
+"",
+"So you seal the box. Gum. Tape. One sock. Your hands shake so hard, you drop the tape twice.",
+{
+"cams": [
+"tapec",
+"gum",
+"tapec"
+],
+"pose": "tapeit",
+"face": "focus",
+"alt": [
+13.5,
+13.9
+],
+"tuc": "10 SEC",
+"seal": 0.01,
+"sealing": 1,
+"m": "chase",
+"sfx": [
+[
+"tear",
+0.2,
+0.8
+],
+[
+"velcro",
+0.45,
+0.8
+],
+[
+"tear",
+0.7,
+0.8
+]
+]
+}
+],
+[
+"",
+"And we fill it with air. Cheat number two. Physics underlines it.",
+{
+"cams": [
+"wide",
+"front"
+],
+"pose": "idle",
+"face": "ok",
+"alt": [
+14,
+14.6
+],
+"mask": 0,
+"hmask": 0,
+"sfx": [
+[
+"steam",
+0.1,
+0.7
+]
+],
+"big": [
+"CHEAT #2",
+"FREE AIR"
+],
+"m": "heist"
+}
+],
+[
+"",
+"Now all that air wants out. On that one door, it pushes with fifty thousand pounds. Picture two school buses, leaning on a piece of gum.",
+{
+"cams": [
+"doorc",
+"buses",
+"gum"
+],
+"pose": "backdoor",
+"face": "fear",
+"alt": [
+15,
+16.8
+],
+"m": "tension",
+"shake": 0.35,
+"sfx": [
+[
+"metal2",
+0.3,
+0.7
+],
+[
+"stretch",
+0.75,
+0.7
+]
+],
+"big": [
+"50,000 LB",
+"ON ONE DOOR"
+]
+}
+],
+[
+"",
+"You put your back against it. As if that helps.",
+{
+"cams": [
+"doorc"
+],
+"pose": "backdoor",
+"face": "focus",
+"alt": [
+17,
+17.3
+],
+"shake": 0.6,
+"sfx": [
+[
+"rattle",
+0,
+0.6
+]
+]
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"gum"
+],
+"pose": "backdoor",
+"face": "fear",
+"alt": [
+17.3,
+17.4
+],
+"dur": 1.9,
+"shake": 0.15,
+"m": "off",
+"sfx": [
+[
+"squeak",
+0.15,
+0.6
+],
+[
+"squeak",
+0.6,
+0.8
+]
+]
+}
+],
+[
+"",
+"It holds.",
+{
+"cams": [
+"face"
+],
+"pose": "backfront",
+"face": "hm",
+"alt": [
+17.4,
+17.6
+],
+"gap": 0.5,
+"sfx": [
+[
+"samsa_cluck",
+1,
+0.4
+]
+]
+}
+],
+[
+"THE LINE",
+"Sixty three thousand feet. If that gum lets go now, the tears in your eyes start to boil. Not because it's hot. There's just nothing left up here to hold them down.",
+{
+"cams": [
+"far",
+"face",
+"gum"
+],
+"pose": "window",
+"face": "fear",
+"alt": [
+19.1,
+20.4
+],
+"m": "tension",
+"big": [
+"63,000 FT",
+"THE ARMSTRONG LIMIT"
+],
+"sfx": [
+[
+"boom_hit",
+0.02,
+0.7
+],
+[
+"bubbles",
+0.5,
+0.5
+]
+]
+}
+],
+[
+"",
+"It happened to somebody. In 1966, Jim LeBlanc was testing a space suit in a NASA vacuum chamber, when his air hose came loose.",
+{
+"cams": [
+"chamber",
+"chamber2"
+],
+"pose": "suit",
+"face": "ok",
+"alt": [
+22.3,
+22.4
+],
+"big": [
+"1966",
+"HOUSTON, TEXAS"
+],
+"hosepop": 0.8,
+"sfx": [
+[
+"airrush",
+0.8,
+0.9
+]
+]
+}
+],
+[
+"",
+"He had about fourteen seconds. The last thing he remembered was the spit on his tongue, starting to bubble.",
+{
+"cams": [
+"chamber2"
+],
+"pose": "suitfall",
+"face": "fear",
+"alt": [
+22.4,
+22.5
+],
+"loose": 1,
+"m": "off",
+"sfx": [
+[
+"heart",
+0,
+0.9
+],
+[
+"bubbles",
+0.6,
+0.8
+]
+]
+}
+],
+[
+"",
+"They got the air back. He lived. You look at the gum.",
+{
+"cams": [
+"chamber3",
+"low",
+"gum"
+],
+"pose": "lookgum",
+"face": "worry",
+"alt": [
+22.5,
+23
+],
+"loose": 1,
+"m": "sneaky",
+"suitup": 1,
+"gap": 0.3
+}
+],
+[
+"THE BLACK SKY",
+"And then, the sky does something wrong. It's the middle of the day, the sun is out, and it turns black.",
+{
+"cams": [
+"lookup",
+"orbit"
+],
+"pose": "lookup",
+"face": "awe",
+"alt": [
+24,
+31
+],
+"m": "wonder",
+"hlook": 1
+}
+],
+[
+"",
+"You meet a weather balloon. It left the ground six feet wide. Now it's twenty. This is as high as they go.",
+{
+"cams": [
+"balloon",
+"two",
+"balloon2"
+],
+"pose": "window",
+"face": "hm",
+"alt": [
+30.3,
+30.5
+],
+"bal": 1,
+"m": "sneaky",
+"big": [
+"100,000 FT",
+"TOP OF THE BALLOONS"
+],
+"hlook": 1
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"balloon2"
+],
+"pose": "startle",
+"face": "shock",
+"alt": [
+30.5,
+30.55
+],
+"dur": 1.5,
+"bal": 1,
+"pop": 0.25,
+"m": "off",
+"sfx": [
+[
+"boom_drop",
+0.25,
+1
+],
+[
+"pop1",
+0.25,
+1
+]
+]
+}
+],
+[
+"",
+"Samsa did not enjoy that.",
+{
+"cams": [
+"henhero"
+],
+"pose": "startle",
+"face": "shock",
+"alt": [
+30.55,
+30.6
+],
+"flap": 1,
+"gap": 0.3,
+"sfx": [
+[
+"samsa_scream",
+0,
+0.5
+]
+]
+}
+],
+[
+"",
+"Higher. In 2014, a man named Alan Eustace jumped from here, and fell faster than sound. He had a space suit. You have one sock, and no tie.",
+{
+"cams": [
+"jump",
+"two",
+"shoes"
+],
+"pose": "lookdown",
+"face": "awe",
+"alt": [
+41.2,
+41.5
+],
+"m": "epic",
+"mfrom": 0,
+"big": [
+"135,890 FT",
+"HIGHEST JUMP EVER"
+],
+"sfx": [
+[
+"whoosh_big",
+0.3,
+0.8
+]
+]
+}
+],
+[
+"",
+"Fifty three miles. Shooting stars. From the ground, they're wishes. From here, they're traffic.",
+{
+"cams": [
+"meteors",
+"duckc"
+],
+"pose": "duck",
+"face": "shock",
+"alt": [
+85,
+88
+],
+"meteors": 1,
+"m": "epic",
+"mfrom": 11,
+"sfx": [
+[
+"whoosh_fast",
+0.2,
+0.8
+],
+[
+"whoosh_trailer",
+0.55,
+0.8
+],
+[
+"zap",
+0.8,
+0.5
+]
+]
+}
+],
+[
+"",
+"Sixty two miles. Space.",
+{
+"cams": [
+"far"
+],
+"pose": "window",
+"face": "awe",
+"alt": [
+99,
+100.4
+],
+"m": "off",
+"pre": 0.3,
+"gap": 0.6,
+"big": [
+"62 MILES",
+"SPACE"
+],
+"sfx": [
+[
+"ding2",
+0.95,
+0.8
+]
+]
+}
+],
+[
+"",
+"You get ready to float.",
+{
+"cams": [
+"front"
+],
+"pose": "ready",
+"face": "happy",
+"alt": [
+101,
+102
+],
+"gap": 0.9,
+"m": "wonder",
+"mfrom": 0
+}
+],
+[
+"",
+"You do not float.",
+{
+"cams": [
+"front"
+],
+"pose": "ready",
+"face": "flat",
+"alt": [
+102,
+103
+],
+"gap": 0.7,
+"m": "off",
+"sfx": [
+[
+"scratch",
+0,
+0.7
+]
+]
+}
+],
+[
+"",
+"Gravity is still here, almost as strong as in your kitchen. Astronauts float because they're falling around the planet. You're just standing. In a box. In space. With a chicken.",
+{
+"cams": [
+"shoes",
+"orbitdemo",
+"lonely"
+],
+"pose": "idle",
+"face": "flat",
+"alt": [
+104,
+170
+],
+"m": "comic",
+"big": [
+"97%",
+"OF NORMAL GRAVITY"
+],
+"sfx": [
+[
+"spring1",
+0.08,
+0.5
+]
+]
+}
+],
+[
+"THE REAL KILLER",
+"And this is where it gets you. Not the cold, and not the vacuum. Your own breath.",
+{
+"cams": [
+"face",
+"co2"
+],
+"pose": "breath",
+"face": "worry",
+"alt": [
+300,
+420
+],
+"m": "tension",
+"co2": 0.25,
+"sfx": [
+[
+"drone",
+0,
+0.6
+]
+]
+}
+],
+[
+"",
+"Every hour, you breathe out five gallons of carbon dioxide. And you sealed the door. Yourself. With gum.",
+{
+"cams": [
+"co2",
+"gum",
+"facel"
+],
+"pose": "breath",
+"face": "fear",
+"alt": [
+460,
+560
+],
+"co2": 0.5,
+"big": [
+"5 GALLONS",
+"EVERY HOUR"
+],
+"gap": 0.2
+}
+],
+[
+"",
+"Your head pounds. You can't catch your breath. You tell yourself it's nothing.",
+{
+"cams": [
+"tilt",
+"face"
+],
+"pose": "choke",
+"face": "tired",
+"alt": [
+600,
+700
+],
+"co2": 0.8,
+"sfx": [
+[
+"heart",
+0.1,
+0.9
+],
+[
+"heart",
+0.6,
+1
+]
+]
+}
+],
+[
+"",
+"Twenty one hours in, you slide down the wall.",
+{
+"cams": [
+"slump"
+],
+"pose": "slide",
+"face": "sleepy",
+"alt": [
+745,
+760
+],
+"co2": 1,
+"big": [
+"4% CO2",
+"IMMEDIATELY DANGEROUS"
+],
+"sp": 0.94
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"slumpw"
+],
+"pose": "slide",
+"face": "sleep",
+"alt": [
+760,
+760
+],
+"dur": 1.8,
+"co2": 1,
+"dark": 0.8,
+"m": "off",
+"sfx": [
+[
+"heart",
+0.1,
+0.7
+]
+]
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"slumpc"
+],
+"pose": "slide",
+"face": "sleep",
+"alt": [
+760,
+761
+],
+"dur": 1.1,
+"co2": 1,
+"peck": 1,
+"sfx": [
+[
+"samsa_tap",
+0.05,
+1
+]
+]
+}
+],
+[
+"",
+"She's pecking you again.",
+{
+"cams": [
+"slumpc"
+],
+"pose": "slide",
+"face": "tired",
+"alt": [
+761,
+762
+],
+"co2": 1,
+"peck": 1,
+"gap": 0.2
+}
+],
+[
+"",
+"You get one eye open. One is enough. Cheat number three. A machine that cleans the air, and food, and water. Physics puts down its pen.",
+{
+"cams": [
+"wake0",
+"giftc",
+"front"
+],
+"pose": "wake",
+"face": "shock",
+"alt": [
+770,
+830
+],
+"gift": 1,
+"giftat": 0.42,
+"big": [
+"CHEAT #3",
+"CLEAN AIR"
+],
+"bigat": 0.42,
+"m": "heist",
+"sfx": [
+[
+"slam1",
+0.43,
+0.8
+],
+[
+"motor",
+0.5,
+0.4
+]
+]
+}
+],
+[
+"",
+"You promised to look after her. That's twice she has saved your life.",
+{
+"cams": [
+"bothc"
+],
+"pose": "hug",
+"face": "ok",
+"alt": [
+830,
+850
+],
+"m": "warm",
+"gap": 0.4
+}
+],
+[
+"",
+"And there is only one place on this ride where you'd really float. It's twenty two thousand miles up. At this speed, that's forty one days.",
+{
+"cams": [
+"far",
+"low"
+],
+"pose": "window",
+"face": "worry",
+"alt": [
+860,
+1100
+],
+"big": [
+"41 DAYS",
+"TO GO"
+],
+"m": "sneaky",
+"hlook": 1
+}
+],
+[
+"FORTY ONE DAYS",
+"The first night. Every light down there is somebody's kitchen.",
+{
+"cams": [
+"night",
+"nightb"
+],
+"pose": "window",
+"face": "awe",
+"alt": [
+820,
+840
+],
+"night": 1,
+"day": 1,
+"m": "warm",
+"hlook": 1,
+"gap": 0.3
+}
+],
+[
+"",
+"You tell her about yours. One chair. One plate. One fork. She listens, or she's asleep. It's hard to tell with chickens.",
+{
+"cams": [
+"nightb",
+"both"
+],
+"pose": "lean",
+"face": "sad",
+"alt": [
+840,
+860
+],
+"night": 1,
+"day": 1
+}
+],
+[
+"",
+"Day three. The radiation belts. Apollo crossed them in hours. You'll be in here for weeks. So now the walls are shielded, and nobody is counting cheats anymore.",
+{
+"cams": [
+"belts",
+"leadc",
+"front"
+],
+"pose": "idle",
+"face": "worry",
+"alt": [
+1700,
+2600
+],
+"belts": 1,
+"lead": 1,
+"leadat": 0.72,
+"day": 3,
+"m": "tension",
+"sfx": [
+[
+"hum",
+0,
+0.7
+],
+[
+"slam1",
+0.74,
+0.9
+]
+]
+}
+],
+[
+"",
+"Day fourteen. You weigh about twenty pounds. You can jump to the ceiling, so you do. A lot.",
+{
+"cams": [
+"moon",
+"low"
+],
+"pose": "moon",
+"face": "happy",
+"alt": [
+12000,
+12200
+],
+"day": 14,
+"beard": 0.45,
+"belts": 0,
+"m": "comic",
+"sfx": [
+[
+"spring1",
+0.45,
+0.6
+],
+[
+"bounce",
+0.75,
+0.6
+]
+]
+}
+],
+[
+"",
+"You try to lift her, just to change the straw. She bites you. She has not left that spot once. Not to stretch. Not to look at the view.",
+{
+"cams": [
+"bite",
+"hen",
+"face"
+],
+"pose": "reach",
+"face": "shock",
+"alt": [
+12300,
+12500
+],
+"day": 14,
+"bite": 0.3,
+"sfx": [
+[
+"samsa_scream",
+0.27,
+0.5
+]
+],
+"m": "sneaky",
+"gap": 0.3
+}
+],
+[
+"",
+"Day twenty two.",
+{
+"cams": [
+"far"
+],
+"pose": "idle",
+"face": "flat",
+"alt": [
+18950,
+18990
+],
+"day": 22,
+"beard": 0.7,
+"m": "off",
+"pre": 0.3,
+"gap": 1.0
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"face"
+],
+"pose": "idle",
+"face": "hm",
+"alt": [
+18990,
+18991
+],
+"day": 22,
+"dur": 2.0,
+"sfx": [
+[
+"samsa_knock",
+0.3,
+1
+]
+]
+}
+],
+[
+"",
+"Something knocks.",
+{
+"cams": [
+"facel"
+],
+"pose": "startle",
+"face": "fear",
+"alt": [
+18991,
+18992
+],
+"day": 22,
+"gap": 0.5,
+"sp": 0.92
+}
+],
+[
+"",
+"You look at the door. There is nobody out there. There isn't even air out there.",
+{
+"cams": [
+"doorlook",
+"back0"
+],
+"pose": "lookdoor",
+"face": "fear",
+"alt": [
+18992,
+18995
+],
+"day": 22,
+"m": "tension",
+"gap": 0.3
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"doorlook"
+],
+"pose": "lookdoor",
+"face": "fear",
+"alt": [
+18995,
+18996
+],
+"day": 22,
+"dur": 1.9,
+"m": "off",
+"sfx": [
+[
+"samsa_knock",
+0.1,
+1.1
+]
+]
+}
+],
+[
+"",
+"It isn't coming from outside.",
+{
+"cams": [
+"face"
+],
+"pose": "lookhen",
+"face": "shock",
+"alt": [
+18996,
+18997
+],
+"day": 22,
+"gap": 0.5,
+"sp": 0.92
+}
+],
+[
+"",
+"It's coming from under Samsa.",
+{
+"cams": [
+"hen"
+],
+"pose": "lookhen",
+"face": "shock",
+"alt": [
+18997,
+18998
+],
+"day": 22,
+"gap": 0.5,
+"sp": 0.92,
+"hlook": 2
+}
+],
+[
+"",
+"",
+{
+"cams": [
+"eggc"
+],
+"pose": "lookhen",
+"face": "awe",
+"alt": [
+18998,
+18999
+],
+"day": 22,
+"dur": 4.6,
+"stand": 1,
+"hatch": 1,
+"m": "warm",
+"mfrom": 0,
+"sfx": [
+[
+"ice",
+0.12,
+0.5
+],
+[
+"crack",
+0.38,
+0.7
+],
+[
+"crack",
+0.62,
+0.9
+],
+[
+"samsa_peep",
+0.8,
+0.9
+]
+]
+}
+],
+[
+"",
+"A chicken egg takes twenty one days. She's been sitting on it since the first morning.",
+{
+"cams": [
+"chickc",
+"bothc"
+],
+"pose": "reach",
+"face": "awe",
+"alt": [
+18999,
+19005
+],
+"day": 22,
+"stand": 1,
+"chick": 1,
+"gap": 0.2,
+"sfx": [
+[
+"samsa_peep",
+0.5,
+0.6
+]
+]
+}
+],
+[
+"",
+"Physics has questions about the egg. Physics can wait.",
+{
+"cams": [
+"eggc",
+"both"
+],
+"pose": "reach",
+"face": "happy",
+"alt": [
+19005,
+19010
+],
+"day": 22,
+"stand": 1,
+"chick": 1,
+"gap": 0.2
+}
+],
+[
+"",
+"You name him Four.",
+{
+"cams": [
+"chickc"
+],
+"pose": "reach",
+"face": "happy",
+"alt": [
+19010,
+19012
+],
+"day": 22,
+"stand": 1,
+"chick": 1,
+"gap": 0.9,
+"sfx": [
+[
+"samsa_answer",
+0.9,
+0.6
+],
+[
+"samsa_peep",
+1,
+0.6
+]
+],
+"big": [
+"FOUR",
+"NEW PASSENGER"
+]
+}
+],
+[
+"THE TOP",
+"Day forty one. Twenty two thousand, two hundred and thirty six miles. And your feet leave the floor.",
+{
+"cams": [
+"feet",
+"float"
+],
+"pose": "float",
+"face": "awe",
+"alt": [
+35780,
+35786
+],
+"day": 41,
+"beard": 1,
+"float": 1,
+"lead": 0,
+"chick": 2,
+"stand": 0,
+"m": "wonder",
+"mfrom": 6,
+"big": [
+"22,236 MILES",
+"WEIGHTLESS"
+]
+}
+],
+[
+"",
+"The gum floats. The sock floats. Samsa floats, and hates it. Four thinks this is just what life is.",
+{
+"cams": [
+"float",
+"henfloat",
+"chickf"
+],
+"pose": "float",
+"face": "happy",
+"alt": [
+35786,
+35786
+],
+"hfloat": 1,
+"chick": 3,
+"sfx": [
+[
+"samsa_cluck",
+0.55,
+0.6
+],
+[
+"samsa_peep",
+0.85,
+0.7
+]
+]
+}
+],
+[
+"",
+"The whole world fits behind your hand.",
+{
+"cams": [
+"hand",
+"geo"
+],
+"pose": "hand",
+"face": "awe",
+"alt": [
+35786,
+35786
+],
+"gap": 0.4
+}
+],
+[
+"",
+"And then, the straw floats. All of it. Right up off the shelf.",
+{
+"cams": [
+"strawc"
+],
+"pose": "float",
+"face": "hm",
+"alt": [
+35786,
+35786
+],
+"strawf": 1,
+"m": "off",
+"pre": 0.2,
+"gap": 0.5,
+"sfx": [
+[
+"shimmer",
+0.3,
+0.4
+]
+]
+}
+],
+[
+"",
+"There's a button under there.",
+{
+"cams": [
+"button"
+],
+"pose": "float",
+"face": "flat",
+"alt": [
+35786,
+35786
+],
+"strawf": 2,
+"gap": 0.9,
+"sp": 0.94
+}
+],
+[
+"",
+"It says stop.",
+{
+"cams": [
+"button2"
+],
+"pose": "float",
+"face": "flat",
+"alt": [
+35786,
+35786
+],
+"gap": 1.3,
+"sp": 0.9,
+"bigend": 1
+}
+],
+[
+"",
+"It was there the whole time. You put her on it. With your own two hands.",
+{
+"cams": [
+"place1"
+],
+"pose": "place",
+"face": "ok",
+"alt": [
+0.002,
+0.004
+],
+"flash": 1,
+"gap": 0.5,
+"sfx": [
+[
+"rewind",
+0,
+0.7
+]
+],
+"m": "sad"
+}
+],
+[
+"",
+"One little push, in the first minute, and you'd have been home for lunch.",
+{
+"cams": [
+"closefloat"
+],
+"pose": "float",
+"face": "sad",
+"alt": [
+35786,
+35786
+],
+"gap": 0.35
+}
+],
+[
+"",
+"One little push, and the egg rolls off the shelf.",
+{
+"cams": [
+"chickf",
+"henfloat"
+],
+"pose": "float",
+"face": "sad",
+"alt": [
+35786,
+35786
+],
+"gap": 0.7,
+"sfx": [
+[
+"samsa_peep",
+0.95,
+0.6
+]
+]
+}
+],
+[
+"",
+"So. How high can you get? Alone, and honest, about as high as Everest. Fifteen minutes.",
+{
+"cams": [
+"geo2"
+],
+"pose": "float",
+"face": "ok",
+"alt": [
+35786,
+35786
+],
+"m": "warm"
+}
+],
+[
+"",
+"With a chicken? Twenty two thousand miles.",
+{
+"cams": [
+"trio"
+],
+"pose": "hold",
+"face": "happy",
+"alt": [
+35786,
+35786
+],
+"gap": 0.5
+}
+],
+[
+"",
+"You reach for the button.",
+{
+"cams": [
+"reachb"
+],
+"pose": "hover",
+"face": "ok",
+"alt": [
+35786,
+35786
+],
+"m": "off",
+"gap": 0.5,
+"chick": 4
+}
+],
+[
+"",
+"Four gets there first.",
+{
+"cams": [
+"button3"
+],
+"pose": "hover",
+"face": "shock",
+"alt": [
+35786,
+35786
+],
+"chick": 5,
+"gap": 0.4,
+"sfx": [
+[
+"ding2",
+0.95,
+1
+]
+]
+}
+],
+[
+"",
+"Going down.",
+{
+"cams": [
+"far"
+],
+"pose": "float",
+"face": "happy",
+"alt": [
+35786,
+35770
+],
+"down": 1,
+"chick": 3,
+"shake": 0.5,
+"m": "epic",
+"mfrom": 11,
+"pre": 0.3,
+"gap": 0.5,
+"sfx": [
+[
+"hit_deep",
+0,
+0.9
+]
+]
+}
+],
+[
+"",
+"Forty one days to the ground. Lunch. For three.",
+{
+"cams": [
+"trio"
+],
+"pose": "hold",
+"face": "happy",
+"alt": [
+35770,
+35700
+],
+"down": 1,
+"chick": 3,
+"gap": 0.6,
+"m": "warm"
+}
+],
+[
+"",
+"So tell me the truth. In the first minute, would you have moved the chicken?",
+{
+"cams": [
+"henend",
+"end"
+],
+"pose": "float",
+"face": "hm",
+"alt": [
+35700,
+35600
+],
+"down": 1,
+"chick": 3,
+"end": 1,
+"gap": 7.5,
+"sfx": [
+[
+"samsa_answer",
+1,
+0.7
+]
+]
+}
+]
+]
+}
