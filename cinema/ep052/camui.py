@@ -1,0 +1,1 @@
+import os,sys;H=os.path.dirname(os.path.abspath(__file__));f=os.path.join(H,'..','lib','camui.py');sys.argv=sys.argv[:4]+[os.path.join(H,'..','..','episodes','ep052.json')];exec(compile(open(f).read(),f,'exec'))

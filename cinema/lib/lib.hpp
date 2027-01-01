@@ -97,6 +97,7 @@ void tumble(Pose& a,V from,V vel,float age,float spin=5){a.hip=from+vel*age-Y*(4
 void lie(Pose& a,V at){a.hip=at+Y*.28f;a.pitch=-pi*.5f+.12f;for(int k=0;k<2;k++){a.hand[k]={(k?1:-1)*.78f,.55f,-.05f};a.foot[k]={(k?1:-1)*.28f,-.85f,0};}}
 void jump(Pose& a,float u,float h=.6f){float q=4*u*(1-u);a.hip.y+=h*q;a.squash+=.05f*q;for(int k=0;k<2;k++)a.foot[k].y+=.18f*q;}
 void crew(Stage& d,V at,int look,float yaw,const char*mood,V see){Pose a;a.hip=at+Y*.99f;a.yaw=yaw;a.look=see;feel(a,mood);actor(d,TOWN[look%3],a);}
+#include "alps.hpp"
 // ================= every frame =================
 void scene(Film& f); // the episode writes this
 void Stage::run(int fi){
