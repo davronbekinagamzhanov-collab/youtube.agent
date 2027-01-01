@@ -151,3 +151,5 @@ epic: "Honor Bound", Bryan Teoh, from 0.1 s, 46.0 s. Tag in the file: "This piec
 warm: "From Page to Practice", Bryan Teoh, from 9.85 s, 46.0 s. Tag in the file: "This piece was composed and dedicated to the Public Domain in 2020."
 sad: "Go On Without Me", Bryan Teoh, from 22.6 s, 40.0 s. Tag in the file: "This piece was composed and dedicated to the Public Domain in 2020."
 Not taken: FreePD files tagged CC BY or Royalty Free, and files without a public domain tag. A wrong Content ID claim is still possible: look at the Checks step in YouTube Studio before publishing; if claimed, dispute with the tag text above.
+
+why_ask, why_answer: звуковая подпись канала Omar Why?, собственная мелодия, сделана кодом 01.01.2027. Вопрос в начале, ответ на разгадке. Только для Omar Why?.

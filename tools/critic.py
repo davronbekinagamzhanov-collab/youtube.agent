@@ -37,6 +37,17 @@ if ep >= "ep055":
         if not H.get(k): bad.append(f"hook.{k}: нет ({why})")
     if not E.get("question"): bad.append("question: один главный вопрос зрителя, ответ только в последней трети")
     if len(E.get("rehooks", [])) < 3: bad.append("rehooks: минимум 3 места (номера реплик), где вопрос становится острее")
+if ep >= "ep055": # 01.01.2027: bible/STORY.md, история с чувством, а не урок
+    if n > 90: bad.append(f"слов {n}: не больше 90, покажи вместо того, чтобы говорить")
+    if any(len(words(x)) > 12 for x in L): bad.append("есть реплика длиннее 12 слов")
+    FE = E.get("feel", {})
+    for k, why in {"mute": "что понятно без звука, одной фразой", "care": "кого жалко или за кого страшно", "mad_act": "безумный поступок в нулевом кадре", "clue": "улика, которую видно в первые 5 секунд", "silence": "где музыка замолкает", "last_image": "последний кадр, придуманный первым", "danger": "какая беда приходит"}.items():
+        if not FE.get(k): bad.append(f"feel.{k}: нет ({why})")
+    for f in sorted(glob.glob("episodes/ep*.json")):
+        if "ep055" <= f[9:14] < ep and FE.get("danger") and json.load(open(f)).get("feel", {}).get("danger") == FE["danger"]: bad.append(f"та же беда, что в {f[9:14]}: YouTube не платит за одинаковые истории")
+    cut = int(len(L) * .66)
+    if any(re.search(r"\d|hundred|thousand|million|percent", x.lower()) for x in L[:cut]): bad.append("цифра до последней трети: это урок. Сначала история")
+    if not any(o["s"] == "lib:why_ask" for o in E.get("sfx", [])) or not any(o["s"] == "lib:why_answer" for o in E.get("sfx", [])): bad.append("нет звуковой подписи канала: lib:why_ask в начале и lib:why_answer на разгадке")
 snd = json.load(open("cinema/lib/snd/index.json"))
 for o in E.get("sfx", []):
     if o["s"].startswith("lib:") and o["s"][4:] not in snd: bad.append(f"нет такого звука: {o['s']}")
