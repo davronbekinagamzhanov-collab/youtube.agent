@@ -20,4 +20,4 @@ if k=="thumb": # до трёх слов, крупно; место: l | r (сле
 elif k=="avatar":
     w,h=im.size;c=im.crop((int(w*.325),int(h*.17),int(w*.325)+int(h*.72),int(h*.17)+int(h*.72)));c.resize((1024,1024),Image.LANCZOS).convert("RGB").save(sys.argv[3],quality=95)
 else:
-    im=im.resize((2560,1440),Image.LANCZOS);text(im,(1290,560),"You and",118,(255,248,233,255),22);text(im,(1284,670),"Samsa",190,(255,176,46,255),22);im.convert("RGB").save(sys.argv[3],quality=93)
+    im=im.resize((2560,1440),Image.LANCZOS);text(im,(1290,545),"You and",112,(255,248,233,255),22);text(im,(1284,650),"Samsa",190,(255,176,46,255),22);im.convert("RGB").save(sys.argv[3],quality=93)
