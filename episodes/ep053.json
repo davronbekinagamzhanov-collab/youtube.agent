@@ -200,6 +200,12 @@
  ],
  "sfx": [
   {
+   "s": "lib:boom_hit",
+   "line": 0,
+   "plus": -0.05,
+   "v": 0.45
+  },
+  {
    "s": "lib:waves",
    "line": 0,
    "plus": 0,
@@ -219,6 +225,12 @@
    "v": 0.35
   },
   {
+   "s": "lib:whoosh_rev2",
+   "line": 1,
+   "plus": 1.59,
+   "v": 0.35
+  },
+  {
    "s": "lib:cork",
    "line": 1,
    "plus": 1.64,
@@ -227,15 +239,21 @@
   {
    "s": "lib:splash",
    "line": 1,
-   "plus": 1.7,
+   "plus": 1.72,
    "v": 0.4
   },
   {
    "s": "lib:water",
    "line": 1,
-   "plus": 1.7,
+   "plus": 1.72,
    "v": 0.3,
    "dur": 1.6
+  },
+  {
+   "s": "lib:whoosh_big",
+   "line": 1,
+   "plus": 1.85,
+   "v": 0.45
   },
   {
    "s": "lib:water2",
@@ -245,16 +263,30 @@
    "dur": 2.8
   },
   {
-   "s": "lib:whoosh",
+   "s": "lib:whoosh_big",
    "line": 2,
-   "plus": 1.6,
+   "plus": 1.95,
+   "v": 0.4,
+   "pan": 0.4
+  },
+  {
+   "s": "lib:metal2",
+   "line": 2,
+   "plus": 2.3,
    "v": 0.3
   },
   {
-   "s": "lib:scratch",
-   "line": 3,
-   "plus": 0.3,
+   "s": "lib:faller2",
+   "line": 2,
+   "plus": 2.3,
    "v": 0.3
+  },
+  {
+   "s": "lib:whistle_fall",
+   "line": 2,
+   "plus": 2.6,
+   "v": 0.3,
+   "pan": -0.3
   },
   {
    "s": "lib:wind",
@@ -264,16 +296,23 @@
    "dur": 2.0
   },
   {
+   "s": "lib:scratch",
+   "line": 3,
+   "plus": 1.4,
+   "v": 0.45
+  },
+  {
    "s": "lib:metal1",
    "line": 4,
    "plus": 0.4,
    "v": 0.45
   },
   {
-   "s": "lib:boom",
+   "s": "lib:hit_deep",
    "line": 4,
    "plus": 0.8,
-   "v": 0.45
+   "v": 0.5,
+   "pan": -0.4
   },
   {
    "s": "lib:metal5",
@@ -282,10 +321,17 @@
    "v": 0.45
   },
   {
-   "s": "lib:boom",
+   "s": "lib:boom_hit",
    "line": 4,
    "plus": 1.8,
-   "v": 0.5
+   "v": 0.55,
+   "pan": 0.4
+  },
+  {
+   "s": "lib:whoosh_mid",
+   "line": 5,
+   "plus": -0.1,
+   "v": 0.4
   },
   {
    "s": "lib:run",
@@ -306,16 +352,16 @@
    "v": 0.2
   },
   {
-   "s": "lib:whoosh",
+   "s": "lib:whoosh_trailer",
    "line": 6,
    "plus": 0.1,
-   "v": 0.35
+   "v": 0.45
   },
   {
-   "s": "lib:shimmer",
+   "s": "lib:harp",
    "line": 6,
-   "plus": 1.2,
-   "v": 0.25
+   "plus": 1.3,
+   "v": 0.35
   },
   {
    "s": "lib:phonering",
@@ -349,16 +395,29 @@
    "v": 0.4
   },
   {
-   "s": "lib:riser",
+   "s": "lib:riser_strings",
    "line": 9,
    "plus": 0,
-   "v": 0.3
+   "v": 0.35
+  },
+  {
+   "s": "lib:trumpets",
+   "line": 9,
+   "plus": 0.1,
+   "v": 0.4,
+   "dur": 1.45
   },
   {
    "s": "lib:sparkle",
    "line": 9,
    "plus": 0.5,
    "v": 0.3
+  },
+  {
+   "s": "lib:rewind2",
+   "line": 10,
+   "plus": -0.02,
+   "v": 0.45
   },
   {
    "s": "lib:pop1",
@@ -370,7 +429,8 @@
    "s": "lib:gust",
    "line": 10,
    "plus": 1.4,
-   "v": 0.4
+   "v": 0.4,
+   "dur": 1.9
   },
   {
    "s": "lib:squeak",
@@ -389,7 +449,8 @@
    "line": 12,
    "plus": 0.2,
    "v": 0.12,
-   "dur": 1.5
+   "dur": 1.5,
+   "space": "cave"
   },
   {
    "s": "lib:phonering",
@@ -410,10 +471,10 @@
    "v": 0.35
   },
   {
-   "s": "lib:scratch",
+   "s": "lib:boom_hit",
    "line": 14,
-   "plus": 0.1,
-   "v": 0.45
+   "plus": 0.7,
+   "v": 0.5
   },
   {
    "s": "lib:snap",
@@ -422,34 +483,22 @@
    "v": 0.4
   },
   {
-   "s": "lib:badum",
-   "line": 14,
-   "plus": 2.6,
-   "v": 0.35
-  },
-  {
-   "s": "lib:wahwah",
+   "s": "lib:whistle_drop",
    "line": 15,
-   "plus": 0.2,
-   "v": 0.3
-  },
-  {
-   "s": "lib:bigboom",
-   "line": 16,
-   "plus": 0.6,
-   "v": 0.6
+   "plus": 0.78,
+   "v": 0.4
   },
   {
    "s": "lib:splash",
    "line": 16,
-   "plus": 0.9,
-   "v": 0.5
+   "plus": 0.45,
+   "v": 0.8
   },
   {
    "s": "lib:water",
    "line": 16,
-   "plus": 0.9,
-   "v": 0.4,
+   "plus": 0.45,
+   "v": 0.9,
    "dur": 1.8
   },
   {
@@ -457,6 +506,12 @@
    "line": 16,
    "plus": 2.0,
    "v": 0.4
+  },
+  {
+   "s": "lib:whoosh_rev2",
+   "line": 16,
+   "plus": 3.45,
+   "v": 0.5
   }
  ],
  "chain": [
@@ -526,5 +581,75 @@
   "13": 0.2,
   "15": 0.35
  },
- "rule_hand": "Вторая рука Мустафы всегда уходит за край кадра к камере, до разоблачения в реплике 14: он всё время снимает сам."
+ "rule_hand": "Вторая рука Мустафы всегда уходит за край кадра к камере, до разоблачения в реплике 14: он всё время снимает сам.",
+ "score": [
+  {
+   "m": "sneaky",
+   "line": 0
+  },
+  {
+   "m": "chase",
+   "line": 1,
+   "plus": 1.7
+  },
+  {
+   "m": "wonder",
+   "line": 6,
+   "from": 13.3
+  },
+  {
+   "m": "tension",
+   "line": 7
+  },
+  {
+   "m": null,
+   "line": 9
+  },
+  {
+   "m": "sad",
+   "line": 10,
+   "plus": 0.1,
+   "from": 10,
+   "v": 1.3
+  },
+  {
+   "m": null,
+   "line": 12,
+   "plus": 1.35,
+   "tape": true
+  },
+  {
+   "m": "heist",
+   "line": 14,
+   "plus": 1.6
+  },
+  {
+   "m": null,
+   "line": 15,
+   "plus": 0.3,
+   "tape": true
+  },
+  {
+   "m": "epic",
+   "line": 16,
+   "plus": 0.35,
+   "from": 11,
+   "v": 3.6
+  }
+ ],
+ "biggest": {
+  "line": 16,
+  "plus": 0.35
+ },
+ "space": [
+  {
+   "line": 11,
+   "to": 12,
+   "r": "cave"
+  },
+  {
+   "line": 16,
+   "r": "hall"
+  }
+ ]
 }

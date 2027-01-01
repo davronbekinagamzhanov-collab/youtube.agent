@@ -85,3 +85,69 @@ sparkle: SoundKit by Soundza, big-sparkle-26, CC0
 shutter: SoundKit by Soundza, camera-shutter-snap, CC0
 cartoonpop: SoundKit by Soundza, cartoon-pop, CC0
 ding2: SoundKit by Soundza, microwave-ding, CC0
+
+Added 2027-01-01. SFX Kit: original sounds made from scratch, so not field recordings. All levelled to the same loudness (loudest 150 ms = -18.2 LUFS, true peak <= -1 dB).
+whoosh_fast: SFX Kit by Wyzowl, whoosh-fast-hard, github.com/wyzowl/sfx-kit, CC0
+whoosh_mid: SFX Kit by Wyzowl, whoosh-medium-hard, github.com/wyzowl/sfx-kit, CC0
+whoosh_big: SFX Kit by Wyzowl, whoosh-slow-hard, github.com/wyzowl/sfx-kit, CC0
+whoosh_soft: SFX Kit by Wyzowl, whoosh-slow-soft, github.com/wyzowl/sfx-kit, CC0
+whoosh_rev: SFX Kit by Wyzowl, reverse-whoosh-medium-strong, github.com/wyzowl/sfx-kit, CC0
+whoosh_rev2: SFX Kit by Wyzowl, reverse-whoosh-long-strong, github.com/wyzowl/sfx-kit, CC0
+zip_in: SFX Kit by Wyzowl, zip-in-hard, github.com/wyzowl/sfx-kit, CC0
+zip_out: SFX Kit by Wyzowl, zip-out-hard, github.com/wyzowl/sfx-kit, CC0
+riser1: SFX Kit by Wyzowl, riser-1s-strong, github.com/wyzowl/sfx-kit, CC0
+riser2: SFX Kit by Wyzowl, riser-2s-strong, github.com/wyzowl/sfx-kit, CC0
+riser4: SFX Kit by Wyzowl, riser-4s-strong, github.com/wyzowl/sfx-kit, CC0
+faller1: SFX Kit by Wyzowl, faller-1s-strong, github.com/wyzowl/sfx-kit, CC0
+faller2: SFX Kit by Wyzowl, faller-2s-strong, github.com/wyzowl/sfx-kit, CC0
+hit_drum: SFX Kit by Wyzowl, cinematic-drum-big, github.com/wyzowl/sfx-kit, CC0
+hit_massive: SFX Kit by Wyzowl, cinematic-drum-massive, github.com/wyzowl/sfx-kit, CC0
+hit_metal: SFX Kit by Wyzowl, cinematic-metal-massive, github.com/wyzowl/sfx-kit, CC0
+hit_deep: SFX Kit by Wyzowl, impact-deep-hard, github.com/wyzowl/sfx-kit, CC0
+sub_short: SFX Kit by Wyzowl, bass-sub-drop-short, github.com/wyzowl/sfx-kit, CC0
+sub_drop: SFX Kit by Wyzowl, bass-sub-drop-medium, github.com/wyzowl/sfx-kit, CC0
+boom_hit: SFX Kit by Wyzowl, boom-hit-strong, github.com/wyzowl/sfx-kit, CC0
+boom_drop: SFX Kit by Wyzowl, boom-drop-strong, github.com/wyzowl/sfx-kit, CC0
+rumble2: SFX Kit by Wyzowl, bass-rumble-medium, github.com/wyzowl/sfx-kit, CC0
+bounce: SFX Kit by Wyzowl, move-bounce, github.com/wyzowl/sfx-kit, CC0
+spin: SFX Kit by Wyzowl, move-spin, github.com/wyzowl/sfx-kit, CC0
+poof: SFX Kit by Wyzowl, appear-poof, github.com/wyzowl/sfx-kit, CC0
+deflate: SFX Kit by Wyzowl, transform-deflate, github.com/wyzowl/sfx-kit, CC0
+stretch: SFX Kit by Wyzowl, transform-stretch, github.com/wyzowl/sfx-kit, CC0
+drain: SFX Kit by Wyzowl, transform-empty, github.com/wyzowl/sfx-kit, CC0
+buzz: SFX Kit by Wyzowl, phone-vibrate-table, github.com/wyzowl/sfx-kit, CC0
+ring_modern: SFX Kit by Wyzowl, phone-ring-modern, github.com/wyzowl/sfx-kit, CC0
+ticking: SFX Kit by Wyzowl, time-clock-fast, github.com/wyzowl/sfx-kit, CC0
+power_down: SFX Kit by Wyzowl, digital-power-down, github.com/wyzowl/sfx-kit, CC0
+sting_playful: SFX Kit by Wyzowl, sting-playful-short, github.com/wyzowl/sfx-kit, CC0
+sting_warm: SFX Kit by Wyzowl, sting-warm-short, github.com/wyzowl/sfx-kit, CC0
+sting_bold: SFX Kit by Wyzowl, sting-bold-short, github.com/wyzowl/sfx-kit, CC0
+riser_strings: SoundKit by Soundza, cinematic-strings-riser, github.com/soundza/soundkit, CC0
+riser_orch: SoundKit by Soundza, orchestral-tension-riser, github.com/soundza/soundkit, CC0
+riser_cymbal: SoundKit by Soundza, reverse-cymbal-crash, github.com/soundza/soundkit, CC0
+braam: SoundKit by Soundza, cinematic-braam, github.com/soundza/soundkit, CC0
+partyhorn: SoundKit by Soundza, fail-party-horn-wah-wah, github.com/soundza/soundkit, CC0
+rewind: SoundKit by Soundza, vinyl-rewind, github.com/soundza/soundkit, CC0
+rewind2: SoundKit by Soundza, record-rewind-whoosh, github.com/soundza/soundkit, CC0
+sting_vibe: SoundKit by Soundza, vibraphone-sting, github.com/soundza/soundkit, CC0
+harp: SoundKit by Soundza, shimmering-harp-arpeggio, github.com/soundza/soundkit, CC0
+fanfare: SoundKit by Soundza, brass-fanfare-stinger, github.com/soundza/soundkit, CC0
+trumpets: SoundKit by Soundza, success-fanfare, github.com/soundza/soundkit, CC0
+whoosh_trailer: SoundKit by Soundza, sliding-trailer-whoosh, github.com/soundza/soundkit, CC0
+whistle_down: Ben Burnes (abstractionmusic.com), Slide Whistle pack, Wobble Drop, CC0 (readme of the pack, mirror github.com/Robj1925/free-sfx-library)
+whistle_fall: Ben Burnes (abstractionmusic.com), Slide Whistle pack, Wobble Fall, CC0 (readme of the pack, mirror github.com/Robj1925/free-sfx-library)
+whistle_up: Ben Burnes (abstractionmusic.com), Slide Whistle pack, Quick Rise, CC0 (readme of the pack, mirror github.com/Robj1925/free-sfx-library)
+whistle_up2: Ben Burnes (abstractionmusic.com), Slide Whistle pack, Fast Rise, CC0 (readme of the pack, mirror github.com/Robj1925/free-sfx-library)
+whistle_drop: Ben Burnes (abstractionmusic.com), Slide Whistle pack, Fast Drop, CC0 (readme of the pack, mirror github.com/Robj1925/free-sfx-library)
+
+Music (music/*.ogg), from FreePD.com (closed in 2025), mirror github.com/0lhi/FreePD, repository licence CC0 1.0. Taken only if the file's own tag says public domain. Each is a cut of the original at -18 LUFS.
+sneaky: "Managing Mischief", Bryan Teoh, from 16.07 s, 40.0 s. Tag in the file: "This piece was composed and dedicated to the Public Domain in 2020."
+comic: "Busybody", Bryan Teoh, from 13.71 s, 40.0 s. Tag in the file: "This piece was composed and dedicated to the Public Domain in 2020."
+heist: "Patron Saint of Heists", Bryan Teoh, from 0.12 s, 40.0 s. Tag in the file: "This piece was composed and dedicated to the Public Domain in 2020."
+chase: "Wakka Wakka", Bryan Teoh, from 8.32 s, 40.0 s. Tag in the file: "This piece was composed and dedicated to the Public Domain in 2020."
+tension: "Forbidden Island", Kevin MacLeod, from 8.3 s, 35.4 s. Tag in the file: "Dedicated to the Public Domain December 2016."
+wonder: "Inventing Flight", Bryan Teoh, from 0.14 s, 46.0 s. Tag in the file: "This piece was composed and dedicated to the Public Domain in 2020."
+epic: "Honor Bound", Bryan Teoh, from 0.1 s, 46.0 s. Tag in the file: "This piece was composed and dedicated to the Public Domain in 2020."
+warm: "From Page to Practice", Bryan Teoh, from 9.85 s, 46.0 s. Tag in the file: "This piece was composed and dedicated to the Public Domain in 2020."
+sad: "Go On Without Me", Bryan Teoh, from 22.6 s, 40.0 s. Tag in the file: "This piece was composed and dedicated to the Public Domain in 2020."
+Not taken: FreePD files tagged CC BY or Royalty Free, and files without a public domain tag. A wrong Content ID claim is still possible: look at the Checks step in YouTube Studio before publishing; if claimed, dispute with the tag text above.

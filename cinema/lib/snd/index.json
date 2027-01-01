@@ -699,5 +699,270 @@
 "len": 2.49,
 "loop": false,
 "real": true
+},
+"whoosh_fast": {
+"hit": 0.092,
+"len": 0.25,
+"loop": false
+},
+"whoosh_mid": {
+"hit": 0.201,
+"len": 0.55,
+"loop": false
+},
+"whoosh_big": {
+"hit": 0.403,
+"len": 1.02,
+"loop": false
+},
+"whoosh_soft": {
+"hit": 0.452,
+"len": 1.05,
+"loop": false
+},
+"whoosh_rev": {
+"hit": 0.682,
+"len": 0.84,
+"loop": false
+},
+"whoosh_rev2": {
+"hit": 1.165,
+"len": 1.36,
+"loop": false
+},
+"zip_in": {
+"hit": 0.188,
+"len": 0.28,
+"loop": false
+},
+"zip_out": {
+"hit": 0.011,
+"len": 0.2,
+"loop": false
+},
+"riser1": {
+"hit": 0.984,
+"len": 1.22,
+"loop": false
+},
+"riser2": {
+"hit": 1.978,
+"len": 2.19,
+"loop": false
+},
+"riser4": {
+"hit": 3.977,
+"len": 4.19,
+"loop": false
+},
+"faller1": {
+"hit": 0.015,
+"len": 0.88,
+"loop": false
+},
+"faller2": {
+"hit": 0.034,
+"len": 1.88,
+"loop": false
+},
+"hit_drum": {
+"hit": 0.011,
+"len": 1.85,
+"loop": false
+},
+"hit_massive": {
+"hit": 0.034,
+"len": 3.14,
+"loop": false
+},
+"hit_metal": {
+"hit": 0.015,
+"len": 2.84,
+"loop": false
+},
+"hit_deep": {
+"hit": 0.01,
+"len": 1.0,
+"loop": false
+},
+"sub_short": {
+"hit": 0.021,
+"len": 1.18,
+"loop": false
+},
+"sub_drop": {
+"hit": 0.021,
+"len": 2.15,
+"loop": false
+},
+"boom_hit": {
+"hit": 0.047,
+"len": 1.35,
+"loop": false
+},
+"boom_drop": {
+"hit": 0.095,
+"len": 4.15,
+"loop": false
+},
+"rumble2": {
+"hit": 0.017,
+"len": 2.8,
+"loop": false
+},
+"bounce": {
+"hit": 0.011,
+"len": 0.93,
+"loop": false
+},
+"spin": {
+"hit": 0.007,
+"len": 1.14,
+"loop": false
+},
+"poof": {
+"hit": 0.026,
+"len": 0.61,
+"loop": false
+},
+"deflate": {
+"hit": 0.0,
+"len": 0.89,
+"loop": false
+},
+"stretch": {
+"hit": 0.0,
+"len": 0.6,
+"loop": false
+},
+"drain": {
+"hit": 0.003,
+"len": 0.95,
+"loop": false
+},
+"buzz": {
+"hit": 0.0,
+"len": 1.12,
+"loop": false
+},
+"ring_modern": {
+"hit": 0.0,
+"len": 2.08,
+"loop": false
+},
+"ticking": {
+"hit": 0.0,
+"len": 2.53,
+"loop": false
+},
+"power_down": {
+"hit": 0.0,
+"len": 0.88,
+"loop": false
+},
+"sting_playful": {
+"hit": 0.131,
+"len": 1.16,
+"loop": false
+},
+"sting_warm": {
+"hit": 0.107,
+"len": 1.54,
+"loop": false
+},
+"sting_bold": {
+"hit": 0.304,
+"len": 1.48,
+"loop": false
+},
+"riser_strings": {
+"hit": 3.308,
+"len": 4.92,
+"loop": false
+},
+"riser_orch": {
+"hit": 1.605,
+"len": 1.83,
+"loop": false
+},
+"riser_cymbal": {
+"hit": 2.932,
+"len": 3.06,
+"loop": false
+},
+"braam": {
+"hit": 0.095,
+"len": 2.3,
+"loop": false
+},
+"partyhorn": {
+"hit": 0.025,
+"len": 2.97,
+"loop": false
+},
+"rewind": {
+"hit": 0.055,
+"len": 0.52,
+"loop": false
+},
+"rewind2": {
+"hit": 0.176,
+"len": 1.42,
+"loop": false
+},
+"sting_vibe": {
+"hit": 0.01,
+"len": 2.23,
+"loop": false
+},
+"harp": {
+"hit": 0.005,
+"len": 3.29,
+"loop": false
+},
+"fanfare": {
+"hit": 0.032,
+"len": 3.82,
+"loop": false
+},
+"trumpets": {
+"hit": 0.024,
+"len": 3.37,
+"loop": false
+},
+"whoosh_trailer": {
+"hit": 0.173,
+"len": 1.55,
+"loop": false
+},
+"whistle_down": {
+"hit": 0.0,
+"len": 2.28,
+"loop": false,
+"real": true
+},
+"whistle_fall": {
+"hit": 0.0,
+"len": 2.18,
+"loop": false,
+"real": true
+},
+"whistle_up": {
+"hit": 0.0,
+"len": 0.64,
+"loop": false,
+"real": true
+},
+"whistle_up2": {
+"hit": 0.0,
+"len": 0.87,
+"loop": false,
+"real": true
+},
+"whistle_drop": {
+"hit": 0.0,
+"len": 0.69,
+"loop": false,
+"real": true
 }
 }
