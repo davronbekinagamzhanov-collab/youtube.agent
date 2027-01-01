@@ -27,7 +27,7 @@
  ],
  "pinned": "Be honest: in the first minute, would you have moved the chicken?",
  "thumb_text": [
-  "DON'T LOOK DOWN"
+  "NO ROOF"
  ],
  "sources": [
   [
@@ -98,5 +98,10 @@
    "what if you",
    "one mask"
   ]
+ },
+ "thumbs": {
+  "thumb-a": "IT WON'T STOP",
+  "thumb-b": "NO ROOF (выбрана)",
+  "thumb-c": "ONE MASK"
  }
 }
