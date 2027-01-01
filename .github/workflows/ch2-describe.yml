@@ -1,0 +1,14 @@
+name: Samsa description (refresh text only)
+on:
+  workflow_dispatch:
+    inputs: { ep: { required: true } }
+permissions: { contents: write }
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: { EP: "${{ inputs.ep }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [[ "$EP" =~ ^p[0-9]{3}$ ]]; gh release download ch2 -p "$EP-timing.json"; cp $EP-timing.json ch2/episodes/$EP/timing.json
+          python3 ch2/tools/describe.py $EP > $EP-description.txt; gh release upload ch2 $EP-description.txt --clobber
