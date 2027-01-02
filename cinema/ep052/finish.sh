@@ -1,2 +1,2 @@
 #!/bin/bash
-exec bash "$(dirname "$0")/../lib/finish.sh" "$@"
+GRADE=old exec bash "$(dirname "$0")/../lib/finish.sh" "$@"
