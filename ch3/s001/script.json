@@ -1,0 +1,10 @@
+{"title":"You Waved At The Wrong Person","host":"Witty theatrical British man in his fifties, warm raspy baritone, mischievous and teasing, speaks like a sly gossip at a party, lively rhythm with playful pauses, very expressive.",
+"parts":{
+"host":{"v":"host","t":"You. Yes, you! You waved at a stranger... who wasn't waving at you. And tonight, at three a.m., you will watch it again. Shhh. Listen to them. You see? They are all busy worrying about themselves. Scientists tested it. Students wore an embarrassing shirt, and guessed half the room had noticed. It was barely a quarter."},
+"c1":{"v":"Young man in total panic, hysterical, high-pitched, shouting in horror, breathless.","t":"Everyone saw it! Everyone!"},
+"c2":{"v":"Young man in total panic, hysterical, desperate, almost crying.","t":"They are still talking about it!"},
+"c3":{"v":"Young man, timid and hopeful, quiet, relieved, slightly breathless.","t":"So... nobody saw me wave?"},
+"cav":{"v":"Vain aristocratic man, pompous deep voice, secretly insecure, muttering to himself.","t":"Is my collar too big?"},
+"vg":{"v":"Gruff anxious middle-aged man with a low hoarse voice, nervous whisper.","t":"They're all staring at my beard."},
+"erm":{"v":"Elegant young woman, nervous, whispering quickly, self-conscious.","t":"Why did I bring a weasel?"},
+"mona":{"v":"Mature woman with a low, calm, silky, slightly menacing voice, slow and deadpan.","t":"I saw it."}}}
