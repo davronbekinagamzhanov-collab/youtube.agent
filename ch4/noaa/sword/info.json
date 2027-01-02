@@ -1,0 +1,21 @@
+{
+ "programs": [],
+ "stream_groups": [],
+ "streams": [
+  {
+   "codec_type": "video",
+   "width": 1280,
+   "height": 720,
+   "r_frame_rate": "30000/1001"
+  },
+  {
+   "codec_type": "audio",
+   "r_frame_rate": "0/0"
+  }
+ ],
+ "format": {
+  "duration": "68.868800",
+  "size": "26814495"
+ },
+ "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2018/05/swordfish-1280x720-1.mp4"
+}
