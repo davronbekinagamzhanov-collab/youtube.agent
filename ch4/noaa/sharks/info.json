@@ -1,0 +1,21 @@
+{
+ "programs": [],
+ "stream_groups": [],
+ "streams": [
+  {
+   "codec_type": "audio",
+   "r_frame_rate": "0/0"
+  },
+  {
+   "codec_type": "video",
+   "width": 1280,
+   "height": 720,
+   "r_frame_rate": "30000/1001"
+  }
+ ],
+ "format": {
+  "duration": "148.010667",
+  "size": "149188340"
+ },
+ "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2020/07/sharks-1920x1080-2.mp4"
+}
