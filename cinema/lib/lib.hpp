@@ -106,6 +106,11 @@ void scene(Film& f); // the episode writes this
 void Stage::run(int fi){
  float t=(fi+.5f)/FPS;frame=fi;verts.clear();faces.clear();FX.clear();prints[0]=prints[1]={9,9,9};int i=lineAt(t+.04f);if(i<NL-1&&t+.04f>=START[i+1])i++;
  float end=i+1<NL?START[i+1]-.04f:NF/float(FPS),beg=i?START[i]-.04f:0,L=t-beg;G=Mood{};eyeK=.80f;
+#ifdef OLD_BODY
+ slim=0;
+#else
+ slim=1; // from ep055: thin limbs, clear poses
+#endif
  Film f{*this,t,L,sat(L/(end-beg)),i,fi};f.m.look=f.o.look={0,2,7};f.o.smile=.35f;f.o.eyes=.85f;f.o.hand[1]={.30f,.42f,.48f};f.m.brow=.6f;street::light(*this,V{0,1.5f,-1.5f},13);
  scene(f);talk(f.m,0,t,fi);talk(f.o,1,t,fi);f.m.eyes*=blink(t,.9f);f.o.eyes*=blink(t,1.7f);
  if(f.quake>0){V q=V{noise(V{t*17,0,1}),noise(V{t*19,4,2}),0}*.05f*f.quake;f.m.hip+=q;f.o.hip+=q*-.6f;}

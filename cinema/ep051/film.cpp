@@ -1,3 +1,4 @@
+#define OLD_BODY // released with the old bodies, a patch must match
 // ep051: a teaspoon of a neutron star falls into the kitchen
 #include "../lib/lib.hpp"
 const V T0{0,0,-.35f},SP{-.12f,1.10f,-.30f};          // table, spoon on it

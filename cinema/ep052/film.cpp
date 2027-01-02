@@ -1,3 +1,4 @@
+#define OLD_BODY // released with the old bodies, a patch must match
 // ep052: he races a mountain that never stops growing
 #include "../lib/lib.hpp"
 const V MT{0,-.5f,-36},CH{1.25f,0,.1f};           // Everest, Omar's chair

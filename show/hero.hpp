@@ -13,6 +13,7 @@ struct Pose{
  float mouth=0,wide=0,smile=.2f,eyes=1,brow=0,worry=0,squash=1,teeth=1;
  V handW[2];bool world[2]={false,false};          // hands pinned to the world
 };
+inline float slim=0; // 0: old round bodies (ep049-052), 1: clear silhouette (from ep055): thin limbs, tapered torso, big hands, calm hair
 inline float eyeK=1; // episodes may ask for smaller eyes
 float s_band(float y){return s(.0f,.02f,y)*s(.13f,.11f,y)+s(-.06f,-.045f,y)*s(-.015f,-.03f,y);}
 struct Out{V hand[2],face;M body,head,palm[2];};
@@ -21,25 +22,26 @@ Out actor(Stage& d,const Look& L,const Pose& a){
  M R=ry(a.yaw)*rx(a.pitch)*rz(a.roll);V hip=a.hip;o.body=R;
  auto P=[&](float x,float y,float z){return hip+R*V{x,y,z};};
  int st=d.verts.size();
+ auto S_=[&](float old,float now){return mix(old,now,slim);};float tp=S_(.10f,.20f);
  // torso: pear shape with a hem and a collar
  d.globe(CLOTH,44,60,[&](V q,float u,float v){
-   float belly=1-.17f*q.y+.05f*bell((q.y+.45f)*3);
-   V l{.372f*q.x*belly,max(.5f*q.y,-.30f),.268f*q.z*belly};l+=V{0,0,.012f*sinf(q.y*17+q.x*3)*sat(-q.y)};
+   float belly=S_(1-.17f*q.y+.05f*bell((q.y+.45f)*3),1+.16f*q.y);
+   V l{S_(.372f,.285f)*q.x*belly,max(.5f*q.y,-.30f),S_(.268f,.205f)*q.z*belly};l+=V{0,0,.012f*sinf(q.y*17+q.x*3)*sat(-q.y)};
    V c=L.shirt;if(!L.omar){float k=s_band(l.y);c=mix(c,rgb(0xfff2dc),k);}return Vertex{P(0,.345f,0)+R*l,c,l};});
- d.ring(CLOTH,P(0,.80f,.0f),R*rx(pi*.5f),.158f,.045f,L.sleeve,30,9);
- d.globe(CLOTH,30,18,[&](V q,float u,float v){V l{.335f*q.x,.21f*q.y,.262f*q.z};return Vertex{P(0,-.02f,0)+R*l,L.pants,l};});
- d.grid(CLOTH,44,9,[&](float u,float v){float c=cosf(u*tau),n=sinf(u*tau),q=.034f*cosf(v*tau);return Vertex{P((.318f+q)*c,.05f+.045f*sinf(v*tau),(.238f+q)*n),L.sleeve,{c,v,n}};},true,true);
- if(L.omar){for(int i=0;i<3;i++)d.ell(METAL,P(0,.62f-.2f*i,.262f-.012f*i),{.024f,.024f,.014f},rgb(0xffd27a),R,12);}
- d.bar(SKIN,P(0,.70f,0),P(0,.95f,.01f),.125f,L.skin,20);
+ d.ring(CLOTH,P(0,.80f,.0f),R*rx(pi*.5f),S_(.158f,.118f),S_(.045f,.034f),L.sleeve,30,9);
+ d.globe(CLOTH,30,18,[&](V q,float u,float v){V l{S_(.335f,.232f)*q.x,.21f*q.y,S_(.262f,.19f)*q.z};return Vertex{P(0,-.02f,0)+R*l,L.pants,l};});
+ d.grid(CLOTH,44,9,[&](float u,float v){float c=cosf(u*tau),n=sinf(u*tau),q=.034f*cosf(v*tau);return Vertex{P((S_(.318f,.232f)+q)*c,.05f+.045f*sinf(v*tau),(S_(.238f,.178f)+q)*n),L.sleeve,{c,v,n}};},true,true);
+ if(L.omar){for(int i=0;i<3;i++)d.ell(METAL,P(0,.62f-.2f*i,S_(.262f,.212f)-.012f*i),{.024f,.024f,.014f},rgb(0xffd27a),R,12);}
+ d.bar(SKIN,P(0,.70f,0),P(0,.95f,.01f),S_(.125f,.082f),L.skin,20);
  for(int k=0;k<2;k++){
    int j=k?1:-1;
-   V ankle=P(a.foot[k].x,a.foot[k].y,a.foot[k].z),seat=P(.165f*j,-.02f,0);
+   V ankle=P(a.foot[k].x,a.foot[k].y,a.foot[k].z),seat=P(S_(.165f,.118f)*j,-.02f,0);
    V dir=ankle-seat;if(len(dir)>1.0f)ankle=seat+norm(dir)*1.0f;
    V knee=knuckle(seat,ankle,.52f,.5f,R*V{.32f*j,.1f,1.f});
-   d.ell(CLOTH,seat,{.2f,.19f,.2f},L.pants,R,18);
-   d.bar(CLOTH,seat,knee,.178f,L.pants,18,.142f);d.ell(CLOTH,knee,gray(.146f),L.pants,R,16);
-   d.bar(CLOTH,knee,ankle,.139f,L.pants,18,.098f);
-   d.ring(CLOTH,ankle+norm(knee-ankle)*.045f,orient(knee-ankle),.098f,.03f,L.pants*.85f,20,7);
+   d.ell(CLOTH,seat,mix(V{.2f,.19f,.2f},gray(.118f),slim),L.pants,R,18);
+   d.bar(CLOTH,seat,knee,S_(.178f,.108f),L.pants,18,S_(.142f,.084f));d.ell(CLOTH,knee,gray(S_(.146f,.085f)),L.pants,R,16);
+   d.bar(CLOTH,knee,ankle,S_(.139f,.084f),L.pants,18,S_(.098f,.064f));
+   d.ring(CLOTH,ankle+norm(knee-ankle)*.045f,orient(knee-ankle),S_(.098f,.066f),S_(.03f,.02f),L.pants*.85f,20,7);
    M S=orient(R*V{.12f*j,0,1},norm(knee-ankle)*.7f+R.y*.6f);
    d.ell(MATTE,ankle+S*V{0,-.02f,.085f},{.128f,.105f,.235f},L.shoes,S,20);
    d.ell(MATTE,ankle+S*V{0,-.088f,.09f},{.138f,.042f,.25f},L.omar?ink:rgb(0xe03a2c),S,20);
@@ -47,19 +49,20 @@ Out actor(Stage& d,const Look& L,const Pose& a){
  }
  for(int k=0;k<2;k++){
    int j=k?1:-1;
-   V sh=P(.315f*j,.655f,.01f),h=a.world[k]?a.handW[k]:P(a.hand[k].x,a.hand[k].y-.0f,a.hand[k].z);
+   V sh=P(S_(.315f,.275f)*j,S_(.655f,.69f),.01f),h=a.world[k]?a.handW[k]:P(a.hand[k].x,a.hand[k].y-.0f,a.hand[k].z);
    V dd=h-sh;if(len(dd)>1.07f)h=sh+norm(dd)*1.07f;
    V elbow=knuckle(sh,h,.55f,.54f,R*V{j*.75f,-.62f,-.35f});V u=norm(h-elbow);
-   d.ell(CLOTH,sh,{.172f,.168f,.158f},L.shirt,R,18);
-   d.bar(CLOTH,sh,elbow,.156f,L.shirt,18,.13f);d.ell(CLOTH,elbow,gray(.13f),L.shirt,R,16);
-   d.bar(CLOTH,elbow,h-u*.1f,.128f,L.shirt,18,.094f);
-   d.ring(CLOTH,h-u*.1f,orient(u),.088f,.03f,L.sleeve,20,8);
-   M B=orient(u,R*V{0,0,1});B=M{B.x*float(1),B.y,B.z};o.palm[k]=B;o.hand[k]=h+u*.05f;
+   d.ell(CLOTH,sh,mix(V{.172f,.168f,.158f},gray(.096f),slim),L.shirt,R,18);
+   d.bar(CLOTH,sh,elbow,S_(.156f,.088f),L.shirt,18,S_(.13f,.070f));d.ell(CLOTH,elbow,gray(S_(.13f,.071f)),L.shirt,R,16);
+   d.bar(CLOTH,elbow,h-u*.1f,S_(.128f,.070f),L.shirt,18,S_(.094f,.058f));
+   d.ring(CLOTH,h-u*.1f,orient(u),S_(.088f,.062f),S_(.03f,.02f),L.sleeve,20,8);
+   M B=orient(u,R*V{0,0,1});B=M{B.x*float(1),B.y,B.z};o.palm[k]=B;o.hand[k]=h+u*.05f;size_t h0=d.verts.size();
    d.ell(SKIN,h+u*.03f,{.092f,.066f,.105f},L.skin,B,18);
    for(int i=0;i<4;i++){float t=(i-1.5f);
      V r=h+B*V{t*.043f,0,.105f},m=r+B*V{t*.008f,.012f,.068f-.008f*abs(t)};
      d.bar(SKIN,r,m,.027f,L.skin,10,.024f);d.ell(SKIN,m,gray(.026f),L.skin,B,10);}
    V tb=h+B*V{-.08f*j,.012f,.02f};d.bar(SKIN,tb,tb+B*V{-.05f*j,.02f,.065f},.031f,L.skin,10,.026f);d.ell(SKIN,tb+B*V{-.05f*j,.02f,.065f},gray(.028f),L.skin,B,10);
+   {float q=S_(1,1.18f);if(q!=1)for(size_t i=h0;i<d.verts.size();i++)d.verts[i].p=h+(d.verts[i].p-h)*q;}
  }
  // ---- head
  M B=R*ry(a.hy)*rz(a.hr)*rx(a.hp);V p=P(0,1.2f,.02f);o.face=p;o.head=B;
@@ -68,7 +71,7 @@ Out actor(Stage& d,const Look& L,const Pose& a){
  float jaw=a.mouth;
  d.globe(SKIN,52,34,[&](V q,float u,float v){
    float cheek=bell((q.y+.28f)*4.2f);
-   V l{.452f*(1+.10f*q.y+.05f*cheek)*q.x,.47f*q.y-.07f*jaw*sat(-q.y-.2f),.41f*q.z+.045f*sq(q.y)+.02f*cheek};
+   V l{.452f*(1+tp*q.y+.05f*cheek)*q.x,.47f*q.y-.07f*jaw*sat(-q.y-.2f),.41f*q.z+.045f*sq(q.y)+.02f*cheek};
    float bl=s(.17f,.03f,sq(abs(q.x)-.6f)+sq(q.y+.27f))*sat(q.z*2);
    return Vertex{p+B*l,mix(L.skin,flush,.38f*bl),l};});
  // hair
@@ -79,6 +82,7 @@ Out actor(Stage& d,const Look& L,const Pose& a){
    float r=mix(.93f,1.10f+(L.omar?0.f:.035f)*sinf(q.x*15+q.z*9),lift);if(q.z<.15f&&q.y>-.42f)r=max(r,1.07f);
    return Vertex{p+B*(l*r),L.hair,l};});
  if(L.hat){}
+ else if(!L.omar&&slim>.5f){for(int i=0;i<4;i++){float x=(i-1.5f)*.19f,w=rnd(i+7);lobe(d,HAIR,H(x*.9f-.06f,.33f,-.14f),H(x*.95f-.02f,.57f+.03f*w,.02f),H(x+.05f,.58f+.03f*w,.26f),H(x*.95f+.17f,.34f+.05f*w,.40f-.5f*x*x),mix(L.hair,wood,.06f*w),.205f,.075f,B.z,.62f);}}
  else if(!L.omar){for(int i=0;i<9;i++){float x=(i-4)*.088f,w=.5f+.5f*rnd(i+7);
    lobe(d,HAIR,H(x*.8f,.40f,.02f),H(x*.9f+.02f,.52f+.05f*w,.16f),H(x+.05f,.47f+.04f*w,.36f),H(x*1.02f+.05f,.22f+.05f*w,.40f-.5f*x*x),mix(L.hair,wood,.18f*w),.088f,.07f,B.z,.55f);}}
  else for(int i=0;i<7;i++){float x=(i-3)*.105f;
@@ -119,7 +123,7 @@ Out actor(Stage& d,const Look& L,const Pose& a){
  float w=.105f+.055f*a.smile+.035f*a.wide-.03f*a.mouth,h=.010f+.098f*a.mouth,curve=.055f*a.smile-.03f*a.worry;
  V m=H(0,-.238f-.028f*a.mouth,.0f);
  auto surf=[&](float x,float y,float out){float yy=-.238f-.028f*a.mouth+y;
-   float qy=clamp(yy/.47f,-.98f,.98f),c=bell((qy+.28f)*4.2f),qx=x/(.452f*(1+.1f*qy+.05f*c));
+   float qy=clamp(yy/.47f,-.98f,.98f),c=bell((qy+.28f)*4.2f),qx=x/(.452f*(1+tp*qy+.05f*c));
    float qz=sqrtf(max(.02f,1-qx*qx-qy*qy));return H(x,yy,.41f*qz+.045f*qy*qy+.02f*c+out);};
  d.grid(MATTE,26,10,[&](float u,float v){float x=(2*u-1),y=(2*v-1),e=sqrtf(max(0.f,1-x*x));
    return Vertex{surf(w*x,h*y*e+curve*x*x,.006f),rgb(0x4a1018),{x,y,0}};});
