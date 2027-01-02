@@ -15,6 +15,10 @@ if sys.argv[1]=="find":
         u="https://archive.org/advancedsearch.php?"+urllib.parse.urlencode([("q",f'title:({q}) AND collection:(prelinger) AND mediatype:movies'),("rows",3),("output","json")]+[("fl[]",x) for x in("identifier","title","year","downloads")])
         for x in J(u).get("response",{}).get("docs",[]):R.setdefault(x["identifier"],x)
     L=[one(i) for i in R];json.dump(L,open(O+"/list.json","w"),indent=1)
+elif sys.argv[1]=="frames": # frames ID 90-100 138-146 : полные кадры раз в секунду
+    i=sys.argv[2];m=one(i);f=sorted([x for x in m['mp4'] if str(x[2])!='320'] or m['mp4'],key=lambda x:int(x[1]))[0];t='/tmp/x.mp4';subprocess.run(['curl','-sL','--retry','3','-o',t,f'https://archive.org/download/{i}/'+urllib.parse.quote(f[0])]);os.makedirs(f'{O}/{i}',exist_ok=True)
+    for r in sys.argv[3:]:
+        a,b=map(int,r.split('-'));subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',str(a),'-i',t,'-t',str(b-a),'-vf','fps=1','-q:v','2','-start_number',str(a),f'{O}/{i}/%04d.jpg'])
 else:
     from concurrent.futures import ThreadPoolExecutor
     def go(i): # скачать самый лёгкий mp4, потом быстро вырезать 60 кадров
