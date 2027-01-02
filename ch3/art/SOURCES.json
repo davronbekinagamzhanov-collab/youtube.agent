@@ -16,5 +16,65 @@
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Das_Ballsouper_-_Google_Art_Project.jpg",
   "artist": "Adolph von Menzel"
+ },
+ "ducreux_yawn": {
+  "title": "File:Joseph Ducreux (French) - Self-Portrait, Yawning - Google Art Project.jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Joseph_Ducreux_(French)_-_Self-Portrait,_Yawning_-_Google_Art_Project.jpg",
+  "artist": "Joseph Ducreux"
+ },
+ "ducreux_surprise": {
+  "title": "File:Joseph Ducreux - Selfportrait, called La Surprise (The surprise) - NM 7496 - Nationalmuseum.jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Joseph_Ducreux_-_Selfportrait,_called_La_Surprise_(The_surprise)_-_NM_7496_-_Nationalmuseum.jpg",
+  "artist": "Joseph Ducreux"
+ },
+ "ducreux_silence": {
+  "title": "File:Joseph Ducreux - Selfportrait, called Le Silence (The Silence) - NM 7495 - Nationalmuseum.jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Joseph_Ducreux_-_Selfportrait,_called_Le_Silence_(The_Silence)_-_NM_7495_-_Nationalmuseum.jpg",
+  "artist": "Joseph Ducreux"
+ },
+ "courbet": {
+  "title": "File:Gustave Courbet - Le Désespéré (1843).jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gustave_Courbet_-_Le_D%C3%A9sesp%C3%A9r%C3%A9_(1843).jpg",
+  "artist": "Gustave Courbet"
+ },
+ "mona": {
+  "title": "File:Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+  "artist": "Leonardo da Vinci"
+ },
+ "arnolfini": {
+  "title": "File:Van Eyck - Arnolfini Portrait.jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Van_Eyck_-_Arnolfini_Portrait.jpg",
+  "artist": "Jan van Eyck"
+ },
+ "vangogh": {
+  "title": "File:Vincent van Gogh - Self-Portrait - Google Art Project (454045).jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_(454045).jpg",
+  "artist": "Vincent van Gogh"
+ },
+ "bruegel": {
+  "title": "File:Pieter Bruegel the Elder - Peasant Wedding - Google Art Project 2.jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Peasant_Wedding_-_Google_Art_Project_2.jpg",
+  "artist": "Pieter Bruegel the Elder"
+ },
+ "ermine": {
+  "title": "File:Lady with an Ermine - Leonardo da Vinci - Google Art Project.jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Lady_with_an_Ermine_-_Leonardo_da_Vinci_-_Google_Art_Project.jpg",
+  "artist": "Leonardo da Vinci"
+ },
+ "marie": {
+  "title": "File:Louise Elisabeth Vigée-Lebrun - Marie-Antoinette dit « à la Rose » - Google Art Project.jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Louise_Elisabeth_Vig%C3%A9e-Lebrun_-_Marie-Antoinette_dit_%C2%AB_%C3%A0_la_Rose_%C2%BB_-_Google_Art_Project.jpg",
+  "artist": "Élisabeth Louise Vigée Le Brun"
  }
 }
