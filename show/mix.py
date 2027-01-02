@@ -4,8 +4,8 @@ import json,sys,subprocess,numpy as np,os
 ep,aud,wd,out=sys.argv[1:5];SR=48000
 E=json.load(open(ep));P=json.load(open(f"{wd}/plan.json"));S,D=P["start"],P["dur"];N=int(P["total"]*SR)
 root=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../video/public")
-def load(f,ch=1):
-    x=np.frombuffer(subprocess.check_output(["ffmpeg","-loglevel","error","-i",f,"-ac",str(ch),"-ar",str(SR),"-f","f32le","-"]),np.float32).astype(float)
+def load(f,ch=1,af="anull"):
+    x=np.frombuffer(subprocess.check_output(["ffmpeg","-loglevel","error","-i",f,"-af",af,"-ac",str(ch),"-ar",str(SR),"-f","f32le","-"]),np.float32).astype(float)
     return x if ch==1 else x.reshape(-1,ch).T.copy()
 rng=np.random.default_rng(7)
 T=lambda d:np.arange(int(d*SR))/SR
@@ -68,7 +68,9 @@ def level(x,win=.02): # rms curve at control rate
     p=np.concatenate([x**2,np.zeros(HOP*2)])[:NC*HOP];p=np.pad(p,(0,NC*HOP-len(p))).reshape(NC,HOP).mean(1);k=max(1,int(win*CR));return np.sqrt(np.convolve(p,np.ones(k)/k,"same"))
 
 # ---------- voice: all lines on one level (at most 3 dB of help), light compression so that no word drops out
-V=[load(f"{aud}/{i}.wav") for i in range(len(D))]
+# polish, same voice: no rumble, less mud at 300 Hz, clearer consonants, air, soft "s" (02.01.2027: 61% of our energy was under 500 Hz)
+POLISH="highpass=f=75,equalizer=f=300:t=q:w=1:g=-3,equalizer=f=3200:t=q:w=.8:g=3,highshelf=f=7500:g=3.5,deesser=i=.25" if E.get("polish",True) else "anull"
+V=[load(f"{aud}/{i}.wav",af=POLISH) for i in range(len(D))]
 def spoken(x): p=np.array([(x[i:i+960]**2).mean() for i in range(0,max(1,len(x)-960),960)]);return 10*np.log10(p[p>p.max()*.01].mean()+1e-12)
 lv=np.array([spoken(x) for x in V]);fix=np.clip(np.median(lv)-lv,-3,3)
 voice=np.zeros(N)
@@ -84,7 +86,8 @@ PV=rmsd(voice[W])
 def tape(x,sec=.5): # record slows down and stops
     n=int(sec*SR);x=x[...,-n:];n=x.shape[-1];t=np.arange(n)/n;p=n*(t-t**2/2);o=np.array([np.interp(p,np.arange(n),c) for c in x]);return o*np.clip((1-t)*6,0,1)
 m=np.zeros((2,N));sec=[]
-def bed(n): return load(f"{LB}/music/{n}.ogg",2) if n in BEDS else load(f"{root}/music/{n}.mp3",2)
+MPOL="highpass=f=85,equalizer=f=160:t=q:w=1:g=-2.5,highshelf=f=5000:g=3" if E.get("polish",True) else "anull" # music leaves the low end to blows
+def bed(n): return load(f"{LB}/music/{n}.ogg",2,MPOL) if n in BEDS else load(f"{root}/music/{n}.mp3",2,MPOL)
 if E.get("score"):
     Q=sorted(E["score"],key=at);T0=[0. if i==0 and at(o)<.3 else at(o) for i,o in enumerate(Q)]+[N/SR]
     for i,o in enumerate(Q):
@@ -135,7 +138,10 @@ for j,o in enumerate(sfx):
             if q<-24:g=min(6,-24-q)
             v*=dB(g);rep.append((n,round(t+h,2),round(float(q+g),1)))
     a=o.get("pan",0.);P=np.array([np.cos((a+1)*np.pi/4),np.sin((a+1)*np.pi/4)])*2**.5;y=np.zeros(N);put(y,x,t,v)
-    if o.get("dur"):bedS+=y*P[:,None]
+    if o.get("dur"): # wide world: the right ear hears another piece of the same recording (not for tones)
+        if E.get("polish",True) and not n.startswith(("hum","drone","alarm","buzz","bass","ticking","motor","ring","phone","heart")):
+            k=min(len(x)//3,int(1.7*SR));z2=np.zeros(N);put(z2,np.roll(x,k)*np.minimum(1,np.minimum(np.arange(len(x)),np.arange(len(x))[::-1])/(.25*SR)),t,v);bedS+=np.array([.9*y+.45*z2,.45*y+.9*z2])*P[:,None]/1.0
+        else:bedS+=y*P[:,None]
     else:
         fx+=y*P[:,None];r=o.get("space") or ("dry" if n.startswith(EDIT) else place(o["line"]))
         if SPACE.get(r):wet.setdefault(r,np.zeros(N));wet[r]+=y
@@ -194,3 +200,5 @@ k=int(.03*SR);y[:,-k:]*=np.linspace(1,0,k)
 open(f"{wd}/mix.f32","wb").write(y.T.astype(np.float32).tobytes())
 subprocess.run(["ffmpeg","-y","-loglevel","error","-f","f32le","-ar",str(SR),"-ac","2","-i",f"{wd}/mix.f32",out],check=True);os.remove(f"{wd}/mix.f32")
 print(f"sound ok: {I:.1f} LUFS, true peak {TP:.1f} dB, limiter at most {gr:.1f} dB")
+p_=(abs(np.fft.rfft(y))**2).sum(0);w_=np.fft.rfftfreq(y.shape[1],1/SR);b_=lambda a,b:100*p_[(w_>=a)&(w_<b)].sum()/p_[w_>20].sum();sd=10*np.log10((((y[0]-y[1])/2)**2).mean()/(((y[0]+y[1])/2)**2).mean()+1e-12)
+print(f"tone: under 120 Hz {b_(20,120):.0f}%, 120-500 {b_(120,500):.0f}%, 2-5 kHz {b_(2000,5000):.0f}%, above 5 kHz {b_(5000,24000):.1f}%; width {sd:.1f} dB"+(" ! глухо" if b_(2000,5000)<8 else "")+(" ! почти моно" if sd<-18 else ""))

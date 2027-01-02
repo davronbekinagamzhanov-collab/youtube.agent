@@ -101,6 +101,7 @@ void jump(Pose& a,float u,float h=.6f){float q=4*u*(1-u);a.hip.y+=h*q;a.squash+=
 void crew(Stage& d,V at,int look,float yaw,const char*mood,V see){Pose a;a.hip=at+Y*.99f;a.yaw=yaw;a.look=see;feel(a,mood);actor(d,TOWN[look%3],a);}
 #include "alps.hpp"
 #include "ocean.hpp"
+#include "beach.hpp"
 // ================= every frame =================
 void scene(Film& f); // the episode writes this
 void Stage::run(int fi){

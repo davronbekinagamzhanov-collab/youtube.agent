@@ -153,3 +153,8 @@ sad: "Go On Without Me", Bryan Teoh, from 22.6 s, 40.0 s. Tag in the file: "This
 Not taken: FreePD files tagged CC BY or Royalty Free, and files without a public domain tag. A wrong Content ID claim is still possible: look at the Checks step in YouTube Studio before publishing; if claimed, dispute with the tag text above.
 
 why_ask, why_answer: звуковая подпись канала Omar Why?, собственная мелодия, сделана кодом 01.01.2027. Вопрос в начале, ответ на разгадке. Только для Omar Why?.
+gull1: Rango Mango, https://opengameart.org/content/solo-seagull-sound-effects, CC0
+gull2: Rango Mango, https://opengameart.org/content/solo-seagull-sound-effects, CC0
+gull3: Rango Mango, https://opengameart.org/content/solo-seagull-sound-effects, CC0
+kids_play: 2DPIXX (автор по странице), https://opengameart.org/content/children-voices, CC0
+giggle: AuraVoice, https://opengameart.org/content/group-giggling, CC0
