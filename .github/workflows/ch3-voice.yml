@@ -1,8 +1,9 @@
 name: Voices of paintings
-on: { workflow_dispatch: { inputs: { ep: { required: true, default: s001 } } } }
-permissions: { contents: write }
+on: { workflow_dispatch: { inputs: { ep: { required: true, default: s001 }, from_run: { required: false, default: "", description: "взять готовые голоса из прошлого запуска" } } } }
+permissions: { contents: write, actions: read }
 jobs:
   v:
+    if: inputs.from_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy: { fail-fast: false, matrix: { seed: [1, 2, 3, 4] } }
@@ -21,12 +22,13 @@ jobs:
         with: { name: "v${{ matrix.seed }}", path: /tmp/v, retention-days: 2 }
   save:
     needs: v
+    if: always() && (needs.v.result == 'success' || inputs.from_run != '')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { pattern: "v*", path: /tmp/in, merge-multiple: true }
-      - run: pip install -q faster-whisper
+        with: { pattern: "v*", path: /tmp/in, merge-multiple: true, run-id: "${{ inputs.from_run || github.run_id }}", github-token: "${{ github.token }}" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q faster-whisper
       - run: |
           D="ch3/${{ inputs.ep }}/voice"; mkdir -p $D; for f in /tmp/in/*.wav; do ffmpeg -v error -y -i $f -b:a 192k $D/$(basename $f .wav).mp3; done
           python - "$D" <<'P'
