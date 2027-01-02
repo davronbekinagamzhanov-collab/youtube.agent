@@ -43,6 +43,12 @@ if ep >= "ep055": # 01.01.2027: bible/STORY.md, история с чувство
     FE = E.get("feel", {})
     for k, why in {"mute": "что понятно без звука, одной фразой", "care": "кого жалко или за кого страшно", "mad_act": "безумный поступок в нулевом кадре", "clue": "улика, которую видно в первые 5 секунд", "silence": "где музыка замолкает", "last_image": "последний кадр, придуманный первым", "danger": "какая беда приходит"}.items():
         if not FE.get(k): bad.append(f"feel.{k}: нет ({why})")
+    GR = E.get("growth", {})
+    for k, why in {"fork": "спор на выбор из двух для комментариев", "rewatch": "улика, которую заметят со второго раза", "share": "кому это отправят и почему", "next": "ниточка в следующую серию", "line": "фраза, которую повторят"}.items():
+        if not GR.get(k): bad.append(f"growth.{k}: нет ({why})")
+    if GR.get("fork") and not ("?" in GR["fork"] and " or " in GR["fork"].lower()): bad.append("growth.fork: нужен вопрос с выбором, например «Omar: hero or thief?»")
+    if GR.get("line") and len(words(GR["line"])) > 7: bad.append("growth.line: до 7 слов")
+    if re.search(r"subscrib|hit (the )?like|like (this|and)", " ".join(L).lower()): bad.append("просьба подписаться голосом: убрать")
     for f in sorted(glob.glob("episodes/ep*.json")):
         if "ep055" <= f[9:14] < ep and FE.get("danger") and json.load(open(f)).get("feel", {}).get("danger") == FE["danger"]: bad.append(f"та же беда, что в {f[9:14]}: YouTube не платит за одинаковые истории")
     cut = int(len(L) * .66)
