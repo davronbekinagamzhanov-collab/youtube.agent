@@ -16,6 +16,9 @@ if sys.argv[1]=="find":
         for x in J(u).get("response",{}).get("docs",[]):R.setdefault(x["identifier"],x)
     L=[one(i) for i in R];json.dump(L,open(O+"/list.json","w"),indent=1)
 else:
-    for i in sys.argv[2:]:
-        m=one(i);n,_,_,_,ln=m["mp4"][0];u=f"https://archive.org/download/{i}/"+urllib.parse.quote(n);L=float(ln or 600) if ":" not in str(ln) else 600
-        subprocess.run(["ffmpeg","-y","-loglevel","error","-i",u,"-vf",f"fps={60/L:.5f},scale=320:-1,tile=10x6","-frames:v","1","-q:v","5",f"{O}/{i}.jpg"]);json.dump(m,open(f"{O}/{i}.json","w"),indent=1);print(i,m["title"],m["lic"])
+    from concurrent.futures import ThreadPoolExecutor
+    def go(i): # скачать самый лёгкий mp4, потом быстро вырезать 60 кадров
+        m=one(i);f=sorted(m["mp4"],key=lambda x:int(x[1]))[0];t=f"/tmp/{i}.mp4"
+        r=subprocess.run(["curl","-sL","--retry","3","--max-time","900","-o",t,f"https://archive.org/download/{i}/"+urllib.parse.quote(f[0])]);L=float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",t],capture_output=True,text=True).stdout or 0);print(i,r.returncode,os.path.getsize(t),L,flush=True)
+        if L:subprocess.run(["ffmpeg","-y","-loglevel","error","-i",t,"-vf",f"fps={60/L:.5f},scale=320:-2,tile=10x6","-frames:v","1","-q:v","4",f"{O}/{i}.jpg"]);json.dump(m,open(f"{O}/{i}.json","w"),indent=1)
+    list(ThreadPoolExecutor(6).map(go,sys.argv[2:]))
