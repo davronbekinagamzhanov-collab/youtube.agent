@@ -1,5 +1,6 @@
 """Мониторинг ниш 2: берёт id из research/ids.json (собраны обычным поиском, квоту search не тратим),
 дописывает видео и каналы, а для молодых каналов смотрит ВСЕ их ролики: успех повторяется или был один раз?"""
+from concurrent.futures import ThreadPoolExecutor
 import json,os,re,statistics as st,sys,urllib.parse,urllib.request,datetime as dt
 KEY=(os.environ.get("YT_API_KEY") or "").strip() or sys.exit("нет ключа");calls=0
 def get(path,**p):
@@ -12,21 +13,26 @@ ids=json.load(open("research/ids.json"));allid=list(dict.fromkeys(i for k in ids
 V={};C={}
 def vids(l):
     l=[x for x in l if x not in V]
-    for i in range(0,len(l),50):
-        for v in get("videos",part="snippet,statistics,contentDetails",id=",".join(l[i:i+50])).get("items",[]):
+    with ThreadPoolExecutor(8) as e:parts=list(e.map(lambda i:get("videos",part="snippet,statistics,contentDetails",id=",".join(l[i:i+50])).get("items",[]),range(0,len(l),50)))
+    for p in parts:
+        for v in p:
             s=v["snippet"];V[v["id"]]=dict(id=v["id"],t=s["title"],cid=s["channelId"],ch=s["channelTitle"],lang=s.get("defaultAudioLanguage") or s.get("defaultLanguage") or "",age=age(s["publishedAt"]),v=int(v["statistics"].get("viewCount",0)),l=int(v["statistics"].get("likeCount",0)),d=sec(v["contentDetails"].get("duration")))
 vids(allid)
 c=list({v["cid"] for v in V.values()})
-for i in range(0,len(c),50):
-    for x in get("channels",part="snippet,statistics,contentDetails",id=",".join(c[i:i+50])).get("items",[]):
+with ThreadPoolExecutor(8) as e:parts=list(e.map(lambda i:get("channels",part="snippet,statistics,contentDetails",id=",".join(c[i:i+50])).get("items",[]),range(0,len(c),50)))
+for p in parts:
+    for x in p:
         C[x["id"]]=dict(ch=x["snippet"]["title"],country=x["snippet"].get("country",""),age=age(x["snippet"]["publishedAt"]),sub=int(x["statistics"].get("subscriberCount",0) or 0),n=int(x["statistics"].get("videoCount",0)),views=int(x["statistics"].get("viewCount",0)),up=x["contentDetails"]["relatedPlaylists"].get("uploads"))
 en=lambda v:(v["lang"] or "en").startswith("en") and sum(a.isascii() for a in v["t"])/max(1,len(v["t"]))>.9
 # канал "молодой": создан < 15 месяцев назад ИЛИ старый, но не больше 60 роликов
 young=[k for k,x in C.items() if x["up"] and x["n"]>=4 and (x["age"]<450 and x["n"]<=300)]
+Y0=set(young);young=[k for k in young if C[k]["views"]/max(1,C[k]["n"])>=6000]  # остальным считать нечего: среднее и так мало
+print("молодых",len(Y0),"смотрим",len(young),flush=True)
 U={}
-for k in young:
-    try:U[k]=[i["contentDetails"]["videoId"] for i in get("playlistItems",part="contentDetails",playlistId=C[k]["up"],maxResults=50).get("items",[])]
-    except Exception:pass
+def ups(k):
+    try:return k,[i["contentDetails"]["videoId"] for i in get("playlistItems",part="contentDetails",playlistId=C[k]["up"],maxResults=50).get("items",[])]
+    except Exception:return k,[]
+with ThreadPoolExecutor(8) as e:U=dict(e.map(ups,young))
 vids([i for l in U.values() for i in l])
 for k,l in U.items():
     L=[V[i] for i in l if i in V and V[i]["age"]>=7 and V[i]["d"]>=200]
@@ -39,8 +45,9 @@ for k,gs in ids.items():
     F=lambda s:[V[i] for i in s if i in V and en(V[i]) and V[i]["age"]>=7 and C.get(V[i]["cid"])]
     T,O,Z=F(T),F(O),F(Z);zs=[v for v in Z if C[v["cid"]]["sub"]<50000];sm=[v for v in O if C[v["cid"]]["sub"]<50000]
     yc={v["cid"] for v in T+O if v["cid"] in U and C[v["cid"]].get("ln",0)>=4}
+    y0={v["cid"] for v in T+O if v["cid"] in Y0}
     good=sorted([x for x in yc if C[x]["lmed"]>=10000],key=lambda x:-C[x]["lmed"])
-    out.append(dict(zn=len(zs),zmed=int(st.median([v["v"] for v in zs])) if zs else 0,z100=round(100*sum(v["v"]>=1e5 for v in zs)/max(1,len(zs))),z1m=round(100*sum(v["v"]>=1e6 for v in zs)/max(1,len(zs))),ztop=[(v["v"],v["t"][:80],v["ch"],v["id"]) for v in sorted(zs,key=lambda v:-v["v"])[:6]],n=k,q=[g["q"] for g in gs][::3],top=len(T),m1=sum(v["v"]>=1e6 for v in T),small=len(sm),smed=int(st.median([v["v"] for v in sm])) if sm else 0,s10=round(100*sum(v["v"]>=1e4 for v in sm)/max(1,len(sm))),s100=round(100*sum(v["v"]>=1e5 for v in sm)/max(1,len(sm))),young=len(yc),good=len(good),chs=[dict(C[x],id=x) for x in good[:10]]))
+    out.append(dict(zn=len(zs),zmed=int(st.median([v["v"] for v in zs])) if zs else 0,z100=round(100*sum(v["v"]>=1e5 for v in zs)/max(1,len(zs))),z1m=round(100*sum(v["v"]>=1e6 for v in zs)/max(1,len(zs))),ztop=[(v["v"],v["t"][:80],v["ch"],v["id"]) for v in sorted(zs,key=lambda v:-v["v"])[:6]],n=k,q=[g["q"] for g in gs][::3],top=len(T),m1=sum(v["v"]>=1e6 for v in T),small=len(sm),smed=int(st.median([v["v"] for v in sm])) if sm else 0,s10=round(100*sum(v["v"]>=1e4 for v in sm)/max(1,len(sm))),s100=round(100*sum(v["v"]>=1e5 for v in sm)/max(1,len(sm))),young=len(y0),good=len(good),chs=[dict(C[x],id=x) for x in good[:10]]))
 out.sort(key=lambda x:-x["good"]);json.dump(out,open("research/niches2.json","w"),ensure_ascii=False,indent=1)
 with open("research/niches2.md","w") as f:
     f.write(f"# Мониторинг ниш 2 ({now.date()}), длинные 4-20 мин, английский\nвидео {len(V)}, каналов {len(C)}, вызовов API {calls}\n\n| ниша | ≥1млн (топ) | малые: медиана | малые ≥10к % | ≥100к % | молодых каналов (4+ длинных) | из них медиана ≥10к | Shorts малых: медиана | Shorts ≥100к % | ≥1млн % |\n|---|---|---|---|---|---|---|---|---|---|\n")
