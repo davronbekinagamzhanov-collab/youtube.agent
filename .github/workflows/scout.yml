@@ -16,10 +16,12 @@ jobs:
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: python tools/scout.py && python tools/analyst.py && python tools/hooks.py && python tools/study.py && python tools/toolscout.py && python tools/learn.py
+        run: |
+          for t in analyst scout hooks study toolscout learn; do python tools/$t.py || { echo "СБОЙ $t"; echo $t >> /tmp/fail; }; done; true
       - name: Сохранить отчёт
         run: |
+          done_() { [ ! -f /tmp/fail ] || { echo "Отчёт сохранён, но упали: $(tr "\n" " " < /tmp/fail)"; exit 1; }; exit 0; }
           git config user.name "omarwhy-factory"
           git config user.email "factory@users.noreply.github.com"
-          git add scout weeks bible && git commit -m "agents $(date +%F)" || exit 0
-          for n in 1 2 3; do git push && exit 0; git pull --rebase; done; exit 1
+          git add scout weeks bible && git commit -m "agents $(date +%F)" || done_
+          for n in 1 2 3; do git push && done_; git pull --rebase; done; exit 1
