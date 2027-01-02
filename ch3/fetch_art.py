@@ -1,5 +1,6 @@
 """Картины в общественном достоянии с Wikimedia Commons. Берёт только файлы с пометкой Public domain / CC0. Пишет ch3/art/*.jpg и SOURCES.json"""
 import json,os,re,urllib.parse,urllib.request
+os.makedirs("ch3/art",exist_ok=True)
 UA={"User-Agent":"youtube-agent-art/1.0 (https://github.com/davronbekinagamzhanov-collab/youtube.agent)"}
 W=json.load(open("ch3/art_list.json"));A="https://commons.wikimedia.org/w/api.php?";S=json.load(open("ch3/art/SOURCES.json")) if os.path.exists("ch3/art/SOURCES.json") else {}
 def api(**p):
