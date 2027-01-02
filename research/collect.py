@@ -1,6 +1,6 @@
 import json,re,base64,time,urllib.request
 from concurrent.futures import ThreadPoolExecutor
-N=json.load(open("research/queries.json"))
+N=json.load(open(__import__("os").environ.get("Q","research/queries.json")))
 def post(q,a):
     b=dict(context=dict(client=dict(clientName="WEB",clientVersion="2.20261215.01.00",hl="en",gl="US")),query=q,params=base64.b64encode(bytes(a)).decode())
     r=urllib.request.Request("https://www.youtube.com/youtubei/v1/search?prettyPrint=false",json.dumps(b).encode(),{"content-type":"application/json","user-agent":"Mozilla/5.0"})

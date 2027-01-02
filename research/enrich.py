@@ -2,6 +2,7 @@
 дописывает видео и каналы, а для молодых каналов смотрит ВСЕ их ролики: успех повторяется или был один раз?"""
 from concurrent.futures import ThreadPoolExecutor
 import json,os,re,statistics as st,sys,urllib.parse,urllib.request,datetime as dt
+OUT=os.environ.get("OUT","niches2")
 KEY=(os.environ.get("YT_API_KEY") or "").strip() or sys.exit("нет ключа");calls=0
 def get(path,**p):
     global calls;calls+=1;p["key"]=KEY
@@ -48,8 +49,8 @@ for k,gs in ids.items():
     y0={v["cid"] for v in T+O if v["cid"] in Y0}
     good=sorted([x for x in yc if C[x]["lmed"]>=10000],key=lambda x:-C[x]["lmed"])
     out.append(dict(zn=len(zs),zmed=int(st.median([v["v"] for v in zs])) if zs else 0,z100=round(100*sum(v["v"]>=1e5 for v in zs)/max(1,len(zs))),z1m=round(100*sum(v["v"]>=1e6 for v in zs)/max(1,len(zs))),ztop=[(v["v"],v["t"][:80],v["ch"],v["id"]) for v in sorted(zs,key=lambda v:-v["v"])[:6]],n=k,q=[g["q"] for g in gs][::3],top=len(T),m1=sum(v["v"]>=1e6 for v in T),small=len(sm),smed=int(st.median([v["v"] for v in sm])) if sm else 0,s10=round(100*sum(v["v"]>=1e4 for v in sm)/max(1,len(sm))),s100=round(100*sum(v["v"]>=1e5 for v in sm)/max(1,len(sm))),young=len(y0),good=len(good),chs=[dict(C[x],id=x) for x in good[:10]]))
-out.sort(key=lambda x:-x["good"]);json.dump(out,open("research/niches2.json","w"),ensure_ascii=False,indent=1)
-with open("research/niches2.md","w") as f:
+out.sort(key=lambda x:-x["good"]);json.dump(out,open("research/"+OUT+".json","w"),ensure_ascii=False,indent=1)
+with open("research/"+OUT+".md","w") as f:
     f.write(f"# Мониторинг ниш 2 ({now.date()}), длинные 4-20 мин, английский\nвидео {len(V)}, каналов {len(C)}, вызовов API {calls}\n\n| ниша | ≥1млн (топ) | малые: медиана | малые ≥10к % | ≥100к % | молодых каналов (4+ длинных) | из них медиана ≥10к | Shorts малых: медиана | Shorts ≥100к % | ≥1млн % |\n|---|---|---|---|---|---|---|---|---|---|\n")
     for o in out:f.write(f"| {o['n']} | {o['m1']}/{o['top']} | {o['smed']:,} ({o['small']}) | {o['s10']} | {o['s100']} | {o['young']} | {o['good']} | {o['zmed']:,} ({o['zn']}) | {o['z100']} | {o['z1m']} |\n")
     for o in out:

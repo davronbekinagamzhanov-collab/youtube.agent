@@ -1,5 +1,7 @@
 name: research
-on: {workflow_dispatch: {}}
+on:
+  workflow_dispatch:
+    inputs: {q: {default: research/queries.json}, out: {default: niches2}}
 permissions: {contents: write}
 jobs:
   go:
@@ -8,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 research/collect.py && python3 research/enrich.py
-        env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
+        env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}", Q: "${{ inputs.q }}", OUT: "${{ inputs.out }}"}
       - run: |
           git config user.name omarwhy-factory; git config user.email factory@users.noreply.github.com
-          git add research; git commit -m "research" ; git pull --rebase; git push
+          rm -f research/ids.json; git add -A research; git commit -m "research" ; git pull --rebase; git push
