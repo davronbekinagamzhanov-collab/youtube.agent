@@ -1,0 +1,20 @@
+{
+ "ducreux_mock": {
+  "title": "File:Portrait de l'artiste sous les traits d'un moqueur - Joseph Ducreux - Musée du Louvre Peintures RF 2261 - version 2.jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_de_l%27artiste_sous_les_traits_d%27un_moqueur_-_Joseph_Ducreux_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2261_-_version_2.jpg",
+  "artist": "Joseph Ducreux"
+ },
+ "cavalier": {
+  "title": "File:Cavalier soldier Hals-1624x.jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cavalier_soldier_Hals-1624x.jpg",
+  "artist": "Frans Hals"
+ },
+ "ball": {
+  "title": "File:Adolph Menzel - Das Ballsouper - Google Art Project.jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Das_Ballsouper_-_Google_Art_Project.jpg",
+  "artist": "Adolph von Menzel"
+ }
+}
