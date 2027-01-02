@@ -3,7 +3,7 @@
 void camGo(Film& f,V e0,V e1,V t0,V t1,float zoom=.95f,float pw=1){float q=powf(sat(f.p),pw);f.ey=mix(e0,e1,q);f.tg=f.fo=mix(t0,t1,q);f.kf=zoom;} // straight flight without slowing down
 // one line of text, several shots: cut(f,a,b) makes p run 0..1 from second a to second b
 bool cut(Film& f,float a,float b){if(f.L<a||f.L>=b)return false;f.p=sat((f.L-a)/(b-a));return true;}
-void alpine(float k=1.35f){light("day",k);G.zen={.07f,.22f,.72f};G.mid={.18f,.42f,.95f};G.hor={.50f,.78f,1.2f};G.clouds=.25f;G.front=70;G.fog=.0035f;G.fogC={.50f,.70f,1};G.expo=.50f;} // bright mountain air
+void alpine(float k=1.35f){light("day",k);G.rich=0;/* white snow burns out in rich colours */G.zen={.07f,.22f,.72f};G.mid={.18f,.42f,.95f};G.hor={.50f,.78f,1.2f};G.clouds=.25f;G.front=70;G.fog=.0035f;G.fogC={.50f,.70f,1};G.expo=.50f;} // bright mountain air
 void deathSky(float k=1.3f){alpine(k);G.zen={.006f,.02f,.13f};G.mid={.02f,.08f,.36f};G.hor={.34f,.58f,1};G.stars=.5f;G.clouds=0;G.fog=.002f;}
 // the giant: c = centre of its foot, r = radius, h = height (change h and it grows)
 void everest(Stage& d,V c,float r,float h,float snow=.30f,int nu=230,int nv=120){d.grid(CLIFF,nu,nv,[&](float u,float v){float a=u*tau,w=v*v*.55f+v*.45f,q=w*r;V l{q*cosf(a),0,q*sinf(a)};float n=ridge(l.x/r*6.5f+11,l.z/r*6.5f,.5f),rib=abs(sinf(a*2.5f+.6f+1.3f*noise(V{w*4,a,2})))*w*(1-w);

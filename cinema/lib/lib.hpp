@@ -14,7 +14,7 @@ using namespace kitchen;
 const int WATER=PANE,LAVA=PITCH,GLASS=30,WET=31,STONE=32,ICE=33,LEATHER=34,SNOW=35,SAND=36,RUST=37,OCEAN=38,FOAM=39,LAVAROCK=40,STAR=41,STEEL=42,SOIL=43,CLOUD=44,CLIFF=45;
 struct Mood{V dir{0,.5f,-1};float rad=.5f,spin=-.5f;V zen{.006f,.013f,.045f},mid{.022f,.052f,.15f},hor{.085f,.18f,.38f};float stars=1,expo=.88f,key=8,front=150;V keyC{.72f,.86f,1};V keyD{0,0,0};float lamps[4]={0,0,0,0};
  float crack=0,brk=0,rings=0,moon=0,space=0,fstop=11,lava=0;V earthC{0,-1000,0};float earthR=1000,earth=0;V pole{0,.374f,.927f};float haze=.75f;V frontC{1,.88f,.76f};
- float clouds=0;V cloudC{.6f,.65f,.75f};float fog=0;V fogC{.1f,.15f,.25f};float rim=1,env=0,envK=1,wind=1,sunlit=0;}G;
+ float clouds=0;V cloudC{.6f,.65f,.75f};float fog=0;V fogC{.1f,.15f,.25f};float rim=1,env=0,envK=1,wind=1,sunlit=0,rich=0;}G; // rich: 0 = old soft colours, else exposure shift with pure bright colours (day -.55)
 #include "places.hpp"
 enum{APARTMENT=1,LOBBY,SUNSET,CITYNIGHT,CITY};
 struct Film{Stage&d;float t,L,p;int i,fi;Pose m,o;bool M_=true,O_=true;V ey{0,1.5f,5},tg{0,2,0},fo{0,2,0};float kf=.95f,roll=0,shake=0,quake=0;Out om,oo;function<void()> after;};
@@ -69,7 +69,11 @@ void light(const char*n,float k=1){string s=n;G=Mood{};
  else if(s=="storm"){G.zen={.012f,.017f,.030f};G.mid={.030f,.042f,.065f};G.hor={.075f,.10f,.13f};G.stars=0;G.keyC={.68f,.80f,1};G.keyD=norm(V{.4f,.9f,.25f});G.key=2.6f*k;G.front=130;G.frontC={.85f,.92f,1};G.clouds=1;G.cloudC={.17f,.21f,.28f};G.wind=3;G.fog=.030f;G.fogC={.045f,.062f,.085f};G.env=CITY;G.envK=.22f;}
  else if(s=="fire"){G.zen={.012f,.008f,.012f};G.mid={.06f,.022f,.014f};G.hor={.42f,.11f,.025f};G.stars=0;G.keyC={1,.42f,.14f};G.keyD=norm(V{.75f,.35f,-.5f});G.key=5*k;G.front=110;G.frontC={1,.62f,.36f};G.clouds=.9f;G.cloudC={.50f,.13f,.04f};G.fog=.035f;G.fogC={.22f,.060f,.018f};}
  else if(s=="space"){G.space=1;G.expo=.55f;G.fog=0;G.clouds=0;}
- else if(s=="day"){G.zen={.10f,.26f,.75f};G.mid={.24f,.46f,.95f};G.hor={.72f,.86f,1.05f};G.stars=0;G.keyC={1,.93f,.80f};G.keyD=norm(V{-.55f,.75f,.45f});G.key=5.5f*k;G.front=60;G.clouds=.45f;G.cloudC={1.25f,1.25f,1.25f};G.fog=.006f;G.fogC={.62f,.78f,1};G.env=CITY;G.envK=.8f;G.expo=.35f;}
+ else if(s=="day"){G.zen={.10f,.26f,.75f};G.mid={.24f,.46f,.95f};G.hor={.72f,.86f,1.05f};G.stars=0;G.keyC={1,.93f,.80f};G.keyD=norm(V{-.55f,.75f,.45f});G.key=5.5f*k;G.front=60;G.clouds=.45f;G.cloudC={1.25f,1.25f,1.25f};G.fog=.006f;G.fogC={.62f,.78f,1};G.env=CITY;G.envK=.8f;G.expo=.35f;
+#ifndef OLD_BODY
+  G.rich=-.55f;
+#endif
+ }
  else if(s=="room"){G.zen={.05f,.045f,.05f};G.mid={.09f,.075f,.07f};G.hor={.13f,.10f,.085f};G.stars=0;G.keyC={1,.86f,.66f};G.keyD=norm(V{-.55f,.62f,.55f});G.key=3.4f*k;G.front=210;G.env=APARTMENT;G.envK=.7f;G.expo=.85f;}
  else if(s=="deep"){G.zen={.004f,.02f,.03f};G.mid={.004f,.018f,.028f};G.hor={.004f,.014f,.022f};G.stars=0;G.keyC={.35f,.8f,1};G.keyD=norm(V{.1f,1,.1f});G.key=2.4f*k;G.front=80;G.frontC={.6f,.9f,1};G.fog=.10f;G.fogC={.006f,.05f,.075f};}
  else fprintf(stderr,"light(\"%s\")?\n",n);}
@@ -123,7 +127,7 @@ void Stage::run(int fi){
   V e=cam.eye;vector<float> x{e.x,e.y,e.z,cam.axes.x.x,cam.axes.x.y,cam.axes.x.z,cam.axes.y.x,cam.axes.y.y,cam.axes.y.z,cam.axes.z.x,cam.axes.z.y,cam.axes.z.z,cam.focal/rw,G.dir.x,G.dir.y,G.dir.z,G.rad,G.spin,len(f.fo-e)};
   auto v3=[&](V a){x.push_back(a.x);x.push_back(a.y);x.push_back(a.z);};v3(G.zen);v3(G.mid);v3(G.hor);for(float a:{G.stars,G.expo,G.key})x.push_back(a);v3(G.keyC);v3(G.keyD);x.push_back(G.front);v3(G.frontC);for(float a:G.lamps)x.push_back(a);
   for(float a:{G.crack,G.brk,G.rings,G.moon,G.space,G.fstop,G.lava,G.earth,G.earthR,G.haze,t})x.push_back(a);v3(G.earthC);v3(G.pole);
-  x.push_back(G.clouds);v3(G.cloudC);x.push_back(G.fog);v3(G.fogC);x.push_back(G.rim);x.push_back(G.env);x.push_back(G.envK);x.push_back(G.sunlit);x.push_back(G.wind);x.resize(80);fwrite(x.data(),4,80,h);int q=FX.size();fwrite(&q,4,1,h);fwrite(FX.data(),80,q,h);fclose(h);return;}
+  x.push_back(G.clouds);v3(G.cloudC);x.push_back(G.fog);v3(G.fogC);x.push_back(G.rim);x.push_back(G.env);x.push_back(G.envK);x.push_back(G.sunlit);x.push_back(G.wind);x.resize(79);x.push_back(G.rich);fwrite(x.data(),4,80,h);int q=FX.size();fwrite(&q,4,1,h);fwrite(FX.data(),80,q,h);fclose(h);return;}
  // quick look: volumes are shown as plain balls
  for(auto&r:FX){auto a=r.a;int k=a[0];if(k==7||k==9||k==6||a[7]<=0)continue;V z{a[4],a[5],a[6]};V p{a[1],a[2],a[3]};if(k==1||k==2||k==4)p.y+=a[5];ell(k==4?BRIGHT:MATTE,p,z*.62f,k==4||(k==5&&a[15]>.3f)?rgb(0xff9a30):V{255*sqrtf(a[10]),255*sqrtf(a[11]),255*sqrtf(a[12])},{},14,.3f);}
  sun(norm((len2(G.keyD)>0?G.keyD:G.dir)+V{.25f,.35f,0}),{0,1.5f,-1.f},15);auto sr=[](V c){return V{255*powf(min(1.f,c.x),.45f),255*powf(min(1.f,c.y),.45f),255*powf(min(1.f,c.z),.45f)};};zenith=sr(G.zen);horizon=sr(G.hor);fogC=horizon;fogK=.4f;key={.95f,1.05f,1.25f};sky=rgb(0x7f9fd0);ground=rgb(0x4b5670);ambient=.5f;fill=.3f;softness=.1f;

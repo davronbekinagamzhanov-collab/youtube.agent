@@ -228,7 +228,8 @@ for f in [x for x in range(F0,F1,ST) if os.path.exists(f'{D}/{x:04d}.bin')]:
     if sp_:
         for q_ in SKY_:q_.color=(.0012,.0016,.004,1)
     else:SKY_[0].color=lin(25);SKY_[1].color=lin(22);SKY_[2].color=lin(19)
-    stk.node.outputs[0].default_value=float(C[28]);MT.sky_frame(CL,C,T);MT.fog_frame(C);FXS.frame(XR);co.matrix_world.translation;sc.view_settings.exposure=float(C[29])
+    rich=float(C[79]);VS=sc.view_settings;VS.view_transform='Khronos PBR Neutral' if rich else 'AgX';VS.look='None' if rich else 'AgX - Punchy'  # bright pure colours or the old soft ones
+    stk.node.outputs[0].default_value=float(C[28]);MT.sky_frame(CL,C,T);MT.fog_frame(C);FXS.frame(XR);co.matrix_world.translation;sc.view_settings.exposure=float(C[29])+rich
     kd=Vector(T(C[None,34:37])[0]);kd=d if kd.length<.01 else kd.normalized();key.rotation_euler=kd.to_track_quat('Z','Y').to_euler();key.data.angle=min(2*r,.5);sl=float(C[73]) if sp_ else 1.;key.data.energy=sl*float(C[30]);key.data.color=[float(v) for v in C[31:34]]
     foc=ey-Vector(ax[2])*float(C[18]);up=Vector((0,0,1));rt=Vector(ax[0])
     fr.location=ey-rt*1.3+up*1.5;fr.rotation_euler=(foc-fr.location).to_track_quat('-Z','Y').to_euler();fr.data.energy=sl*.56*float(C[37])*(max(1.,float(C[18]))/4.)**1.4;fr.data.color=[float(v) for v in C[38:41]];fr.visible_glossy=False
